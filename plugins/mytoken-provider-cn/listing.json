@@ -1,0 +1,141 @@
+{
+  "manifest": {
+    "id": "mytoken-provider-cn",
+    "name": "CN LLM Providers",
+    "name_zh": "国产大模型上游",
+    "name_en": "CN LLM Providers",
+    "version": "0.2.1",
+    "description_zh": "国产大模型官方上游插件，支持 DeepSeek（含 32 位匿名 user_id 隔离与 developer→system 规范化）、通义千问 Qwen（阿里云百炼 CN/国际站切换）、Kimi、智谱 GLM 与 MiniMax（CN/Global 站点切换），向首页拓扑与提供商行注入实时余额胶囊。",
+    "description_en": "Official Chinese LLM upstream provider adapter for DeepSeek (deterministic 32-hex anonymized user_id & developer->system normalization), Qwen (Alibaba DashScope CN/International), Kimi, Zhipu GLM, and MiniMax (CN/Global switching) with live Meso SDUI balance pills and topology cards.",
+    "author": "myToken Team",
+    "min_host_version": "0.1.0",
+    "runtime": "sidecar",
+    "entrypoint": "mytoken-provider-cn",
+    "permissions": [
+      "provider.adapter",
+      "kv.storage",
+      "net.http_outbound",
+      "ui.slot"
+    ],
+    "allowed_hosts": [
+      "api.deepseek.com",
+      "dashscope.aliyuncs.com",
+      "dashscope-intl.aliyuncs.com",
+      "api.moonshot.cn",
+      "open.bigmodel.cn",
+      "api.minimaxi.com",
+      "api.minimax.io"
+    ],
+    "provider_descriptors": [
+      {
+        "platform": "deepseek",
+        "name_zh": "DeepSeek",
+        "name_en": "DeepSeek",
+        "default_url": "https://api.deepseek.com",
+        "protocols": [
+          "openai_chat",
+          "anthropic_messages"
+        ],
+        "auth_type": "apikey"
+      },
+      {
+        "platform": "qwen",
+        "name_zh": "通义千问 Qwen",
+        "name_en": "Qwen (DashScope)",
+        "default_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "protocols": [
+          "openai_chat"
+        ],
+        "auth_type": "apikey"
+      },
+      {
+        "platform": "kimi",
+        "name_zh": "Kimi",
+        "name_en": "Kimi",
+        "default_url": "https://api.moonshot.cn/v1",
+        "protocols": [
+          "openai_chat"
+        ],
+        "auth_type": "apikey"
+      },
+      {
+        "platform": "zhipu",
+        "name_zh": "智谱 GLM",
+        "name_en": "Zhipu GLM",
+        "default_url": "https://open.bigmodel.cn/api/paas/v4",
+        "protocols": [
+          "openai_chat"
+        ],
+        "auth_type": "apikey"
+      },
+      {
+        "platform": "minimax",
+        "name_zh": "MiniMax",
+        "name_en": "MiniMax",
+        "default_url": "https://api.minimax.chat/v1",
+        "protocols": [
+          "openai_chat"
+        ],
+        "auth_type": "apikey"
+      }
+    ],
+    "platforms": [
+      "deepseek",
+      "qwen",
+      "kimi",
+      "zhipu",
+      "minimax"
+    ],
+    "config_schema": [
+      {
+        "key": "qwen_site",
+        "label_zh": "通义千问默认站点",
+        "label_en": "Default Qwen DashScope Site",
+        "type": "select",
+        "default_val": "cn"
+      },
+      {
+        "key": "minimax_site",
+        "label_zh": "MiniMax 默认站点",
+        "label_en": "Default MiniMax Site",
+        "type": "select",
+        "default_val": "cn"
+      },
+      {
+        "key": "probe_timeout_seconds",
+        "label_zh": "探活超时（秒）",
+        "label_en": "Probe Timeout (seconds)",
+        "type": "int",
+        "default_val": 10
+      }
+    ],
+    "slots": [
+      {
+        "slot_id": "providers.row.badges",
+        "title_zh": "国产平台余额胶囊",
+        "title_en": "CN Balance Pill",
+        "priority": 20
+      },
+      {
+        "slot_id": "home.topology.right_nodes",
+        "title_zh": "国产大模型拓扑节点",
+        "title_en": "CN Upstream Topology",
+        "priority": 20
+      },
+      {
+        "slot_id": "providers.detail.tabs",
+        "title_zh": "国产平台余额与预设",
+        "title_en": "CN Balance & Presets",
+        "priority": 20
+      }
+    ]
+  },
+  "category": "provider",
+  "history": [
+    {
+      "version": "0.2.1",
+      "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+    }
+  ],
+  "featured": true
+}

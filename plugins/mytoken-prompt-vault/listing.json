@@ -1,0 +1,57 @@
+{
+  "manifest": {
+    "id": "mytoken-prompt-vault",
+    "name": "Prompt Version Vault & A/B Experiments",
+    "name_zh": "Prompt 版本库与 A/B 灰度实验",
+    "name_en": "Prompt Vault & A/B Lab",
+    "version": "1.0.0",
+    "description_zh": "将系统提示词与推理参数资产化管理：客户端调用虚拟模型 prompt/<slug> 或固定版本 prompt/<slug>@v2 即可自动展开目标模型与系统提示词；支持按权重 A/B 灰度切流、实时聚合每版本 TTFT/Token/成本指标及一键全量发布与回滚。",
+    "description_en": "Versioned system prompt registry and weighted A/B experimentation engine: call virtual models like prompt/<slug> or prompt/<slug>@v2 to auto-expand target model, system prompt, and sampling params with live per-variant TTFT, token, and cost telemetry.",
+    "author": "myToken Official",
+    "min_host_version": "0.1.0",
+    "runtime": "sidecar",
+    "entrypoint": "prompt-vault",
+    "permissions": [
+      "gateway.hook",
+      "usage.read",
+      "kv.storage",
+      "ui.slot"
+    ],
+    "config_schema": [
+      {
+        "key": "enabled",
+        "label_zh": "启用虚拟模型 Prompt 展开",
+        "label_en": "Enable Prompt Virtual Model Expansion",
+        "type": "bool",
+        "default_val": true
+      },
+      {
+        "key": "virtual_prefix",
+        "label_zh": "虚拟模型前缀",
+        "label_en": "Virtual Model Prefix",
+        "type": "string",
+        "default_val": "prompt/"
+      }
+    ],
+    "pages": [
+      {
+        "id": "mytoken-prompt-vault:prompts",
+        "route": "prompts",
+        "title_zh": "Prompt 实验",
+        "title_en": "Prompt Vault",
+        "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9.2 3.4h5.6\"/><path d=\"M10.2 3.4v5.2L5.2 17.6a2.0 2.0 0 0 0 1.7 3.0h10.2a2.0 2.0 0 0 0 1.7-3.0l-5.0-9.0V3.4\"/><path d=\"M7.4 14.8h9.2\"/></svg>",
+        "section": "workspace",
+        "audience": "all",
+        "badge_text": "A/B",
+        "priority": 16
+      }
+    ]
+  },
+  "category": "governance",
+  "history": [
+    {
+      "version": "1.0.0",
+      "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+    }
+  ]
+}

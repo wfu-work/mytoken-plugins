@@ -1,0 +1,94 @@
+{
+  "manifest": {
+    "id": "mytoken-intent-router",
+    "name": "Intent Router",
+    "name_zh": "AI 意图智能路由",
+    "name_en": "AI Intent Router",
+    "version": "1.0.1",
+    "description_zh": "按每轮用户意图（复杂编码/架构推理/简单问答/翻译总结）通过轻量分类器或规则将请求自动路由至最匹配模型，并记录每轮路由决策轨迹。",
+    "description_en": "Classifies each turn's intent via a fast classifier model or keyword rules (complex coding, reasoning, quick QA, translation) and routes to the best-fit model with decision traces.",
+    "author": "myToken Official",
+    "min_host_version": "0.1.0",
+    "runtime": "sidecar",
+    "entrypoint": "intent-router",
+    "permissions": [
+      "gateway.hook",
+      "net.http_outbound",
+      "kv.storage",
+      "ui.slot"
+    ],
+    "config_schema": [
+      {
+        "key": "enabled",
+        "label_zh": "启用意图智能路由",
+        "label_en": "Enable Intent Router",
+        "type": "bool",
+        "default_val": false
+      },
+      {
+        "key": "trigger_model",
+        "label_zh": "触发路由模型名",
+        "label_en": "Trigger Model",
+        "type": "string",
+        "default_val": "auto/intent"
+      },
+      {
+        "key": "classifier_url",
+        "label_zh": "LLM 分类器接口地址",
+        "label_en": "Classifier Endpoint URL",
+        "type": "string",
+        "default_val": ""
+      },
+      {
+        "key": "classifier_model",
+        "label_zh": "分类器模型",
+        "label_en": "Classifier Model",
+        "type": "string",
+        "default_val": "gpt-4o-mini"
+      },
+      {
+        "key": "classifier_api_key",
+        "label_zh": "分类器 API Key",
+        "label_en": "Classifier API Key",
+        "type": "string",
+        "secret": true,
+        "default_val": ""
+      },
+      {
+        "key": "timeout_ms",
+        "label_zh": "分类超时 (毫秒)",
+        "label_en": "Classifier Timeout (ms)",
+        "type": "int",
+        "default_val": 2500
+      }
+    ],
+    "pages": [
+      {
+        "id": "mytoken-intent-router:traces",
+        "route": "traces",
+        "title_zh": "意图路由",
+        "title_en": "Intent Router",
+        "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4.0 12.0h5.4c2.4 0 3.2-5.4 6.6-5.4h4.0\"/><path d=\"M9.4 12.0c2.4 0 3.2 5.4 6.6 5.4h4.0\"/><path d=\"M17.4 4.0L20.0 6.6l-2.6 2.6\"/><path d=\"M17.4 14.8l2.6 2.6-2.6 2.6\"/></svg>",
+        "section": "governance",
+        "audience": "admin",
+        "badge_text": "INTENT",
+        "priority": 24
+      }
+    ],
+    "slots": [
+      {
+        "slot_id": "scheduler.diag.extra",
+        "title_zh": "意图路由决策轨迹",
+        "title_en": "Intent Routing Traces",
+        "priority": 20
+      }
+    ]
+  },
+  "category": "governance",
+  "history": [
+    {
+      "version": "1.0.1",
+      "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+    }
+  ]
+}

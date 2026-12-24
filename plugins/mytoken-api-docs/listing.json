@@ -1,0 +1,57 @@
+{
+  "manifest": {
+    "id": "mytoken-api-docs",
+    "name": "External API Documentation & Code Examples",
+    "name_zh": "对外 API 使用说明",
+    "name_en": "API Docs & Examples",
+    "version": "1.1.0",
+    "description_zh": "面向团队成员与外部调用方的应用内 API 文档中心：按协议展示 OpenAI / Anthropic / Gemini / Ollama 及多模态扩展支持接口清单，支持管理员自定义增删接口说明与对外域名，自动生成 cURL / Python / TypeScript / Go 示例代码，并支持一键导出 Markdown、OpenAPI 3.1 JSON 与 llms.txt。",
+    "description_en": "In-app external API documentation center covering OpenAI, Anthropic, Gemini, Ollama, and extension endpoints with custom endpoint management, dynamic cURL/Python/TypeScript/Go snippets, error code guide, and OpenAPI 3.1 / Markdown / llms.txt export.",
+    "author": "myToken Official",
+    "min_host_version": "0.1.0",
+    "runtime": "sidecar",
+    "entrypoint": "api-docs",
+    "permissions": [
+      "kv.storage",
+      "http.route",
+      "ui.slot"
+    ],
+    "config_schema": [
+      {
+        "key": "gateway_base_url",
+        "label_zh": "对外网关地址 (Base URL)",
+        "label_en": "External Gateway Base URL",
+        "type": "string",
+        "default_val": "http://127.0.0.1:3333"
+      },
+      {
+        "key": "example_model",
+        "label_zh": "默认示例模型 (OpenAI)",
+        "label_en": "Default Example Model",
+        "type": "string",
+        "default_val": "gpt-4o"
+      }
+    ],
+    "pages": [
+      {
+        "id": "mytoken-api-docs:docs",
+        "route": "docs",
+        "title_zh": "API 文档",
+        "title_en": "API Docs",
+        "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3.2 5.8A2.2 2.2 0 0 1 5.4 3.6h4.2A2.4 2.4 0 0 1 12 6.0v14.2a2.0 2.0 0 0 0-2.0-1.6H5.2a2.0 2.0 0 0 1-2.0-2.0V5.8z\"/><path d=\"M20.8 5.8a2.2 2.2 0 0 0-2.2-2.2h-4.2A2.4 2.4 0 0 0 12 6.0v14.2a2.0 2.0 0 0 1 2.0-1.6h4.8a2.0 2.0 0 0 0 2.0-2.0V5.8z\"/></svg>",
+        "section": "workspace",
+        "audience": "all",
+        "badge_text": "DOCS",
+        "priority": 13
+      }
+    ]
+  },
+  "category": "developer",
+  "history": [
+    {
+      "version": "1.1.0",
+      "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+    }
+  ],
+  "featured": true
+}

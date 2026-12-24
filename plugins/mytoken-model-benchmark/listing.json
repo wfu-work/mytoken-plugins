@@ -1,0 +1,92 @@
+{
+  "manifest": {
+    "id": "mytoken-model-benchmark",
+    "name": "Channel Benchmark, Anti-Downgrade Probe & Price Sync",
+    "name_zh": "渠道测速、防掺水探针与价格同步",
+    "name_en": "Benchmark, Integrity & Price Sync",
+    "version": "1.0.1",
+    "description_zh": "多渠道质量监控与定价同步工具：实测上游流式首字延迟 (TTFT)、输出吞吐 (tok/s) 与滚动可用率；内置确定性结构化推理防掺水探针识别偷偷降级替换；支持拉取 OpenRouter / LiteLLM 公开价格库自动比对费率差异。",
+    "description_en": "Live channel benchmarking (streaming TTFT, tok/s throughput, rolling availability), deterministic anti-downgrade model integrity probing, and automated OpenRouter / LiteLLM pricing catalog diffing.",
+    "author": "myToken Official",
+    "min_host_version": "0.1.0",
+    "runtime": "sidecar",
+    "entrypoint": "model-benchmark",
+    "permissions": [
+      "task.cron",
+      "net.http_outbound",
+      "kv.storage",
+      "ui.slot",
+      "ui.patch"
+    ],
+    "config_schema": [
+      {
+        "key": "pricing_source",
+        "label_zh": "默认公开价格源",
+        "label_en": "Default Pricing Source",
+        "type": "select",
+        "default_val": "openrouter"
+      },
+      {
+        "key": "timeout_seconds",
+        "label_zh": "单次探针超时（秒）",
+        "label_en": "Probe Timeout (seconds)",
+        "type": "int",
+        "default_val": 25
+      }
+    ],
+    "cron_tasks": [
+      {
+        "name": "benchmark_sweep",
+        "schedule": "@every 30m",
+        "timeout_seconds": 60
+      }
+    ],
+    "pages": [
+      {
+        "id": "mytoken-model-benchmark:bench",
+        "route": "bench",
+        "title_zh": "测速与防掺水",
+        "title_en": "Benchmark",
+        "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"13.2\" r=\"7.4\"/><path d=\"M12 13.2l3.4-3.4\"/><path d=\"M9.2 3.2h5.6M12 3.2v2.6\"/><path d=\"M17.6 7.4l1.6-1.6\"/></svg>",
+        "section": "governance",
+        "audience": "admin",
+        "badge_text": "BENCH",
+        "priority": 27
+      }
+    ],
+    "slots": [
+      {
+        "slot_id": "providers.row.badges",
+        "title_zh": "渠道测速与防掺水评级",
+        "title_en": "Channel Speed & Integrity Badge",
+        "priority": 16
+      }
+    ],
+    "patches": [
+      {
+        "id": "bench-provider-col",
+        "plugin_id": "mytoken-model-benchmark",
+        "target": "v1:table:providers",
+        "op": "insert_column",
+        "priority": 16,
+        "enabled": true,
+        "description": "在渠道列表注入最新测速吞吐与防掺水评级列",
+        "after_id": "status",
+        "column": {
+          "id": "bench_score",
+          "title_zh": "测速 / 评级",
+          "title_en": "Bench",
+          "width": 120,
+          "renderer": "slot:providers.row.badges"
+        }
+      }
+    ]
+  },
+  "category": "developer",
+  "history": [
+    {
+      "version": "1.0.1",
+      "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+    }
+  ]
+}

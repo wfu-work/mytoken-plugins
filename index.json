@@ -1,0 +1,4254 @@
+{
+  "schema": 1,
+  "sequence": 1798105755,
+  "created_at": "2026-12-24T09:49:15Z",
+  "expires_at": "2027-03-24T09:49:15Z",
+  "base_path": "/wfu-work/mytoken-plugins/releases/download/market-2026.12.24.1/",
+  "plugins": [
+    {
+      "manifest": {
+        "author": "myToken Official",
+        "config_schema": [
+          {
+            "default_val": "http://127.0.0.1:3333",
+            "key": "gateway_base_url",
+            "label_en": "External Gateway Base URL",
+            "label_zh": "对外网关地址 (Base URL)",
+            "type": "string"
+          },
+          {
+            "default_val": "gpt-4o",
+            "key": "example_model",
+            "label_en": "Default Example Model",
+            "label_zh": "默认示例模型 (OpenAI)",
+            "type": "string"
+          }
+        ],
+        "description_en": "In-app external API documentation center covering OpenAI, Anthropic, Gemini, Ollama, and extension endpoints with custom endpoint management, dynamic cURL/Python/TypeScript/Go snippets, error code guide, and OpenAPI 3.1 / Markdown / llms.txt export.",
+        "description_zh": "面向团队成员与外部调用方的应用内 API 文档中心：按协议展示 OpenAI / Anthropic / Gemini / Ollama 及多模态扩展支持接口清单，支持管理员自定义增删接口说明与对外域名，自动生成 cURL / Python / TypeScript / Go 示例代码，并支持一键导出 Markdown、OpenAPI 3.1 JSON 与 llms.txt。",
+        "entrypoint": "api-docs",
+        "id": "mytoken-api-docs",
+        "min_host_version": "0.1.0",
+        "name": "External API Documentation \u0026 Code Examples",
+        "name_en": "API Docs \u0026 Examples",
+        "name_zh": "对外 API 使用说明",
+        "pages": [
+          {
+            "audience": "all",
+            "badge_text": "DOCS",
+            "icon_svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003cpath d=\"M3.2 5.8A2.2 2.2 0 0 1 5.4 3.6h4.2A2.4 2.4 0 0 1 12 6.0v14.2a2.0 2.0 0 0 0-2.0-1.6H5.2a2.0 2.0 0 0 1-2.0-2.0V5.8z\"/\u003e\u003cpath d=\"M20.8 5.8a2.2 2.2 0 0 0-2.2-2.2h-4.2A2.4 2.4 0 0 0 12 6.0v14.2a2.0 2.0 0 0 1 2.0-1.6h4.8a2.0 2.0 0 0 0 2.0-2.0V5.8z\"/\u003e\u003c/svg\u003e",
+            "id": "mytoken-api-docs:docs",
+            "priority": 13,
+            "route": "docs",
+            "section": "workspace",
+            "title_en": "API Docs",
+            "title_zh": "API 文档"
+          }
+        ],
+        "permissions": [
+          "kv.storage",
+          "http.route",
+          "ui.slot"
+        ],
+        "runtime": "sidecar",
+        "version": "1.1.0"
+      },
+      "category": "developer",
+      "featured": true,
+      "history": [
+        {
+          "version": "1.1.0",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-api-docs-1.1.0-darwin-arm64.mtpkg",
+          "sha256": "cda07ca6150b27f83a23b8c5f5527d90cfc988663e8e20e8282437fa9cabf88a",
+          "size": 1934827,
+          "signature": "9498c72429f46c3356007f3a145fb272346e4b8981edb334b8f5212cdc6d86e167b1fcd47010df34c4876bc85e4cc90d8169bdcd8cd122a6e49916775324e20e"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-api-docs-1.1.0-darwin-amd64.mtpkg",
+          "sha256": "6c73c1be3d6894da32cc75a56d022629bbee888f3c1929059a0e3591ec68809c",
+          "size": 2093858,
+          "signature": "32c155c1486dcf4b54c3ba48609084117b3d81acc26ac7f4b54321bbe2872faac4aad4697478f9679a38ed90fa93e64fb7420ad315106fe89ac380c0e5f1930a"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-api-docs-1.1.0-windows-amd64.mtpkg",
+          "sha256": "9a0114f929d8284d757f122c127d673a85fe8c587bde23ab8ee168220f42ecf2",
+          "size": 2106339,
+          "signature": "db954a3b38b0472b0b7b88312d62bb31ebf486cc430590e4cb9a969ded24952a90506dd0a2fcf9a175c1f1a56dbbc0689e6fc48e5e487b07eb6e5a27d0d42b0a"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-api-docs-1.1.0-windows-arm64.mtpkg",
+          "sha256": "1285c9a9966df368b589e9ece11b037d8f105089419d171e78878acd55ceca96",
+          "size": 1889129,
+          "signature": "c9193c90999d63b9a5ee345bfdcf2e053f802dd39a95e74eb2aa91e15191d793dbdd02498b95b466e746682c19a5da90542e188d57d17031d92af43f2f6f560a"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-api-docs-1.1.0-linux-amd64.mtpkg",
+          "sha256": "b256b6dfe1ea61e47e16cfb63d4795f39dc60646cde6cd5e22f43d782097c41a",
+          "size": 2052341,
+          "signature": "c5213efb4501c25c2acd45183b3e680fb865a0cc7bf500d78b8777c30caba9f80f77842f4c1b01ddc97275f92dee2cc61c8e60c3c3e1add5a7d38ab852e34b01"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-api-docs-1.1.0-linux-arm64.mtpkg",
+          "sha256": "3dfeae6ef25ef3c83bdc9dc34ae3d77d56291173f2d037ae7c957fbabf7594ae",
+          "size": 1857011,
+          "signature": "c271b15edb5ef9695d8fb5d6d4b155aed03627074701db8bab9df18c00ba4563178d29eaeebc154599e02bae923bc7341b389d56b31db72c5745903496c7e10c"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "author": "myToken Official",
+        "config_schema": [
+          {
+            "default_val": "http://127.0.0.1:3333",
+            "key": "gateway_url",
+            "label_en": "Gateway Base URL",
+            "label_zh": "网关地址",
+            "type": "string"
+          },
+          {
+            "default_val": "claude_code",
+            "key": "default_client",
+            "label_en": "Default CLI Client",
+            "label_zh": "默认 CLI 客户端",
+            "type": "select"
+          }
+        ],
+        "description_en": "Coding-Agent companion with format-preserving config wiring, stash/restore, drift detection, dry-run diff preview, multi-profile switching, and menu bar quick toggles for Claude Code, Codex CLI, Gemini CLI, OpenCode, and Cursor",
+        "description_zh": "Coding-Agent 接入伴侣，支持 Claude Code / Codex CLI / Gemini CLI / OpenCode / Cursor 无损配置写入、快照暂存与还原、漂移检测、Dry-Run Diff 预览与多配置方案切换",
+        "entrypoint": "cli-companion",
+        "id": "mytoken-cli-companion",
+        "min_host_version": "0.1.0",
+        "name": "CLI Companion",
+        "name_en": "CLI Companion",
+        "name_zh": "CLI 客户端伴侣",
+        "pages": [
+          {
+            "audience": "all",
+            "badge_text": "CLI",
+            "icon_svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003crect x=\"2.8\" y=\"4.2\" width=\"18.4\" height=\"15.6\" rx=\"2.6\"/\u003e\u003cpath d=\"M6.8 9.2L10.2 12l-3.4 2.8M12.4 14.8h4.8\"/\u003e\u003c/svg\u003e",
+            "id": "mytoken-cli-companion:setup",
+            "priority": 15,
+            "route": "setup",
+            "section": "extensions",
+            "title_en": "CLI Setup",
+            "title_zh": "CLI 接入助手"
+          }
+        ],
+        "permissions": [
+          "kv.storage",
+          "ui.slot"
+        ],
+        "runtime": "sidecar",
+        "slots": [
+          {
+            "priority": 10,
+            "slot_id": "keys.row.actions",
+            "title_en": "Configure CLI",
+            "title_zh": "一键配置 CLI"
+          },
+          {
+            "priority": 10,
+            "slot_id": "desktop.menubar.quick_rows",
+            "title_en": "CLI Proxy Quick Toggles",
+            "title_zh": "CLI 代理快捷开关"
+          }
+        ],
+        "version": "1.0.0"
+      },
+      "category": "developer",
+      "featured": true,
+      "history": [
+        {
+          "version": "1.0.0",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-cli-companion-1.0.0-darwin-arm64.mtpkg",
+          "sha256": "47ec51b28639727136b1336c13fff524f91fb0de2b6b51d020d950057e6af15b",
+          "size": 1303856,
+          "signature": "3c9d7a48f3ffd16e31ffb58c1c74ffddc523da336626e663df8b787401b71fb9e5d42466a844c79917fd7fe67d72b3080a6c6432aa3012b43174beba8a494c07"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-cli-companion-1.0.0-darwin-amd64.mtpkg",
+          "sha256": "ecce50b9274e391de7c0980c79e6fe4a24ed1708f9c5811705b8da597417162b",
+          "size": 1415133,
+          "signature": "6fe12bebfff5fd6838a4552702a2b3a6524bec8757546c47efea59ed8f7c84ee733e79d36a08458f586ee596a812c0fdb0e99a09498af8b2059b8b3f7d88f604"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-cli-companion-1.0.0-windows-amd64.mtpkg",
+          "sha256": "aa1507e486d3c2c1455a4bb8a69b0e196483d55a598fdb50ae21df282cc1dc14",
+          "size": 1454027,
+          "signature": "618e13db14be4af294e4336d9cbc6406bdcb1c483bf6d81fa69249ab4a1605f55b4f4bceef30526d8aca8d40fa8f06c689d94e649e6b6b473fcacb3da3087e0e"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-cli-companion-1.0.0-windows-arm64.mtpkg",
+          "sha256": "73799eb6ce7d06f4e73889ceec5fb792a1ef8b40d0defb94170d81cb62676f2b",
+          "size": 1299623,
+          "signature": "84b5b7ffd1c7a7227d9c2f98b0858811cca0eb105f74dc92f5f750c78b9ade45a72f6f70eb54041d82dd65733552d3c59a11ce748073cf97917de22af8196201"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-cli-companion-1.0.0-linux-amd64.mtpkg",
+          "sha256": "a1359a83529e5fa9c45c17d668817ee88df863a4ab826e6e0372b965dafd893a",
+          "size": 1400183,
+          "signature": "6d15dc84d20ed14868078cb912ecb63372e9a1094c293b5a02f4ee3d9ea66ca654f7c6b98228468fc94a3698c1b5c388301299ba8d143c68efc5ad03a285830e"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-cli-companion-1.0.0-linux-arm64.mtpkg",
+          "sha256": "86e6447bd66385199132ab519c7fb69ad78be8a3c34b05af3e8751a6aaf3385e",
+          "size": 1264712,
+          "signature": "f0bfb9104a5f4e02d80862f6d6d9ea80ab22298e515955851883a93b3a0f6f8f3efe44e7b999fa3d8b1ad8a393b0d1394b773e650a644ecf0487be96ac5b970d"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "allowed_hosts": [
+          "127.0.0.1",
+          "localhost"
+        ],
+        "author": "myToken Official",
+        "config_schema": [
+          {
+            "default_val": "http://127.0.0.1:3333",
+            "key": "gateway_base_url",
+            "label_en": "Gateway Base URL",
+            "label_zh": "网关地址",
+            "type": "string"
+          },
+          {
+            "default_val": "",
+            "key": "api_key",
+            "label_en": "Gateway API Key",
+            "label_zh": "网关 API Key",
+            "secret": true,
+            "type": "string"
+          },
+          {
+            "default_val": "claude-sonnet-4-6",
+            "key": "default_model_a",
+            "label_en": "Default Primary Model A",
+            "label_zh": "默认主模型 A",
+            "type": "string"
+          },
+          {
+            "default_val": "gpt-5.4",
+            "key": "default_model_b",
+            "label_en": "Default Arena Model B",
+            "label_zh": "默认对比模型 B",
+            "type": "string"
+          },
+          {
+            "default_val": "claude-sonnet-4-6,gpt-5.4,gemini-2.5-pro,deepseek-reasoner,qwen-max",
+            "key": "available_models",
+            "label_en": "Available Models (comma-separated)",
+            "label_zh": "可选模型列表（逗号分隔）",
+            "type": "string"
+          }
+        ],
+        "description_en": "Key-aware multi-model interactive chat playground, side-by-side Model Arena comparison, and live IR conversion payload inspector with KV session persistence.",
+        "description_zh": "一屏闭环多模型对话调试台、双模型并排对比竞技场与 IR 报文透视器：独立滚动消息视口与常驻发送栏、顶栏一键清空/重试/撤销、多轮上下文与单轮无状态切换、思考过程折叠、Max Tokens 与 Markdown/cURL 导出。",
+        "entrypoint": "mytoken-playground",
+        "id": "mytoken-playground",
+        "min_host_version": "0.1.0",
+        "name": "Model Playground \u0026 Arena",
+        "name_en": "Model Playground \u0026 Arena",
+        "name_zh": "模型对话调试台与竞技场",
+        "pages": [
+          {
+            "audience": "all",
+            "badge_text": "Arena",
+            "icon_svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003cpath d=\"M4.2 6.8a2.6 2.6 0 0 1 2.6-2.6h10.4a2.6 2.6 0 0 1 2.6 2.6v6.8a2.6 2.6 0 0 1-2.6 2.6H8.8L4.2 19.6V6.8z\"/\u003e\u003cpath d=\"M8.6 9.0h6.8M8.6 12.2h4.4\"/\u003e\u003c/svg\u003e",
+            "id": "mytoken-playground:chat",
+            "priority": 12,
+            "route": "chat",
+            "section": "workspace",
+            "title_en": "Playground",
+            "title_zh": "对话调试台"
+          }
+        ],
+        "permissions": [
+          "kv.storage",
+          "net.http_outbound",
+          "ui.slot"
+        ],
+        "runtime": "sidecar",
+        "version": "0.4.0"
+      },
+      "category": "developer",
+      "featured": true,
+      "history": [
+        {
+          "version": "0.4.0",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-playground-0.4.0-darwin-arm64.mtpkg",
+          "sha256": "d8a894ab81caf791b38088e1c49e52d8ffbfe161f76ed9c5c20765a036512ac1",
+          "size": 2772614,
+          "signature": "8fd9c9bbbafaae648afe42a821bad2305cc505e5e3115236a6dab947236efc5bd5242bedbda7b306e56a3ab2ff3f9e27fd71902f4ae84cdf16ddc8c4717b5c0c"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-playground-0.4.0-darwin-amd64.mtpkg",
+          "sha256": "7ca16ff178c203245d254392c256aedfda3596f95d306c32f09f0d7c8c6442dc",
+          "size": 3023101,
+          "signature": "f2bad9f61553a24ca8ab79f4c4a3bb090a7b9beab87a461a1b579045c1658ec058af4bc33947c6d31eed783fae6eb45a9f36eb95968ef35f94375289cdbb260c"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-playground-0.4.0-windows-amd64.mtpkg",
+          "sha256": "83dc1a9d528e6d3c7370a0c65f74f5b9b8bb347320fdda79da5d87a20069e091",
+          "size": 3046121,
+          "signature": "b29df552eec4263d04775ab77f015dbf4cb2b7aba63d188b7cfcc24b34966dc78cb84b9992a4c505b74b1f0d148438cd21c6cf7621b540d75b37ac6761b4e700"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-playground-0.4.0-windows-arm64.mtpkg",
+          "sha256": "fbf39cbe1adf0d960ccdbcefa6172e36aaae536fbd301c8edd1f6f156da2c3de",
+          "size": 2711748,
+          "signature": "7b97c6df898f7ecedbac14ec65a9358f7d7d2e693b76740a62b209728c3a28904e61bdb26a7a1a97cb599af1ea57e2133759719826ec919b67f6f63cfebd650d"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-playground-0.4.0-linux-amd64.mtpkg",
+          "sha256": "f166fab3a486cf1ecad414ecb6cf0f729023debecb3ee9c60f6891f5464547a3",
+          "size": 2974054,
+          "signature": "687fcba042582f2ebf393cea5d703c92a773782649f319ea7b567d7e6956a1e41a58598cb171f7ff33926eac4142fdf5e1e81459757590d5f56daf16fca3a00c"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-playground-0.4.0-linux-arm64.mtpkg",
+          "sha256": "ce332851636d85aa11bdedc5e9ccb2649b4219215eb094cb65515e0c78d9f921",
+          "size": 2671214,
+          "signature": "8a87a837f9a015c6820f34c7ac8ea76ebb5dc6343d139441a5067928cd43927cd64b0148ba3113816f78bd54c91494bb0616f159448e25c02a425e89f7c5c301"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "allowed_hosts": [
+          "api.deepseek.com",
+          "dashscope.aliyuncs.com",
+          "dashscope-intl.aliyuncs.com",
+          "api.moonshot.cn",
+          "open.bigmodel.cn",
+          "api.minimaxi.com",
+          "api.minimax.io"
+        ],
+        "author": "myToken Team",
+        "config_schema": [
+          {
+            "default_val": "cn",
+            "key": "qwen_site",
+            "label_en": "Default Qwen DashScope Site",
+            "label_zh": "通义千问默认站点",
+            "type": "select"
+          },
+          {
+            "default_val": "cn",
+            "key": "minimax_site",
+            "label_en": "Default MiniMax Site",
+            "label_zh": "MiniMax 默认站点",
+            "type": "select"
+          },
+          {
+            "default_val": 10,
+            "key": "probe_timeout_seconds",
+            "label_en": "Probe Timeout (seconds)",
+            "label_zh": "探活超时（秒）",
+            "type": "int"
+          }
+        ],
+        "description_en": "Official Chinese LLM upstream provider adapter for DeepSeek (deterministic 32-hex anonymized user_id \u0026 developer-\u003esystem normalization), Qwen (Alibaba DashScope CN/International), Kimi, Zhipu GLM, and MiniMax (CN/Global switching) with live Meso SDUI balance pills and topology cards.",
+        "description_zh": "国产大模型官方上游插件，支持 DeepSeek（含 32 位匿名 user_id 隔离与 developer→system 规范化）、通义千问 Qwen（阿里云百炼 CN/国际站切换）、Kimi、智谱 GLM 与 MiniMax（CN/Global 站点切换），向首页拓扑与提供商行注入实时余额胶囊。",
+        "entrypoint": "mytoken-provider-cn",
+        "id": "mytoken-provider-cn",
+        "min_host_version": "0.1.0",
+        "name": "CN LLM Providers",
+        "name_en": "CN LLM Providers",
+        "name_zh": "国产大模型上游",
+        "permissions": [
+          "provider.adapter",
+          "kv.storage",
+          "net.http_outbound",
+          "ui.slot"
+        ],
+        "platforms": [
+          "deepseek",
+          "qwen",
+          "kimi",
+          "zhipu",
+          "minimax"
+        ],
+        "provider_descriptors": [
+          {
+            "auth_type": "apikey",
+            "default_url": "https://api.deepseek.com",
+            "name_en": "DeepSeek",
+            "name_zh": "DeepSeek",
+            "platform": "deepseek",
+            "protocols": [
+              "openai_chat",
+              "anthropic_messages"
+            ]
+          },
+          {
+            "auth_type": "apikey",
+            "default_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+            "name_en": "Qwen (DashScope)",
+            "name_zh": "通义千问 Qwen",
+            "platform": "qwen",
+            "protocols": [
+              "openai_chat"
+            ]
+          },
+          {
+            "auth_type": "apikey",
+            "default_url": "https://api.moonshot.cn/v1",
+            "name_en": "Kimi",
+            "name_zh": "Kimi",
+            "platform": "kimi",
+            "protocols": [
+              "openai_chat"
+            ]
+          },
+          {
+            "auth_type": "apikey",
+            "default_url": "https://open.bigmodel.cn/api/paas/v4",
+            "name_en": "Zhipu GLM",
+            "name_zh": "智谱 GLM",
+            "platform": "zhipu",
+            "protocols": [
+              "openai_chat"
+            ]
+          },
+          {
+            "auth_type": "apikey",
+            "default_url": "https://api.minimax.chat/v1",
+            "name_en": "MiniMax",
+            "name_zh": "MiniMax",
+            "platform": "minimax",
+            "protocols": [
+              "openai_chat"
+            ]
+          }
+        ],
+        "runtime": "sidecar",
+        "slots": [
+          {
+            "priority": 20,
+            "slot_id": "providers.row.badges",
+            "title_en": "CN Balance Pill",
+            "title_zh": "国产平台余额胶囊"
+          },
+          {
+            "priority": 20,
+            "slot_id": "home.topology.right_nodes",
+            "title_en": "CN Upstream Topology",
+            "title_zh": "国产大模型拓扑节点"
+          },
+          {
+            "priority": 20,
+            "slot_id": "providers.detail.tabs",
+            "title_en": "CN Balance \u0026 Presets",
+            "title_zh": "国产平台余额与预设"
+          }
+        ],
+        "version": "0.2.1"
+      },
+      "category": "provider",
+      "featured": true,
+      "history": [
+        {
+          "version": "0.2.1",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-provider-cn-0.2.1-darwin-arm64.mtpkg",
+          "sha256": "40bdaedc7b4e207bfa349100b9cc06f033c637d4bd26b305af85a1c28726cca8",
+          "size": 2716023,
+          "signature": "8e512b229039fce93b16437aa11694a92c9186fa460efa435c687505556318f869325343ee59fcc1e046af2aeef05671edb4d2244195ae37d9de349d5e6e1b02"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-provider-cn-0.2.1-darwin-amd64.mtpkg",
+          "sha256": "9037a201512761821f6cb09e94dfabda643fb2c3156dab9088f4a443ae64966e",
+          "size": 2959973,
+          "signature": "b799ccb20a32e3fdd4f80872cc85c591d589707077bf216d0a09df5e1e1d7062854c3cef8b01d3846938a291599b9f56988b21cb598457ee6b4143af9aace905"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-provider-cn-0.2.1-windows-amd64.mtpkg",
+          "sha256": "ccc49d2113bfb31837e4e505aa82e651a6d674b66ea26915812f734bbf0fc588",
+          "size": 2984586,
+          "signature": "edae34e29197ac045a325324e52815ac050da6b4a0eb2af5acf3884c7c5639cb94c511069d05cde72a3abe11a83753ebd414d9313c2635656e3c5b52e2c21b01"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-provider-cn-0.2.1-windows-arm64.mtpkg",
+          "sha256": "053954b9d65e3fd02e13f4543c12227d63300f31f52881b0f7eabd24a41cdd76",
+          "size": 2658585,
+          "signature": "002fec9dc85b73e62942efe9845ae63f0fc941a4c00649073d01fae2a92e480554525c032572ecb674da4e7c7cab2ead0e5d7439181ee91c2bae2ef84937d101"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-provider-cn-0.2.1-linux-amd64.mtpkg",
+          "sha256": "d4a966c786341cc0d93cf60f048cab5a5fc05fff1ba3f74985c5102525fa2939",
+          "size": 2913481,
+          "signature": "bdc9a8e66b73ba8c3d869f5a351a06c928ba441f2391fc5b203a7b568698ba136ce724cc45cd70abfca11ea7b7a67425a356f2b4e30b8713110e26b7c3020f06"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-provider-cn-0.2.1-linux-arm64.mtpkg",
+          "sha256": "b21c364ebb08177aa606850fa0979ed6d0a3d8cf4c898291720e85edf8f39735",
+          "size": 2617208,
+          "signature": "f496d79587765053452c9f8c0c1d4b2d09e6acbd24ed96ca983699f7c0a87414b68384bf3803b51b16a33b22bedd44eb9c2834fae153c6e0b2d6ee5e1bc0b800"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "allowed_hosts": [
+          "api.anthropic.com",
+          "console.anthropic.com",
+          "api.openai.com",
+          "auth.openai.com",
+          "chatgpt.com",
+          "generativelanguage.googleapis.com",
+          "oauth2.googleapis.com",
+          "cloudcode-pa.googleapis.com"
+        ],
+        "author": "myToken Team",
+        "capabilities": [
+          "oauth.pool-groups.v1"
+        ],
+        "config_schema": [
+          {
+            "key": "pool_encryption_key",
+            "label_en": "Pool Vault Encryption Secret (Optional)",
+            "label_zh": "号池 Vault 加密密钥（可选，启用宿主密文保护）",
+            "secret": true,
+            "type": "string"
+          },
+          {
+            "default_val": 300,
+            "key": "refresh_skew_seconds",
+            "label_en": "Token Refresh Skew (seconds)",
+            "label_zh": "提前续期缓冲（秒）",
+            "type": "int"
+          },
+          {
+            "default_val": 90,
+            "key": "auto_failover_threshold_pct",
+            "label_en": "Auto-Failover Window Threshold (%)",
+            "label_zh": "自动切换窗口阈值（%）",
+            "type": "int"
+          },
+          {
+            "default_val": "app_EMoamEEZ73f0CkXaXp7hrann",
+            "key": "openai_oauth_client_id",
+            "label_en": "OpenAI OAuth Client ID",
+            "label_zh": "OpenAI OAuth Client ID（默认官方 Codex CLI）",
+            "type": "string"
+          },
+          {
+            "default_val": 1455,
+            "key": "oauth_callback_port",
+            "label_en": "Local OAuth Callback Port",
+            "label_zh": "本机 OAuth 回调端口",
+            "type": "int"
+          }
+        ],
+        "cron_tasks": [
+          {
+            "name": "refresh_oauth_quotas",
+            "schedule": "@every 5m",
+            "timeout_seconds": 30
+          }
+        ],
+        "description_en": "Multi-account OAuth subscription pool adapter with direct HTTP ChatGPT/Codex Responses streaming, one-click browser PKCE login, managed pool groups \u0026 host proxy pool integration, local file import \u0026 selective export with full Sub2API (sub2api-data v1) compatibility, AES-256-GCM encrypted token vault, automatic 401 refresh \u0026 429 failover, plus Claude/Gemini/Antigravity support.",
+        "description_zh": "多账号 OAuth 订阅号池插件：支持 OpenAI ChatGPT/Codex（纯 HTTP Responses 直连、一键浏览器 PKCE 登录、号池分组管理与系统代理池联动、本机文件导入与手动勾选导出、双向兼容 Sub2API sub2api-data v1 格式、AES-256-GCM 密文落盘与 429 自动瞬切）、Anthropic Claude、Gemini 与 Antigravity 自动续期及 5h/7d 窗口额度监控。",
+        "entrypoint": "mytoken-provider-oauth",
+        "id": "mytoken-provider-oauth",
+        "min_host_version": "0.1.0",
+        "name": "OAuth Subscription Pool",
+        "name_en": "OAuth Subscription Pool",
+        "name_zh": "OAuth 订阅号池",
+        "pages": [
+          {
+            "audience": "admin",
+            "badge_text": "POOL",
+            "icon_svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003ccircle cx=\"8.5\" cy=\"9.5\" r=\"3.2\"/\u003e\u003cpath d=\"M3.2 18.6a5.3 5.3 0 0 1 10.6 0\"/\u003e\u003ccircle cx=\"16.8\" cy=\"8.8\" r=\"2.5\"/\u003e\u003cpath d=\"M15.2 18.6h5.6a4.1 4.1 0 0 0-4.0-4.3\"/\u003e\u003c/svg\u003e",
+            "id": "mytoken-provider-oauth:pool",
+            "priority": 14,
+            "route": "pool",
+            "section": "governance",
+            "title_en": "OAuth Pool",
+            "title_zh": "OAuth 号池"
+          }
+        ],
+        "patches": [
+          {
+            "after_id": "health",
+            "column": {
+              "id": "window_remaining",
+              "renderer": "slot:providers.row.badges",
+              "title_en": "Window Remaining",
+              "title_zh": "窗口余量",
+              "width": 110
+            },
+            "description": "在提供商列表插入 OAuth 5 小时窗口余量列",
+            "enabled": true,
+            "id": "oauth-providers-window-col",
+            "op": "insert_column",
+            "plugin_id": "mytoken-provider-oauth",
+            "priority": 10,
+            "target": "v1:table:providers"
+          }
+        ],
+        "permissions": [
+          "provider.adapter",
+          "kv.storage",
+          "net.http_outbound",
+          "ui.slot",
+          "ui.patch",
+          "task.cron"
+        ],
+        "platforms": [
+          "anthropic_oauth",
+          "openai_codex_oauth",
+          "gemini_oauth",
+          "antigravity_oauth"
+        ],
+        "provider_descriptors": [
+          {
+            "auth_type": "oauth",
+            "name_en": "Anthropic OAuth",
+            "name_zh": "Anthropic OAuth",
+            "platform": "anthropic_oauth",
+            "pool_route": "pool",
+            "protocols": [
+              "anthropic_messages"
+            ]
+          },
+          {
+            "auth_type": "oauth",
+            "default_url": "https://chatgpt.com/backend-api/codex",
+            "name_en": "OpenAI OAuth Pool",
+            "name_zh": "OpenAI OAuth 号池",
+            "platform": "openai_codex_oauth",
+            "pool_route": "pool",
+            "protocols": [
+              "openai_responses",
+              "openai_chat",
+              "anthropic_messages"
+            ]
+          },
+          {
+            "auth_type": "oauth",
+            "name_en": "Gemini OAuth",
+            "name_zh": "Gemini OAuth",
+            "platform": "gemini_oauth",
+            "pool_route": "pool",
+            "protocols": [
+              "gemini_generate"
+            ]
+          },
+          {
+            "auth_type": "oauth",
+            "name_en": "Antigravity OAuth",
+            "name_zh": "Antigravity OAuth",
+            "platform": "antigravity_oauth",
+            "pool_route": "pool",
+            "protocols": [
+              "gemini_generate"
+            ]
+          }
+        ],
+        "runtime": "sidecar",
+        "slots": [
+          {
+            "priority": 10,
+            "slot_id": "providers.row.badges",
+            "title_en": "OAuth Balance \u0026 Quota Pill",
+            "title_zh": "OAuth 余额与窗口胶囊"
+          },
+          {
+            "priority": 10,
+            "slot_id": "providers.row.actions",
+            "title_en": "OAuth Speedtest Action",
+            "title_zh": "OAuth 测速按钮"
+          },
+          {
+            "priority": 10,
+            "slot_id": "providers.detail.tabs",
+            "title_en": "Quota Monitor",
+            "title_zh": "额度监控"
+          }
+        ],
+        "version": "1.3.3"
+      },
+      "category": "provider",
+      "featured": true,
+      "history": [
+        {
+          "version": "1.3.3",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-provider-oauth-1.3.3-darwin-arm64.mtpkg",
+          "sha256": "e5fa9dbf5f8e6eaba5608bfdb9d948f79a7d145cff5c9f4e0d9071219b114a31",
+          "size": 3189871,
+          "signature": "110db2819ecdd635d27e6505dbc00743dc3126fb618a617a26941102bf60246760da35b176399c534a86ca14befe9579f33065d00f31b301cc3f215447455603"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-provider-oauth-1.3.3-darwin-amd64.mtpkg",
+          "sha256": "fe04a7197e692297c718d094f1aa122fe7a20bfc4a615a4c7adada79ecdd716b",
+          "size": 3468782,
+          "signature": "97e2217567844634078008fb5e6ea7891861c8e4a937eb1bc069a2a70791826c13b77f59171d71b181da0be4ed97b2c26bc16ff7c45b524aba3f2c2a2af6d607"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-provider-oauth-1.3.3-windows-amd64.mtpkg",
+          "sha256": "37812602a9c4352b196c6570302e040afce87f97fdb25368d87f9b2260a4a08d",
+          "size": 3489308,
+          "signature": "b5f38a3185bac09b870da18a901d0b54ae7fc19db33ddbce0d68cbb34384bc00fdeac74e1b979d4fa6d8b8aca68df8e54228580a754b019e680c96c9a3433604"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-provider-oauth-1.3.3-windows-arm64.mtpkg",
+          "sha256": "8d7f6c2ad4e269134fedfa52bf522bbaf04e11a72f2d36a66787d205e7105934",
+          "size": 3112107,
+          "signature": "2ebc651f3fb77f0f2e42223d2b32598998ca207a7e93ed90a093ef18ff6c27f8afa76f4b7dcde4f09f1b29ffb400808ab0c41ec0717dda559238186ac1d55606"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-provider-oauth-1.3.3-linux-amd64.mtpkg",
+          "sha256": "0dd6215950d5e9e1980a65bc48ef7adc886f06bd7f948d2dbe95ff3040767813",
+          "size": 3411927,
+          "signature": "3b4d4b3a4f39dd3584f7b73865389370860da0bb40f02afaf1de951b841589380730dff4f8d55c184256924ddb70604a7fd35dda054f4a90ad1acaaca4408402"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-provider-oauth-1.3.3-linux-arm64.mtpkg",
+          "sha256": "73d2b7d48a153b6ba27264f19276647827b39c185c97d17f4a0ddcc8e8d3bd8f",
+          "size": 3068246,
+          "signature": "3ab401e1bb1836afe382b4ca2fdb96a6824ce4f57622a25f41fa309046df17b92c4fb200c300a0dc2c000e7e3433b3843bae4eb754ef0c1c5b1664603adfc104"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "allowed_hosts": [
+          "api.deepseek.com",
+          "api.moonshot.cn",
+          "api.moonshot.ai",
+          "openrouter.ai",
+          "api.siliconflow.cn",
+          "api.anthropic.com",
+          "chatgpt.com",
+          "api.openai.com",
+          "cloudcode-pa.googleapis.com",
+          "generativelanguage.googleapis.com",
+          "dashscope.aliyuncs.com",
+          "open.bigmodel.cn",
+          "api.minimax.chat",
+          "api.minimaxi.com",
+          "api.x.ai",
+          "api.groq.com",
+          "api.mistral.ai",
+          "ark.cn-beijing.volces.com"
+        ],
+        "author": "myToken Official",
+        "capabilities": [
+          "provider.quota.v1",
+          "settlement.replay.v1"
+        ],
+        "config_schema": [
+          {
+            "default_val": 80,
+            "key": "warn_threshold_pct",
+            "label_en": "Warning Threshold (%)",
+            "label_zh": "预警阈值 (%)",
+            "type": "int"
+          },
+          {
+            "default_val": 90,
+            "key": "danger_threshold_pct",
+            "label_en": "Danger Threshold (%)",
+            "label_zh": "高危红线阈值 (%)",
+            "type": "int"
+          },
+          {
+            "default_val": 10,
+            "key": "probe_timeout_seconds",
+            "label_en": "Probe Timeout (seconds)",
+            "label_zh": "余额探测超时 (秒)",
+            "type": "int"
+          },
+          {
+            "default_val": true,
+            "key": "enable_passive_headers",
+            "label_en": "Passive Upstream Rate-Limit Header Capture",
+            "label_zh": "被动捕获上游限流响应头",
+            "type": "bool"
+          }
+        ],
+        "cron_tasks": [
+          {
+            "name": "refresh_all_quotas",
+            "schedule": "@every 5m",
+            "timeout_seconds": 30
+          }
+        ],
+        "description_en": "Unified multi-platform balance \u0026 rolling-window quota monitor supporting zero-login Antigravity CLI (/usage), OpenAI Codex CLI (app-server), and Claude Code CLI (auth status + official statusLine rate_limits bridge), plus DeepSeek, Kimi, OpenRouter, SiliconFlow, New API/One API relays, custom JSON endpoints, Pace Markers, and Actual+Reserved dual progress bars.",
+        "description_zh": "统一多平台余额与窗口额度监控中心：支持 Antigravity（agy CLI）、OpenAI Codex（codex app-server）与 Claude Code（claude auth + 官方 statusLine 桥接）三大 CLI 免登录实时额度监控，以及 DeepSeek、Kimi、OpenRouter、硅基流动、New API/One API 中转站与自定义 JSON 接口；配备时间进度标线、实占+预占双段条与高占用自动保护。",
+        "entrypoint": "quota-monitor",
+        "hook_stages": [
+          "pre_route",
+          "post_settle",
+          "request_end"
+        ],
+        "id": "mytoken-quota-monitor",
+        "min_host_version": "0.1.0",
+        "name": "Quota \u0026 Balance Monitor",
+        "name_en": "Quota \u0026 Balance Monitor",
+        "name_zh": "余额与额度监控",
+        "pages": [
+          {
+            "audience": "all",
+            "badge_text": "QUOTA",
+            "icon_svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003crect x=\"3.0\" y=\"4.2\" width=\"18.0\" height=\"15.6\" rx=\"3.0\"/\u003e\u003cpath d=\"M6.8 9.2h10.4M6.8 13.0h6.6M6.8 16.4h4.2\"/\u003e\u003ccircle cx=\"16.4\" cy=\"14.8\" r=\"2.1\"/\u003e\u003c/svg\u003e",
+            "id": "mytoken-quota-monitor:overview",
+            "priority": 14,
+            "route": "overview",
+            "section": "workspace",
+            "title_en": "Account Quota",
+            "title_zh": "账号额度"
+          }
+        ],
+        "permissions": [
+          "kv.storage",
+          "gateway.hook",
+          "net.http_outbound",
+          "task.cron",
+          "http.route",
+          "ui.slot"
+        ],
+        "runtime": "sidecar",
+        "slots": [
+          {
+            "priority": 8,
+            "slot_id": "home.bento.cards",
+            "title_en": "Available Quota",
+            "title_zh": "可用额度总览"
+          },
+          {
+            "priority": 12,
+            "slot_id": "providers.row.badges",
+            "title_en": "Provider Quota \u0026 Balance Pill",
+            "title_zh": "渠道实时余额与额度胶囊"
+          },
+          {
+            "priority": 12,
+            "slot_id": "desktop.menubar.quick_rows",
+            "title_en": "Menu Bar Quota Summary",
+            "title_zh": "菜单栏额度速览"
+          }
+        ],
+        "version": "1.3.6"
+      },
+      "category": "governance",
+      "featured": true,
+      "history": [
+        {
+          "version": "1.3.6",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-quota-monitor-1.3.6-darwin-arm64.mtpkg",
+          "sha256": "d57550b33044c1fc134112ccf3d231cd4f5e0d6784c9e2a397481e9759470326",
+          "size": 2929959,
+          "signature": "485402779f88dad7bd4bba49dbab03cfb40521414c25f0aa59b5be6dad7bfd5d434c96b078d7a67ebd0dcd97417321725198525b24ee11b0ebb88ec52c1ff809"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-quota-monitor-1.3.6-darwin-amd64.mtpkg",
+          "sha256": "0be906a899ec380f62d01ad062501af51196808eb744a80f4b8ec82d29706d2a",
+          "size": 3201431,
+          "signature": "1e804f5d259d60287d052339a4866188fae72ca006f4f86bf10fe98203a91659fd7a2343b4b575dc8a655268b27aa43628dc132a63459512304d909b3987b607"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-quota-monitor-1.3.6-windows-amd64.mtpkg",
+          "sha256": "ee62efeec87cfe5e242aa6860006006082b7827a39cb23791d7cc5ce6869b86b",
+          "size": 3236519,
+          "signature": "568cfc3aa95765b5276d7f9124a69e81fa4406a6d41c3c65c94e168e08e6b51c1952713c09f9b844da7e2abbd739959094d2e693fdf343a0aa1eb9282681b504"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-quota-monitor-1.3.6-windows-arm64.mtpkg",
+          "sha256": "bbbab36baf58d6e1917c9cde8e70965e9842185a1f937e3cd480957580f803b2",
+          "size": 2875001,
+          "signature": "e1d5dc328b20ac851174087fb7235a1671db5a0c085c5d78e82484d6f8d65d33a2dad5dcb2b31e0f6744576abc208e06be0adedbffcd10bc8ad77fe5672efc0a"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-quota-monitor-1.3.6-linux-amd64.mtpkg",
+          "sha256": "b6621206868dafb07e5c336eb3d60dcb76c2211a94f29d101ec067e1e95634f6",
+          "size": 3161402,
+          "signature": "5a3b936f85787a5ed80fe6e95c66014545a5b10e849c669eab83bae13f99b0e36c7b8263e7e24eeeef58c818ec9f9c7e09e302b203ebee0cfa59de054252d103"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-quota-monitor-1.3.6-linux-arm64.mtpkg",
+          "sha256": "45d8c2f26b597496dfd75a077f8e7dc50bc8d77019c2ee55b4c677b04113f367",
+          "size": 2833912,
+          "signature": "8c51b44e2d8cbdd95c878690fd0f5e6ad378b8dd17d055c4689b98f54f42ed50ca96d9bdab6c5abec1b812664b3a0046e8a083c69aba170bec9a644158844905"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "author": "myToken Official",
+        "config_schema": [
+          {
+            "default_val": true,
+            "key": "enabled",
+            "label_en": "Enable Memory Injection",
+            "label_zh": "启用记忆自动检索注入",
+            "type": "bool"
+          },
+          {
+            "default_val": true,
+            "key": "auto_extract",
+            "label_en": "Auto-Extract Facts \u0026 Preferences",
+            "label_zh": "自动提炼用户偏好与事实",
+            "type": "bool"
+          },
+          {
+            "default_val": 5,
+            "key": "top_k",
+            "label_en": "Max Injected Memories (Top-K)",
+            "label_zh": "单次最多注入条数 (Top-K)",
+            "type": "int"
+          }
+        ],
+        "description_en": "Gateway-level Mem0-style long-term memory hub across Claude Code, Codex CLI, Cursor, and Playground: automatic preference/fact extraction, top-K relevance injection, editable memory notebook UI, and Streamable HTTP MCP Memory server.",
+        "description_zh": "在网关层为 Claude Code、Codex CLI、Cursor 与对话调试台提供统一长期记忆（Mem0 风格）：自动提炼个人偏好与项目事实、按语义相似度检索 Top-K 注入系统上下文，并暴露原生 Streamable HTTP MCP Memory 服务。",
+        "entrypoint": "agent-memory",
+        "id": "mytoken-agent-memory",
+        "min_host_version": "0.1.0",
+        "name": "Cross-Client Agent Memory Hub (Mem0-Style)",
+        "name_en": "Agent Memory Hub",
+        "name_zh": "跨客户端长期记忆中枢",
+        "pages": [
+          {
+            "audience": "all",
+            "badge_text": "MEM",
+            "icon_svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003cpath d=\"M12 4.2a4.0 4.0 0 0 0-3.8 2.8A3.4 3.4 0 0 0 4.4 10.4a3.4 3.4 0 0 0 1.2 2.6A3.6 3.6 0 0 0 7.6 19.2c1.8 0 3.2-1.0 4.4-2.2\"/\u003e\u003cpath d=\"M12 4.2a4.0 4.0 0 0 1 3.8 2.8a3.4 3.4 0 0 1 3.8 3.4a3.4 3.4 0 0 1-1.2 2.6a3.6 3.6 0 0 1-2.0 6.2c-1.8 0-3.2-1.0-4.4-2.2\"/\u003e\u003cpath d=\"M12 4.2v12.8\"/\u003e\u003cpath d=\"M8.6 9.8h1.8M13.6 9.8h1.8M8.6 13.6h1.8M13.6 13.6h1.8\"/\u003e\u003c/svg\u003e",
+            "id": "mytoken-agent-memory:memory",
+            "priority": 14,
+            "route": "memory",
+            "section": "workspace",
+            "title_en": "Memory Hub",
+            "title_zh": "长期记忆"
+          }
+        ],
+        "permissions": [
+          "gateway.hook",
+          "kv.storage",
+          "http.route",
+          "ui.slot"
+        ],
+        "runtime": "sidecar",
+        "version": "1.0.0"
+      },
+      "category": "governance",
+      "history": [
+        {
+          "version": "1.0.0",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-agent-memory-1.0.0-darwin-arm64.mtpkg",
+          "sha256": "4d221d2cdcde4591229c335e287dd1683ff11b75c94a15033190436337ef3ee1",
+          "size": 1913132,
+          "signature": "e4609ff8241e1c5759d8f06e74607dca01f04f9aba0cc8372431ed4a3f8ac0502173c7bec531a855082e6331d5ebf3fce648fdfefa39a1910688d588c356100c"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-agent-memory-1.0.0-darwin-amd64.mtpkg",
+          "sha256": "e1fd7ab57290cd4a5caedaedfba2d6118687b2a79a3cd09a1c1bce9d01180e85",
+          "size": 2073493,
+          "signature": "34e4bb913e578e14e9495dba44f4430b895703f86da293816101b8f5506a588dcdad5127f9949b55160652f936edf143d2c5b147b73711c636297f77aec86a09"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-agent-memory-1.0.0-windows-amd64.mtpkg",
+          "sha256": "677abd841816dbd410b401b541f09d417c8cd4d499703142cb77ed8c43d9ed3f",
+          "size": 2087877,
+          "signature": "35eac9cc9504e6adb7a64cac7080484d4c70a72fdf19a00b308faa5a909289e6156f03506d41737224a17d758dde4689d6239081d6a03a0bb378e4230fb4b108"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-agent-memory-1.0.0-windows-arm64.mtpkg",
+          "sha256": "d1beebf0d63006a9e2641dd892c940d038aed8d334db9396b95db5426eb59afd",
+          "size": 1872780,
+          "signature": "fde1edb4006558ad02ba0ea7454756370dc4dcb857fb99908a96a1bf6bbb66612d5c99a79ea942bc064b60b7d2d3e7621aeb961d94f766b7d17dcd762d6f8500"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-agent-memory-1.0.0-linux-amd64.mtpkg",
+          "sha256": "197cb4340f0b6e94b36488987d2f292b8b5427ce4491e54df5127243dd61a0a0",
+          "size": 2033164,
+          "signature": "3ad9a596eef11af571e7dd72722bfde19547e3df615bff412926f9dad4249a9e511681c5642c40a884da87b2409497b31f0780bdc21fd64a260c0e5f4d4b5805"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-agent-memory-1.0.0-linux-arm64.mtpkg",
+          "sha256": "e4bf75bfbcdf0e6226db13fd15b22e5c08377e4cfaa32bc14813e546c12faf4a",
+          "size": 1839329,
+          "signature": "c143f165349f077f30c08a92fa093eb36170dee8c8c6df3f1192ab349faa0166610603a1ddaf04928524861cf45c0a8597db0f70d7d0cf9668901f25c4389a04"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "author": "myToken Official",
+        "config_schema": [
+          {
+            "default_val": "personal_minimal",
+            "key": "preset",
+            "label_en": "UI Preset Mode",
+            "label_zh": "界面定制模式",
+            "type": "select"
+          },
+          {
+            "default_val": "myToken",
+            "key": "app_name",
+            "label_en": "App Name",
+            "label_zh": "站点名称",
+            "type": "string"
+          },
+          {
+            "default_val": "#007AFF",
+            "key": "accent_light",
+            "label_en": "Light Accent Hex",
+            "label_zh": "浅色主题强调色",
+            "type": "string"
+          },
+          {
+            "default_val": "#5289F7",
+            "key": "accent_dark",
+            "label_en": "Dark Accent Hex",
+            "label_zh": "深色主题强调色",
+            "type": "string"
+          },
+          {
+            "default_val": "",
+            "key": "footer_text",
+            "label_en": "Footer Text",
+            "label_zh": "页脚文案",
+            "type": "string"
+          }
+        ],
+        "description_en": "Customize app/window title, accent theme presets, brand SVG icon, footer caption, and sidebar visibility or labels with instant live preview",
+        "description_zh": "自定义窗口/站点标题、主题强调色预设、品牌图标 SVG、页脚文案与侧栏导航精简或重命名，保存即实时生效",
+        "entrypoint": "branding-whitelabel",
+        "id": "mytoken-branding",
+        "min_host_version": "0.1.0",
+        "name": "UI Customization",
+        "name_en": "UI Customization",
+        "name_zh": "界面定制",
+        "permissions": [
+          "kv.storage",
+          "ui.slot",
+          "ui.patch",
+          "ui.theme"
+        ],
+        "runtime": "sidecar",
+        "settings_tabs": [
+          {
+            "id": "branding-whitelabel",
+            "keywords": "brand whitelabel theme logo accent sidebar nav minimal custom 界面 定制 品牌 主题 配色 侧栏",
+            "priority": 20,
+            "title_en": "UI Customization",
+            "title_zh": "界面定制"
+          }
+        ],
+        "version": "1.2.0"
+      },
+      "category": "commerce",
+      "history": [
+        {
+          "version": "1.2.0",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-branding-1.2.0-darwin-arm64.mtpkg",
+          "sha256": "b6846f4468836114a0c63adba32a49844b745c12c7ec92d5d5a447393d152b1f",
+          "size": 1172183,
+          "signature": "6fbe088bafd95c8db66c7f040347726dd9572d7f9497ba4c42725b1765ded7365185099f5e9d1530b705ca6ae03ce51c48ea6e3f356630fb08c40d8c096e020c"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-branding-1.2.0-darwin-amd64.mtpkg",
+          "sha256": "ab3cf577c172d23d89de0c0a101c272cf75584e42c7a0bb7042ca411db64baf5",
+          "size": 1272666,
+          "signature": "33733dbeb12ba59d41111a4c4afd1c0c9f36e5f650fecf565b1cf1f63bea54c7cde48de19fc367305a24c1643bf92ef2c7fc4a18e2d1de4ef3e1624698189f09"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-branding-1.2.0-windows-amd64.mtpkg",
+          "sha256": "1796f660e3ad8947ceca321e99d0e6b75409fd63d9c1878cae13d8ac162cb953",
+          "size": 1312328,
+          "signature": "63f2c7321c977d8122c84090ef0004f11e6483c821ded3ec9e89e654e98b66d2f1ebe84dc626eb03d665329542c640a5599f3a90bcf66cc3411da92c5d4a7406"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-branding-1.2.0-windows-arm64.mtpkg",
+          "sha256": "0d0fc20066acaaf9d65cb03624adb2a48179644eec1213a3b78234917a18ac2b",
+          "size": 1175631,
+          "signature": "0afa40e91e42d11214a90b932267edd4ea7de908f9e47cd56f701e3341bcecf2e15422dcd50545709620762af6c2cd268b5c31452cbe567e3d811dddb6f6730d"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-branding-1.2.0-linux-amd64.mtpkg",
+          "sha256": "c53a1e37501b6762810eb060266867549ad8cb0acbc444b9afaf0a21dcd610a0",
+          "size": 1253241,
+          "signature": "f70f86e5d73865dec8c9d88f69f92b5381cc028251c49c310b67a066b23a2273939220e779f71ac98855f2af6ef52d96d3bd96094a7dfef85f79425c822dd504"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-branding-1.2.0-linux-arm64.mtpkg",
+          "sha256": "18b5b51117518011cb6ffe904c43448b4d931f80dc91762910edc75ff7eab123",
+          "size": 1131633,
+          "signature": "4b2cb760c50ce46219e4b0b12e70bc6b09cc8665b3d52c23d4f63b60b1537d0de4f02b1d0f17ca0b4efdcd22dc5449abd601d44107a17c5e48dd89ca56bb8608"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "author": "myToken Official",
+        "config_schema": [
+          {
+            "default_val": "webdav",
+            "key": "backend",
+            "label_en": "Storage Backend",
+            "label_zh": "云存储后端",
+            "type": "select"
+          },
+          {
+            "default_val": "",
+            "key": "endpoint",
+            "label_en": "Endpoint URL",
+            "label_zh": "服务端点 URL",
+            "type": "string"
+          },
+          {
+            "default_val": "/mytoken/backup.mtenc",
+            "key": "bucket_or_path",
+            "label_en": "Bucket or Remote Path",
+            "label_zh": "桶名或远端路径",
+            "type": "string"
+          },
+          {
+            "default_val": "auto",
+            "key": "region",
+            "label_en": "Region (S3 / R2)",
+            "label_zh": "区域 (S3 / R2)",
+            "type": "string"
+          },
+          {
+            "default_val": "",
+            "key": "access_key",
+            "label_en": "Username / Access Key",
+            "label_zh": "用户名 / Access Key",
+            "type": "string"
+          },
+          {
+            "default_val": "",
+            "key": "secret_key",
+            "label_en": "Password / Secret Key",
+            "label_zh": "密码 / Secret Key",
+            "secret": true,
+            "type": "string"
+          },
+          {
+            "default_val": "",
+            "key": "passphrase",
+            "label_en": "E2E Encryption Passphrase",
+            "label_zh": "端到端加密口令",
+            "secret": true,
+            "type": "string"
+          },
+          {
+            "default_val": false,
+            "key": "auto_push",
+            "label_en": "Enable Scheduled Auto Push",
+            "label_zh": "启用定时自动推送",
+            "type": "bool"
+          }
+        ],
+        "cron_tasks": [
+          {
+            "name": "auto_sync",
+            "schedule": "@every 6h",
+            "timeout_seconds": 30
+          }
+        ],
+        "description_en": "End-to-end AES-256-GCM encrypted backup sync across devices via WebDAV (Nextcloud/Jianguoyun) or S3/R2/MinIO with scheduled sync.",
+        "description_zh": "基于 AES-256-GCM 端到端加密的配置跨机同步插件，支持 WebDAV（坚果云 / Nextcloud）与 S3 / Cloudflare R2 / MinIO 定时推送与拉取恢复。",
+        "entrypoint": "cloud-sync",
+        "id": "mytoken-cloud-sync",
+        "min_host_version": "0.1.0",
+        "name": "Cloud Sync",
+        "name_en": "WebDAV / S3 Encrypted Sync",
+        "name_zh": "WebDAV / S3 加密云同步",
+        "permissions": [
+          "backup.sync",
+          "net.http_outbound",
+          "kv.storage",
+          "task.cron",
+          "ui.slot"
+        ],
+        "runtime": "sidecar",
+        "settings_tabs": [
+          {
+            "id": "cloud-sync",
+            "priority": 25,
+            "title_en": "Cloud Sync",
+            "title_zh": "云同步"
+          }
+        ],
+        "slots": [
+          {
+            "priority": 10,
+            "slot_id": "settings.data.extra",
+            "title_en": "Encrypted Cloud Sync",
+            "title_zh": "加密云同步"
+          }
+        ],
+        "version": "1.0.0"
+      },
+      "category": "developer",
+      "history": [
+        {
+          "version": "1.0.0",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-cloud-sync-1.0.0-darwin-arm64.mtpkg",
+          "sha256": "119021d94b7c3133c73d1e9a77cdc28bd12b4df1b7cd7ad3117d0882ee50703b",
+          "size": 2730110,
+          "signature": "c288137e49b7741f33850b0e3522ef985518f245e4059e44f7b74b276e4a1c9cfeaf820a5cc2d6b4bc8dca8f1a69b2c3d7ab7c10979f705a62d42f08e4739302"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-cloud-sync-1.0.0-darwin-amd64.mtpkg",
+          "sha256": "0ce296d771858356ed5b6e57748df2bb2b57b0648e248fbb4f936d1c5f1a5c53",
+          "size": 2978318,
+          "signature": "8bf58d39927204e75514f86daf5a4c058ee0ec41936f19ee437e8db2b54bfd37a0dcd6fad6f2c843016b9da363861c95fdf1fbacd154782905b4a12bf17a3b04"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-cloud-sync-1.0.0-windows-amd64.mtpkg",
+          "sha256": "a44b78fe6d6abcb70a14c91ef98cfd8e2db685014898f560b8263f167712aaaa",
+          "size": 2998943,
+          "signature": "3a46f79d4bbf7c7baa476ecf1280f4b0add613a5fd89fbec5e22a13b6b8ba6b8a369bbbd76e5423aa37082d6c62fa115e6e0d80b50fb4c998fcecc0e28f9c101"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-cloud-sync-1.0.0-windows-arm64.mtpkg",
+          "sha256": "e6cc4b46e3ad9405d41d5bc668d5ed8d266961c507c2cc03c6ba35f288a454a8",
+          "size": 2668265,
+          "signature": "c0b0ed7b910932054f1da60fd832de71e6345e6205c94f8a98c1fd1a88deb8955d1ee708acc9a3c26ecae31ceef61f1a140a9226f1a20669713372b548cf700c"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-cloud-sync-1.0.0-linux-amd64.mtpkg",
+          "sha256": "42a54df106281c01f51a4fceed663800a96806d203de9864417e59e4ee0ccc1f",
+          "size": 2930658,
+          "signature": "b432a0817bf58a7e67ec56d4b97b27fc03f6768396d39befdf96a7c53d9c9981d905b93104245732041248e6dbb5dd0bdf065e2aa44e3291ded248c7e4f98a0f"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-cloud-sync-1.0.0-linux-arm64.mtpkg",
+          "sha256": "3383fee08ddff54fac6ed0c5f0d37d4eebce313ab17c782c63dbca6d3da29c85",
+          "size": 2631464,
+          "signature": "1a61fe1524df3edd3ffbb789374033b9fd7e49f029cca2383a0bcb860c147dc26f9101c99cc016714dbab886e3db7980bf522ec79007d6f173c377deea115b0e"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "allowed_hosts": [
+          "openapi.alipay.com",
+          "api.mch.weixin.qq.com",
+          "api.stripe.com"
+        ],
+        "author": "myToken Official",
+        "config_schema": [
+          {
+            "default_val": "USD",
+            "key": "base_currency",
+            "label_en": "Hub Base Currency",
+            "label_zh": "基准结算币种",
+            "type": "select"
+          },
+          {
+            "default_val": "user-default",
+            "key": "default_user_id",
+            "label_en": "Default Checkout User ID",
+            "label_zh": "默认充值用户 ID",
+            "type": "string"
+          },
+          {
+            "default_val": 30,
+            "key": "order_ttl_minutes",
+            "label_en": "Order Expiration TTL (minutes)",
+            "label_zh": "订单超时时间（分钟）",
+            "type": "int"
+          },
+          {
+            "default_val": true,
+            "key": "sandbox_mode",
+            "label_en": "Sandbox Callback Simulation",
+            "label_zh": "沙盒模拟回调模式",
+            "type": "bool"
+          },
+          {
+            "default_val": "",
+            "key": "stripe_secret_key",
+            "label_en": "Stripe Secret Key",
+            "label_zh": "Stripe Secret Key",
+            "secret": true,
+            "type": "string"
+          },
+          {
+            "default_val": "",
+            "key": "alipay_app_id",
+            "label_en": "Alipay AppID",
+            "label_zh": "支付宝 AppID",
+            "type": "string"
+          },
+          {
+            "default_val": "",
+            "key": "wechat_mch_id",
+            "label_en": "WeChat Pay Merchant ID",
+            "label_zh": "微信支付商户号",
+            "type": "string"
+          },
+          {
+            "default_val": "",
+            "key": "epusdt_endpoint",
+            "label_en": "EPUSDT Endpoint",
+            "label_zh": "EPUSDT 网关地址",
+            "type": "string"
+          }
+        ],
+        "cron_tasks": [
+          {
+            "name": "expire_pending_orders",
+            "schedule": "@every 5m",
+            "timeout_seconds": 15
+          }
+        ],
+        "description_en": "Multi-currency commercial payment checkout and wallet fulfillment plugin supporting Alipay, WeChat Pay, Stripe, and EPUSDT with hub-currency conversion, native QRCode checkout modal, and idempotent wallet crediting.",
+        "description_zh": "多币种商业化支付收银台与钱包履约插件，支持支付宝、微信支付、Stripe 与 EPUSDT 加密支付，提供基准币种精确汇率换算、原生二维码弹窗收银台及幂等钱包入账。",
+        "entrypoint": "mytoken-commerce-pay",
+        "id": "mytoken-commerce-pay",
+        "min_host_version": "0.1.0",
+        "name": "Commerce Pay \u0026 Multi-Currency Checkout",
+        "name_en": "Commerce Pay \u0026 Multi-Currency Checkout",
+        "name_zh": "商业支付与多币种收银台",
+        "pages": [
+          {
+            "audience": "all",
+            "badge_text": "Pay",
+            "icon_svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003crect x=\"3.0\" y=\"5.4\" width=\"18.0\" height=\"13.2\" rx=\"2.6\"/\u003e\u003cpath d=\"M3.0 9.8h18.0M7.0 14.4h3.6\"/\u003e\u003c/svg\u003e",
+            "id": "mytoken-commerce-pay:orders",
+            "priority": 18,
+            "route": "orders",
+            "section": "governance",
+            "title_en": "Orders \u0026 Checkout",
+            "title_zh": "订单与收银台"
+          }
+        ],
+        "permissions": [
+          "kv.storage",
+          "wallet.adjust",
+          "net.http_outbound",
+          "ui.slot",
+          "task.cron"
+        ],
+        "runtime": "sidecar",
+        "slots": [
+          {
+            "priority": 10,
+            "slot_id": "billing.checkout.methods",
+            "title_en": "Multi-Currency Checkout",
+            "title_zh": "多币种收银台"
+          },
+          {
+            "priority": 10,
+            "slot_id": "billing.overview.cards",
+            "title_en": "Multi-Currency Revenue KPI",
+            "title_zh": "多币种营收概览"
+          }
+        ],
+        "version": "0.1.0"
+      },
+      "category": "commerce",
+      "history": [
+        {
+          "version": "0.1.0",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-commerce-pay-0.1.0-darwin-arm64.mtpkg",
+          "sha256": "10e1230cefb1c5f11aeba8d003177828edaa2d0e4c9b43c8554870ed1291195a",
+          "size": 1299755,
+          "signature": "cb62a5be543ee0e509d614559f30cbcb0e38704807a90f7e5b89a996c1976ff352d208f2fc741ef6fb26e0c88f2431822f3caaf5865e67e6951e09fb5270b00b"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-commerce-pay-0.1.0-darwin-amd64.mtpkg",
+          "sha256": "64dfd37b0aef7688aaf5c94eebeae01110ceb4874e6b09cedddb2d22d3c8997f",
+          "size": 1412807,
+          "signature": "72429d85bfc8ed914f470c2f2fdd25af0d5f7e9badc74058cd010df24b2346cc4ce22f4a767f5a0d185d81a9939ef42b857db654747adab3d8a0fc21ad870f0a"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-commerce-pay-0.1.0-windows-amd64.mtpkg",
+          "sha256": "e1b7115b380a8209e29fda71f792b6ae2ee3557c8a9203081f636d73ce403cf6",
+          "size": 1427258,
+          "signature": "0cea5e4300570212411040a6c89fa2f99143cf928e0bd6d5987359e0dd5df1dd32afeb563f7de6081e72b22fae42649d344efa483fb4d4bd82e22ab7ca155b0f"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-commerce-pay-0.1.0-windows-arm64.mtpkg",
+          "sha256": "cb94540acdc30704b928c3b5aee45cfc7b94f635e3d06e239cfe3936c4013f95",
+          "size": 1275658,
+          "signature": "9f84e85ff0c1a272e419fe99c9c1656ea46017d15ec3c9ccee1028a6231ae343b51a4a6fbe9c6ff0f4a281ce5a3d9867f60d58b8db7a71e0a1759bb1bab88801"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-commerce-pay-0.1.0-linux-amd64.mtpkg",
+          "sha256": "306d4a5b554bbed259e5a82fafc930e0d155a17fc048c9a4008b0204299066b2",
+          "size": 1393115,
+          "signature": "62b99b92d8aaceb584276e1b05d6c569cc7501fa88dae368796953032843954c30c62cacad448fdf6ee27bf40a56aa40f9e681bf2d69418bcd8b50b1243a4c04"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-commerce-pay-0.1.0-linux-arm64.mtpkg",
+          "sha256": "1ed05ac1a7b402e2a494faf0b19d6528a791f18cbc4a8d8c5b643bb2b88a9955",
+          "size": 1253850,
+          "signature": "146d37cc186cb784fc9ee6fe6a13143bfba4879542465530bdf0f4e2fa438589e225852ed8bdc015cdc018ecf67c6818410e9b5c4b48b9752efb0e991f45a708"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "allowed_hosts": [
+          "open.feishu.cn",
+          "oapi.dingtalk.com",
+          "qyapi.weixin.qq.com",
+          "hooks.slack.com",
+          "discord.com"
+        ],
+        "author": "myToken Official",
+        "capabilities": [
+          "settlement.replay.v1"
+        ],
+        "config_schema": [
+          {
+            "default_val": "feishu",
+            "key": "channel_type",
+            "label_en": "Delivery Channel",
+            "label_zh": "推送渠道",
+            "type": "select"
+          },
+          {
+            "default_val": "",
+            "key": "webhook_url",
+            "label_en": "Webhook URL",
+            "label_zh": "Webhook 地址",
+            "type": "string"
+          },
+          {
+            "default_val": true,
+            "key": "daily_digest_enabled",
+            "label_en": "Enable Daily Cost Digest",
+            "label_zh": "启用每日成本日报推送",
+            "type": "bool"
+          },
+          {
+            "default_val": true,
+            "key": "weekly_chargeback_enabled",
+            "label_en": "Enable Weekly Chargeback Digest",
+            "label_zh": "启用每周分摊账单推送",
+            "type": "bool"
+          },
+          {
+            "default_val": 3,
+            "key": "anomaly_multiplier",
+            "label_en": "Spend Spike Multiplier (vs 7d Avg)",
+            "label_zh": "消费突增检测倍数 (相对 7 日均线)",
+            "type": "number"
+          },
+          {
+            "default_val": 0.5,
+            "key": "anomaly_min_usd",
+            "label_en": "Anomaly Minimum Spend Floor (USD)",
+            "label_zh": "突增告警最低触发金额 (USD)",
+            "type": "number"
+          },
+          {
+            "default_val": 200,
+            "key": "key_burst_threshold",
+            "label_en": "Per-Key Hourly Burst Threshold (reqs)",
+            "label_zh": "单 Key 小时刷量告警阈值 (次)",
+            "type": "int"
+          }
+        ],
+        "cron_tasks": [
+          {
+            "name": "anomaly_watch",
+            "schedule": "@every 15m",
+            "timeout_seconds": 20
+          },
+          {
+            "name": "daily_digest",
+            "schedule": "0 9 * * *",
+            "timeout_seconds": 25
+          },
+          {
+            "name": "weekly_chargeback",
+            "schedule": "0 9 * * 1",
+            "timeout_seconds": 25
+          }
+        ],
+        "description_en": "Automated cost governance companion: scheduled daily/weekly/monthly digests to Feishu/DingTalk/Slack/Discord, 7-day baseline spend anomaly \u0026 runaway-key watchdog, team chargeback CSV/Markdown statements, and quantified prompt-cache \u0026 routing optimization advice.",
+        "description_zh": "面向个人与团队的自动化成本治理管家：定时推送日报/周报/月报至飞书/钉钉/Slack/Discord，基于 7 日滚动基线自动检测消费突增与单 Key 死循环刷量，一键生成团队财务分摊对账单（Markdown / CSV），并输出可量化的 Prompt 缓存与路由降本建议。",
+        "entrypoint": "cost-reports",
+        "hook_stages": [
+          "post_settle"
+        ],
+        "id": "mytoken-cost-reports",
+        "min_host_version": "0.1.0",
+        "name": "Scheduled Cost Reports \u0026 Spend Guard",
+        "name_en": "Scheduled Cost Reports \u0026 Spend Guard",
+        "name_zh": "定时报表与成本管家",
+        "pages": [
+          {
+            "audience": "admin",
+            "badge_text": "COST",
+            "icon_svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003cpath d=\"M4.5 3.6h11.0l4.0 4.0v12.8a1.6 1.6 0 0 1-1.6 1.6H4.5a1.6 1.6 0 0 1-1.6-1.6V5.2a1.6 1.6 0 0 1 1.6-1.6z\"/\u003e\u003cpath d=\"M15.2 3.6v4.2h4.3\"/\u003e\u003cpath d=\"M7.4 17.0v-3.6M11.2 17.0v-6.2M15.0 17.0v-4.6\"/\u003e\u003c/svg\u003e",
+            "id": "mytoken-cost-reports:console",
+            "priority": 24,
+            "route": "console",
+            "section": "extensions",
+            "title_en": "Cost Reports",
+            "title_zh": "成本管家"
+          }
+        ],
+        "permissions": [
+          "gateway.hook",
+          "usage.read",
+          "kv.storage",
+          "task.cron",
+          "notify.send",
+          "net.http_outbound",
+          "http.route",
+          "ui.slot"
+        ],
+        "runtime": "sidecar",
+        "settings_tabs": [
+          {
+            "id": "mytoken-cost-reports:settings",
+            "keywords": "成本 报表 日报 周报 异常 降本 对账单 cost report digest anomaly chargeback",
+            "priority": 36,
+            "title_en": "Cost Reports",
+            "title_zh": "成本报表"
+          }
+        ],
+        "slots": [
+          {
+            "priority": 18,
+            "slot_id": "usage.summary.cards",
+            "title_en": "Cost Guard \u0026 Savings",
+            "title_zh": "成本守护与降本速览"
+          }
+        ],
+        "version": "1.0.1"
+      },
+      "category": "governance",
+      "history": [
+        {
+          "version": "1.0.1",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-cost-reports-1.0.1-darwin-arm64.mtpkg",
+          "sha256": "f2a47f1031b689a29ec8281e6d0e6e6da9345fb094be14c34f4e14c3f82710d0",
+          "size": 2758276,
+          "signature": "a53199afb31501a1c8061bd746549f554a785526d8c8f0f703712b0976473d7c7410b6dbe661fe9ef3aecc34e54ff7de051f4b6b56dd2e59100f239126b0070c"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-cost-reports-1.0.1-darwin-amd64.mtpkg",
+          "sha256": "8cfc0f789290e490527c1aeb99e26419138cf31c74b02797b91bf4952a0684ee",
+          "size": 3008097,
+          "signature": "1f4d7d5b80bc19d2371e295277fb69991d9034101de40bacd06b5105bd3b907bb7d607eb1355b6948eb8dece514ad04d6bfcd06471f767d29ddb8a38fb55c008"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-cost-reports-1.0.1-windows-amd64.mtpkg",
+          "sha256": "c6e2a355f52e10cca60df4f4a41037dc49c7ff8d598dd044307ebd141fbec5dc",
+          "size": 3029051,
+          "signature": "fe2cf3f03e0919bce736c4c40de30cffa986f427e331c1fe346676b302d09e0f7fddbffbb947421069c94ae3a42a427e42d10d73a7af62c1db6922ab98d73d05"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-cost-reports-1.0.1-windows-arm64.mtpkg",
+          "sha256": "6374c49887fe43d1697f118d0aa2ab4a6d2b8d2b7de95c424b2e9951757a0864",
+          "size": 2694640,
+          "signature": "b3ee38d2d1c2687ed8936d2cc17efd58147a6289044551b3a74b0c59e1129f1b0c01669174e1bc7d69aeb70787e87d4ce41bc3e8ee37dcf878d4720468f1b20a"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-cost-reports-1.0.1-linux-amd64.mtpkg",
+          "sha256": "4f7561d8737fa5f51b5036087345414693e97ac8b8db0b8e762a810582ab4d13",
+          "size": 2960451,
+          "signature": "34d3585bbc4401d01f93154318b671db362d6f7edff3ec604eed2c6ac5c6d9b7e6041021ab761e10afd9a34784891369cdc8d165e0280a7a314df1acd0381c01"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-cost-reports-1.0.1-linux-arm64.mtpkg",
+          "sha256": "897822c989a0209ee54d75cfb09fed78fd6b955e7396ea55456994da5c49dcdf",
+          "size": 2658555,
+          "signature": "bb0c2ddc39f8eb2cdb5f5061785e6d10957d253ba69884098b7bd3f665780f6dd410d7b51d5b9fd7df85518763022f38ec4d144b6658812bd854d5c17d9aa10d"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "author": "myToken Official",
+        "config_schema": [
+          {
+            "default_val": false,
+            "key": "enabled",
+            "label_en": "Enable Intent Router",
+            "label_zh": "启用意图智能路由",
+            "type": "bool"
+          },
+          {
+            "default_val": "auto/intent",
+            "key": "trigger_model",
+            "label_en": "Trigger Model",
+            "label_zh": "触发路由模型名",
+            "type": "string"
+          },
+          {
+            "default_val": "",
+            "key": "classifier_url",
+            "label_en": "Classifier Endpoint URL",
+            "label_zh": "LLM 分类器接口地址",
+            "type": "string"
+          },
+          {
+            "default_val": "gpt-4o-mini",
+            "key": "classifier_model",
+            "label_en": "Classifier Model",
+            "label_zh": "分类器模型",
+            "type": "string"
+          },
+          {
+            "default_val": "",
+            "key": "classifier_api_key",
+            "label_en": "Classifier API Key",
+            "label_zh": "分类器 API Key",
+            "secret": true,
+            "type": "string"
+          },
+          {
+            "default_val": 2500,
+            "key": "timeout_ms",
+            "label_en": "Classifier Timeout (ms)",
+            "label_zh": "分类超时 (毫秒)",
+            "type": "int"
+          }
+        ],
+        "description_en": "Classifies each turn's intent via a fast classifier model or keyword rules (complex coding, reasoning, quick QA, translation) and routes to the best-fit model with decision traces.",
+        "description_zh": "按每轮用户意图（复杂编码/架构推理/简单问答/翻译总结）通过轻量分类器或规则将请求自动路由至最匹配模型，并记录每轮路由决策轨迹。",
+        "entrypoint": "intent-router",
+        "id": "mytoken-intent-router",
+        "min_host_version": "0.1.0",
+        "name": "Intent Router",
+        "name_en": "AI Intent Router",
+        "name_zh": "AI 意图智能路由",
+        "pages": [
+          {
+            "audience": "admin",
+            "badge_text": "INTENT",
+            "icon_svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003cpath d=\"M4.0 12.0h5.4c2.4 0 3.2-5.4 6.6-5.4h4.0\"/\u003e\u003cpath d=\"M9.4 12.0c2.4 0 3.2 5.4 6.6 5.4h4.0\"/\u003e\u003cpath d=\"M17.4 4.0L20.0 6.6l-2.6 2.6\"/\u003e\u003cpath d=\"M17.4 14.8l2.6 2.6-2.6 2.6\"/\u003e\u003c/svg\u003e",
+            "id": "mytoken-intent-router:traces",
+            "priority": 24,
+            "route": "traces",
+            "section": "governance",
+            "title_en": "Intent Router",
+            "title_zh": "意图路由"
+          }
+        ],
+        "permissions": [
+          "gateway.hook",
+          "net.http_outbound",
+          "kv.storage",
+          "ui.slot"
+        ],
+        "runtime": "sidecar",
+        "slots": [
+          {
+            "priority": 20,
+            "slot_id": "scheduler.diag.extra",
+            "title_en": "Intent Routing Traces",
+            "title_zh": "意图路由决策轨迹"
+          }
+        ],
+        "version": "1.0.1"
+      },
+      "category": "governance",
+      "history": [
+        {
+          "version": "1.0.1",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-intent-router-1.0.1-darwin-arm64.mtpkg",
+          "sha256": "1b204ce76c2b8c91950255534ea5e3e4f2f55396c37a3f0761d56103eeee5c05",
+          "size": 2712061,
+          "signature": "5c2998bc8d78c5e3178268f701004b8551cb867ed46dd21c401a2d84e4aed6e6ba5605bf73d7bdff5edf75d07ae0379dd465b237a1b072bf49f7ab1c8956b200"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-intent-router-1.0.1-darwin-amd64.mtpkg",
+          "sha256": "5f926fb63de65734ce4c66ab4e3b7b3cb8a7fedf965a67a3c760c0c88ae5526f",
+          "size": 2957603,
+          "signature": "f88fe0c99033ce85bac5732410937e240f89b6c4ffd815bd565eafbfabe2198f1a569be6d942e95cfe7830f16ab55d408f091cb6f16ea66b084ce99ba6775f0c"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-intent-router-1.0.1-windows-amd64.mtpkg",
+          "sha256": "0ed234d6d6ecf025e16eff65b1147765679a8a8d1e0e55e688cade50f6b9b3af",
+          "size": 2978868,
+          "signature": "eb261046846d91d4a9dd5e629fc2fec34fb9bb7de1f82ed26efffa0bb702d8c2e5e5e13932ddad7d706559dbf327f3784f5ff959f4b73a115372ffce70847703"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-intent-router-1.0.1-windows-arm64.mtpkg",
+          "sha256": "1d97f217a310605651a74233b6bccf50e20016b0fc651987ffe56f9898afd4fd",
+          "size": 2652414,
+          "signature": "1f351c00c1b0f2638a8e34cd2945c53b6b20e939bc8b295a675f5a207ad3042295e9bebfc772544411f16e9ec4d99a7be8681fc93ee3531fb069d3daeee75f09"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-intent-router-1.0.1-linux-amd64.mtpkg",
+          "sha256": "b0f8553bfbf08a90bb947e0b7aee48cf1d6beb1faf57432830c38ca7d5866926",
+          "size": 2910681,
+          "signature": "d570c688eb517ebdf78e201ff4419c22eb264c134b5a4919f87e83c8b0ecb3f0f46761bd77029b8fd13640ef6e6016d1408aae29cd2ad72dd424d9cf92c7d904"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-intent-router-1.0.1-linux-arm64.mtpkg",
+          "sha256": "91e96ec07f76481a944fff4c8ac41a40edf1562b0c81d741290744d440005e25",
+          "size": 2613324,
+          "signature": "612dfd2d725647f7076c60ec02b8fe33865ac9a453a929e449fa0f61e044435641de7ed84864b0184c94488da87d4abe8e10e442e4c4adb98a870d351418340b"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "allowed_hosts": [
+          "smtp.qq.com",
+          "smtp.163.com",
+          "smtp.exmail.qq.com",
+          "smtp.qiye.aliyun.com",
+          "smtp.gmail.com",
+          "smtp.office365.com",
+          "api.resend.com",
+          "api.sendgrid.com"
+        ],
+        "author": "myToken Official",
+        "config_schema": [
+          {
+            "key": "vault_secret",
+            "label_en": "Mail Credentials Vault Secret (Optional)",
+            "label_zh": "邮件凭据 Vault 加密密钥（可选，启用宿主密文保护）",
+            "secret": true,
+            "type": "string"
+          },
+          {
+            "default_val": "myToken",
+            "key": "app_name",
+            "label_en": "Brand App Name in Emails",
+            "label_zh": "邮件落款应用名",
+            "type": "string"
+          },
+          {
+            "default_val": 60,
+            "key": "hourly_limit",
+            "label_en": "Hourly Send Rate Limit",
+            "label_zh": "每小时最大发信量（防风暴上限）",
+            "type": "int"
+          }
+        ],
+        "cron_tasks": [
+          {
+            "name": "daily_mail_digest",
+            "schedule": "0 21 * * *",
+            "timeout_seconds": 30
+          }
+        ],
+        "description_en": "Unified email delivery \u0026 templated notification center supporting zero-CGO SMTP (SSL/STARTTLS/Plain with 8 provider presets) and Resend/HTTP Mailer with AES-256-GCM encrypted secrets, 10 built-in + custom message templates, live preview, gateway alerts, daily digest cron, and shared HTTP send APIs.",
+        "description_zh": "全站统一邮件发信服务与多场景通知中心：原生零 CGO 支持 SMTP（SSL/STARTTLS/明文，内置 QQ/163/腾讯企邮/阿里企邮/Gmail/Outlook/AWS SES 预设）与 Resend/HTTP 发信，AES-256-GCM 密文保护凭据；提供 10 套内置+自定义消息内容模板面板（变量插值、HTML/Markdown 实时预览与样信试发），自动监听网关故障/预算/额度告警、定时日报及统一 HTTP 发信 API。",
+        "entrypoint": "mail-notify",
+        "id": "mytoken-mail-notify",
+        "min_host_version": "0.1.0",
+        "name": "Mail Service \u0026 Notification Center",
+        "name_en": "Mail Service \u0026 Notification Center",
+        "name_zh": "邮件服务与通知中心",
+        "pages": [
+          {
+            "audience": "admin",
+            "badge_text": "MAIL",
+            "icon_svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003crect x=\"3.0\" y=\"5.0\" width=\"18.0\" height=\"14.0\" rx=\"2.6\"/\u003e\u003cpath d=\"M3.8 7.2l8.2 6.0 8.2-6.0\"/\u003e\u003c/svg\u003e",
+            "id": "mytoken-mail-notify:mail",
+            "priority": 27,
+            "route": "mail",
+            "section": "extensions",
+            "title_en": "Mail Center",
+            "title_zh": "邮件通知"
+          }
+        ],
+        "permissions": [
+          "gateway.hook",
+          "usage.read",
+          "notify.send",
+          "task.cron",
+          "net.http_outbound",
+          "http.route",
+          "kv.storage",
+          "ui.slot"
+        ],
+        "runtime": "sidecar",
+        "version": "1.0.0"
+      },
+      "category": "governance",
+      "history": [
+        {
+          "version": "1.0.0",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-mail-notify-1.0.0-darwin-arm64.mtpkg",
+          "sha256": "67b98c7b77b30c6f6bf4fddf59ab86fab485f9dada51dea3ff0023f87e848a3b",
+          "size": 2939489,
+          "signature": "da34f6bb6d38d26ce871a029807f62aa39a8a7549ffa771609b55ca33f2d5942fe3bf87a8af6d4eb92af4d25ea2017740265f219af01765317cf2939e47ffa0b"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-mail-notify-1.0.0-darwin-amd64.mtpkg",
+          "sha256": "ad01476fec8d0cefeff972dc9970742edf2b871824e12e0c9c9ff51288fb71c6",
+          "size": 3205544,
+          "signature": "96a03985d8f10d87b5f83ad20cb1dc4b266029c8a08450028b75f4fc5a7fbd86a860b53d203fe94992ce740207402446cb0357b3fd795a7b027ea7748596240b"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-mail-notify-1.0.0-windows-amd64.mtpkg",
+          "sha256": "8b08417442700a84a75abc4823af1a1eb60fb0250e9424ff4e33a0b155881539",
+          "size": 3223425,
+          "signature": "d7eb18d831bf93dac1d8ee07ff6388f8f420c1b29658c2919f2d9dd5befdc6cbd2e9b13431e4661c34e7e9f73950a6da946a659db7067ebb748af3142b0dfd00"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-mail-notify-1.0.0-windows-arm64.mtpkg",
+          "sha256": "a72a7a016aca12ff1959ae24ef9d59533b0954825c8a2de744b1591f6ef49e15",
+          "size": 2872052,
+          "signature": "a637962cffbf534db8bb65509012c3b65bdf37ed49533850cb12cdfcb0717d9e3c8caf313fd5331dc582ae118107a4e60d062e4bf2930704a4c35818c8dc9702"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-mail-notify-1.0.0-linux-amd64.mtpkg",
+          "sha256": "5d839a2c3728467f7052befb3298acdb15065e45074b150b74df8b77f1e87fac",
+          "size": 3150705,
+          "signature": "df22b4b1af7626d00a74f8f877241fe59fc0443f12d12c10dabcd2d065bb1eea99b761e7c62ab479fda61f4adfa3b96b15cfef9a228705cba1516523566cf205"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-mail-notify-1.0.0-linux-arm64.mtpkg",
+          "sha256": "b14b148c71c1dd40699bddf096f0f635faff33c10a728239e91ee9f218aeb048",
+          "size": 2830223,
+          "signature": "711ed7c6aa8c274631a7e07ac418de423b39c56fcf5369822a29926d613820b2d990a7d1be936cd93cc52208526427fcc3b7e153c836d23971c56f09d578230c"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "author": "myToken Official",
+        "config_schema": [
+          {
+            "default_val": 10,
+            "key": "on_demand_threshold",
+            "label_en": "Tools-on-Demand Threshold",
+            "label_zh": "按需加载工具阈值",
+            "type": "int"
+          },
+          {
+            "default_val": true,
+            "key": "enabled",
+            "label_en": "Enable Hub Router",
+            "label_zh": "启用聚合路由",
+            "type": "bool"
+          }
+        ],
+        "description_en": "Aggregates multiple upstream MCP servers behind one Streamable HTTP endpoint with automatic Tools-on-Demand (find_tools + call_tool with EN/CJK search) past 10 tools.",
+        "description_zh": "将多个上游 MCP 服务器聚合为单一 Streamable HTTP 入口，超过 10 个工具时自动切换为按需搜索加载 (find_tools + call_tool，支持中英文分词)，显著节省 Agent 上下文 Token。",
+        "entrypoint": "mcp-hub",
+        "id": "mytoken-mcp-hub",
+        "min_host_version": "0.1.0",
+        "name": "MCP Hub Router",
+        "name_en": "MCP Hub Router",
+        "name_zh": "MCP 聚合路由中心",
+        "pages": [
+          {
+            "audience": "all",
+            "badge_text": "MCP",
+            "icon_svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003cpath d=\"M11.6 6.0l6.4 6.4\"/\u003e\u003cpath d=\"M13.6 8.0l3.0-3.0M16.2 10.6l3.0-3.0\"/\u003e\u003cpath d=\"M12.4 6.8L9.0 10.2a3.82 3.82 0 0 0 5.4 5.4l3.4-3.4\"/\u003e\u003cpath d=\"M9.0 15.6l-3.8 3.8\"/\u003e\u003c/svg\u003e",
+            "id": "mytoken-mcp-hub:hub",
+            "priority": 20,
+            "route": "hub",
+            "section": "extensions",
+            "title_en": "MCP Hub",
+            "title_zh": "MCP 聚合"
+          }
+        ],
+        "permissions": [
+          "http.route",
+          "net.http_outbound",
+          "kv.storage",
+          "ui.slot"
+        ],
+        "runtime": "sidecar",
+        "version": "1.0.0"
+      },
+      "category": "developer",
+      "history": [
+        {
+          "version": "1.0.0",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-mcp-hub-1.0.0-darwin-arm64.mtpkg",
+          "sha256": "0807cee90ad755594bc4f97006eade1f0c2db607da0124f47372fac9897f66dc",
+          "size": 2740308,
+          "signature": "b7b7e7d1253207eb8592e2d094e52613c7b0de2fa77940e74401d951cbe324c3f9ced0e5dd731809c070fe64bfb3b542ab1545e6ea550cb22ffe6b681dfd530e"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-mcp-hub-1.0.0-darwin-amd64.mtpkg",
+          "sha256": "ede32b068bedad0ac4249b86f52b76d8edb6a0f91fbe48c96d83210eb3fd3050",
+          "size": 2985046,
+          "signature": "7cbde8df80d0ceab6460b177c9e2a5e7f57b593314c4b8d1d34c83f43713c1c960690cf1ab8747995e1a4a008cec7100d5d3142c4af657a182efffc22e3fb90d"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-mcp-hub-1.0.0-windows-amd64.mtpkg",
+          "sha256": "8500b77b23130ac3f1ad2178fd02784215a2d20df217a3e635a78724140a8ef9",
+          "size": 3010590,
+          "signature": "ce09ea96e79d5b2b72b81bf578db3ca627821df583e067d9364115900eafd5cbd0e347b83027172e60ba5e9a9ba94b7af74a7fbd72caa73c5f7b4032f40ceb03"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-mcp-hub-1.0.0-windows-arm64.mtpkg",
+          "sha256": "8b77df65cde8c1e391518d8eda34b8234b22c3ec61f6a066918c39d35c2f076b",
+          "size": 2680207,
+          "signature": "6d9de77b1541829b84460bc071348e8185f390f5f09894c1c86ef86db7f52bb5306ed4a17a069f3fd2aa4b6dd8c420242b0ef5a52c5411ff54c6460d250cb60c"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-mcp-hub-1.0.0-linux-amd64.mtpkg",
+          "sha256": "7406571063f0a02ba719b150f0f01b83a221846c1621edce27d89fc531c17a67",
+          "size": 2937792,
+          "signature": "710db8323ae668483b98b1583a77ddcffb2fe481027a7e1cddf40cd0c95285a4009ab5afaf5459b5ff83aa24c80ea3219365de49c7e1928b2034dbd6658e100b"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-mcp-hub-1.0.0-linux-arm64.mtpkg",
+          "sha256": "af3fefa6aa409ada0819ed924ea4a9928dc5fd7fce92dff44beaa4388e0b7117",
+          "size": 2640152,
+          "signature": "96db2e9bebf6e390a9ad5e9437d0f387876a95417993620ed5f788304d0dc4fa2bef50380bb4c5da6123d828edd832ba058f2987af135957f052be70955c8b02"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "author": "myToken Official",
+        "config_schema": [
+          {
+            "default_val": "https://api.openai.com/v1",
+            "key": "default_base_url",
+            "label_en": "Default Upstream Base URL",
+            "label_zh": "默认媒体上游 Base URL",
+            "type": "string"
+          },
+          {
+            "default_val": "gpt-image-1",
+            "key": "image_default_model",
+            "label_en": "Default Image Model",
+            "label_zh": "默认图像模型",
+            "type": "string"
+          },
+          {
+            "default_val": "alloy",
+            "key": "tts_default_voice",
+            "label_en": "Default TTS Voice",
+            "label_zh": "默认语音音色",
+            "type": "string"
+          }
+        ],
+        "description_en": "Unified multimodal HTTP gateway for /v1/images/generations, /v1/audio/speech, /v1/audio/transcriptions, /v1/embeddings, and /v1/rerank with per-modality upstream routing (OpenAI, Flux, SiliconFlow, DashScope, Ollama) and a built-in Studio \u0026 Gallery view.",
+        "description_zh": "补齐文本对话以外的全栈多模态路由：通过统一 HTTP 端点承接 /v1/images/generations、/v1/audio/speech、/v1/audio/transcriptions、/v1/embeddings 与 /v1/rerank，支持按模态分流至 OpenAI / Flux / SiliconFlow / DashScope / Ollama，并内置工坊快捷测试与媒体画廊记录。",
+        "entrypoint": "media-studio",
+        "id": "mytoken-media-studio",
+        "min_host_version": "0.1.0",
+        "name": "Unified Media Gateway (Images / Audio / Embeddings / Rerank)",
+        "name_en": "Media Studio Gateway",
+        "name_zh": "多模态媒体统一网关",
+        "pages": [
+          {
+            "audience": "all",
+            "badge_text": "MEDIA",
+            "icon_svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003crect x=\"3.2\" y=\"4.4\" width=\"17.6\" height=\"15.2\" rx=\"2.6\"/\u003e\u003ccircle cx=\"8.6\" cy=\"9.6\" r=\"1.6\"/\u003e\u003cpath d=\"M3.8 16.8l4.8-4.4 3.4 3.0 2.8-2.4 5.4 4.2\"/\u003e\u003c/svg\u003e",
+            "id": "mytoken-media-studio:studio",
+            "priority": 15,
+            "route": "studio",
+            "section": "workspace",
+            "title_en": "Media Studio",
+            "title_zh": "媒体工坊"
+          }
+        ],
+        "permissions": [
+          "http.route",
+          "net.http_outbound",
+          "kv.storage",
+          "ui.slot"
+        ],
+        "runtime": "sidecar",
+        "version": "1.0.0"
+      },
+      "category": "developer",
+      "history": [
+        {
+          "version": "1.0.0",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-media-studio-1.0.0-darwin-arm64.mtpkg",
+          "sha256": "50ac18275af011b0804c3aede606da23a03923c0e577711a0c63d0d68b299bb9",
+          "size": 2701352,
+          "signature": "934479284a3a2281546aa1e7911d02e74d7c0a1465e27de777c2ca4134dd4875843d163e99795f4482b63dcf3245adadfd041b0cbf5f5f251859ce01a011890a"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-media-studio-1.0.0-darwin-amd64.mtpkg",
+          "sha256": "cde58a59e2f420468ef6515d04604ec7e8b2a2b7f225a68a377eabf89ed6d1bd",
+          "size": 2944959,
+          "signature": "d3c42dc96943e5152ee843a9c37dd9f46f752f02214c62b99db091998eaac225180d05f4de476e543f6aeb756dfcf0fd45036f4b96be47542cfaf2d8cd0c4403"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-media-studio-1.0.0-windows-amd64.mtpkg",
+          "sha256": "8579872eadd42a22f32f0c01699a36aefc5a85c2fbf6701f16b78eb9a5fb4faf",
+          "size": 2965703,
+          "signature": "a076cc2a036bc85251002fbb959c79ee5b73e75fad5ea6832b708cf0e02876267d1ec822852229ebe0a3238ecff7b1d6624c62a7fe65cbcc89141b1f49bc380e"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-media-studio-1.0.0-windows-arm64.mtpkg",
+          "sha256": "0b0bc7348a9ac9983de35167c0866bd38d574490bbfe023c802ba5edb8fdec9b",
+          "size": 2641079,
+          "signature": "9ed7409e61ef94b80df5151f7b7b2f357fde70e511d740578a32b85f047a8b84664186f76430c45ef9e0039684d826983daf128bd41480294a84d7437e5ea907"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-media-studio-1.0.0-linux-amd64.mtpkg",
+          "sha256": "464ef3ac9a402debb90115c44f806eeb849a72225777d8f97805c1d69d53c365",
+          "size": 2897518,
+          "signature": "e8b5c45f3f87e64fe5d0bc0158f3e7dc9c6f6247d6121151bd9a7757adf9ec1a0c7dd2fb51136d6934d3bc9741684fee6d52d9f01cd52cae05aaf41dc1e3bb0e"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-media-studio-1.0.0-linux-arm64.mtpkg",
+          "sha256": "a299ffe5696212de42f76c98f2709984ad9bef4f7ffb8eacebf956ab08c6ab18",
+          "size": 2603353,
+          "signature": "566956b2f6e50e665ca7f9466aa6ade05d12a451db43fbd6770722fe44421aff4082067f2805a585c15e3210dd70f011351896d4208033116702965933b1fd07"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "author": "myToken Official",
+        "config_schema": [
+          {
+            "default_val": "openrouter",
+            "key": "pricing_source",
+            "label_en": "Default Pricing Source",
+            "label_zh": "默认公开价格源",
+            "type": "select"
+          },
+          {
+            "default_val": 25,
+            "key": "timeout_seconds",
+            "label_en": "Probe Timeout (seconds)",
+            "label_zh": "单次探针超时（秒）",
+            "type": "int"
+          }
+        ],
+        "cron_tasks": [
+          {
+            "name": "benchmark_sweep",
+            "schedule": "@every 30m",
+            "timeout_seconds": 60
+          }
+        ],
+        "description_en": "Live channel benchmarking (streaming TTFT, tok/s throughput, rolling availability), deterministic anti-downgrade model integrity probing, and automated OpenRouter / LiteLLM pricing catalog diffing.",
+        "description_zh": "多渠道质量监控与定价同步工具：实测上游流式首字延迟 (TTFT)、输出吞吐 (tok/s) 与滚动可用率；内置确定性结构化推理防掺水探针识别偷偷降级替换；支持拉取 OpenRouter / LiteLLM 公开价格库自动比对费率差异。",
+        "entrypoint": "model-benchmark",
+        "id": "mytoken-model-benchmark",
+        "min_host_version": "0.1.0",
+        "name": "Channel Benchmark, Anti-Downgrade Probe \u0026 Price Sync",
+        "name_en": "Benchmark, Integrity \u0026 Price Sync",
+        "name_zh": "渠道测速、防掺水探针与价格同步",
+        "pages": [
+          {
+            "audience": "admin",
+            "badge_text": "BENCH",
+            "icon_svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003ccircle cx=\"12\" cy=\"13.2\" r=\"7.4\"/\u003e\u003cpath d=\"M12 13.2l3.4-3.4\"/\u003e\u003cpath d=\"M9.2 3.2h5.6M12 3.2v2.6\"/\u003e\u003cpath d=\"M17.6 7.4l1.6-1.6\"/\u003e\u003c/svg\u003e",
+            "id": "mytoken-model-benchmark:bench",
+            "priority": 27,
+            "route": "bench",
+            "section": "governance",
+            "title_en": "Benchmark",
+            "title_zh": "测速与防掺水"
+          }
+        ],
+        "patches": [
+          {
+            "after_id": "status",
+            "column": {
+              "id": "bench_score",
+              "renderer": "slot:providers.row.badges",
+              "title_en": "Bench",
+              "title_zh": "测速 / 评级",
+              "width": 120
+            },
+            "description": "在渠道列表注入最新测速吞吐与防掺水评级列",
+            "enabled": true,
+            "id": "bench-provider-col",
+            "op": "insert_column",
+            "plugin_id": "mytoken-model-benchmark",
+            "priority": 16,
+            "target": "v1:table:providers"
+          }
+        ],
+        "permissions": [
+          "task.cron",
+          "net.http_outbound",
+          "kv.storage",
+          "ui.slot",
+          "ui.patch"
+        ],
+        "runtime": "sidecar",
+        "slots": [
+          {
+            "priority": 16,
+            "slot_id": "providers.row.badges",
+            "title_en": "Channel Speed \u0026 Integrity Badge",
+            "title_zh": "渠道测速与防掺水评级"
+          }
+        ],
+        "version": "1.0.1"
+      },
+      "category": "developer",
+      "history": [
+        {
+          "version": "1.0.1",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-model-benchmark-1.0.1-darwin-arm64.mtpkg",
+          "sha256": "a9a138cfdccf0c1972f299ef4dd0a870368df9431401692d00a9cbf68988ef90",
+          "size": 2728076,
+          "signature": "d77fa332d217334694ec42cf7044294d01ca6e1e3799915c3b4f16ff8af6b0f7957cfd5a0b9850bb09f3586b7adaa6166a4f114f36abd00e5c1c5103ffba2209"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-model-benchmark-1.0.1-darwin-amd64.mtpkg",
+          "sha256": "30a550c1e1862f237d820b7d736f2614ec83e7983e1638a9032836e521943040",
+          "size": 2974551,
+          "signature": "a42b641f9b470efd06ddc97f6dacb056b742d940c0db690d20b6d9d8141664a7e9bf03792a7b0c8b0a7e983f9041ecb0f6df54546e3e6a59bbf0718b31b8eb09"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-model-benchmark-1.0.1-windows-amd64.mtpkg",
+          "sha256": "ab325ff319751af28aceaee7e91eaabc5eeef99a86e8a93cc260a5fefebeee6a",
+          "size": 2996889,
+          "signature": "b32833da447cee30fb1a673852aa376ed6110a513223da8c7e3a8b09476d927762673f76c0bba44e35393ef4f2432a503613a37648a35bbd84952045ae866a0d"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-model-benchmark-1.0.1-windows-arm64.mtpkg",
+          "sha256": "936a55f62da4e12df3537efed0f99a82cdd7beffd405a592c836654a821a875e",
+          "size": 2666631,
+          "signature": "cc3cc4854f4c31ca1a8d83a7504eecf3bf8b7be6de79672d7a0f89817efe804e2179746a383e9bd1efcec3df4df65acc250ea37f95775457d9b346b7b4dad70f"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-model-benchmark-1.0.1-linux-amd64.mtpkg",
+          "sha256": "2be7269f0eccb887ccb7086503796b116a45c3fcdebf98a5beb7520e640c17bb",
+          "size": 2924657,
+          "signature": "5ea0129efbc958bb8981c2603fccffbec4d56ec9828aeeb6a1cc0d946ffed1854f24eb0b69c22cb2a50b0d241a51a1b76052ab6b4bc3c6ab365f25873e247d0c"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-model-benchmark-1.0.1-linux-arm64.mtpkg",
+          "sha256": "c2a72a47ef443ff12674338a3597480700cf25e8216b69ce74b12c4b3c5a9cf7",
+          "size": 2627924,
+          "signature": "382ebaeb98ef108bcc8352515f63deea853a541235b614fcb8d07c32013228a9b541adce829c4f5f69679dd1ff713b761ba32ec9b940f9e1ac0cd67830fbf20b"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "author": "myToken Official",
+        "config_schema": [
+          {
+            "default_val": true,
+            "key": "enabled",
+            "label_en": "Enable Moderation",
+            "label_zh": "启用内容审核",
+            "type": "bool"
+          },
+          {
+            "default_val": "同步拦截",
+            "key": "mode",
+            "label_en": "Moderation Mode",
+            "label_zh": "审核模式",
+            "type": "select"
+          },
+          {
+            "default_val": "请求内容触发安全审核策略，已被拦截。",
+            "key": "safe_message",
+            "label_en": "Safe Block Message",
+            "label_zh": "拦截安全提示",
+            "type": "string"
+          }
+        ],
+        "description_en": "Hot-path keyword and SHA-256 content-hash moderation engine with sync HTTP 400 blocking and async observation modes",
+        "description_zh": "基于关键词与 SHA-256 哈希的热路径内容风控审核引擎，支持同步 400 拦截与异步观察标记",
+        "entrypoint": "moderation-wasm",
+        "id": "mytoken-moderation",
+        "min_host_version": "0.1.0",
+        "name": "Content Moderation",
+        "name_en": "Content Moderation",
+        "name_zh": "内容安全审核（WASM）",
+        "pages": [
+          {
+            "audience": "admin",
+            "badge_text": "GUARD",
+            "icon_svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003cpath d=\"M12 3.0L4.4 6.2v5.6c0 4.6 3.2 7.8 7.6 9.2 4.4-1.4 7.6-4.6 7.6-9.2V6.2L12 3.0z\"/\u003e\u003cpath d=\"M8.8 12.2l2.2 2.2 4.4-4.6\"/\u003e\u003c/svg\u003e",
+            "id": "mytoken-moderation:rules",
+            "priority": 20,
+            "route": "rules",
+            "section": "governance",
+            "title_en": "Moderation",
+            "title_zh": "内容风控"
+          }
+        ],
+        "patches": [
+          {
+            "after_id": "status",
+            "column": {
+              "id": "moderation_status",
+              "renderer": "meta:moderation_status",
+              "title_en": "Moderation",
+              "title_zh": "审核",
+              "width": 96
+            },
+            "description": "Insert Moderation status column into Usage Logs table",
+            "enabled": true,
+            "id": "mod-usage-col",
+            "op": "insert_column",
+            "plugin_id": "mytoken-moderation",
+            "priority": 10,
+            "target": "v1:table:usage_logs"
+          },
+          {
+            "description": "Configure per-group content moderation toggle and enforcement mode",
+            "enabled": true,
+            "fields": [
+              {
+                "default_val": true,
+                "input_kind": "switch",
+                "key": "moderation_enabled",
+                "label_en": "Enable Content Moderation",
+                "label_zh": "启用内容审核",
+                "subtitle_en": "Inspect traffic in this group using keyword and SHA-256 hash rules",
+                "subtitle_zh": "对该分组流量执行关键词与 SHA-256 哈希风控检测"
+              },
+              {
+                "default_val": "同步拦截",
+                "input_kind": "select",
+                "key": "moderation_mode",
+                "label_en": "Moderation Mode",
+                "label_zh": "审核执行模式",
+                "options": [
+                  "同步拦截",
+                  "异步观察"
+                ],
+                "subtitle_en": "Sync Block rejects with HTTP 400; Async Observe allows traffic and annotates logs",
+                "subtitle_zh": "「同步拦截」命中时直接返回 HTTP 400；「异步观察」放行并记录审核标记"
+              }
+            ],
+            "id": "mod-group-policy",
+            "item_id": "moderation_policy",
+            "label_en": "Content Moderation Policy",
+            "label_zh": "内容审核策略",
+            "op": "append_section",
+            "plugin_id": "mytoken-moderation",
+            "priority": 20,
+            "target": "v1:form:group_edit"
+          }
+        ],
+        "permissions": [
+          "gateway.hook",
+          "kv.storage",
+          "ui.slot",
+          "ui.patch"
+        ],
+        "runtime": "sidecar",
+        "version": "1.1.0"
+      },
+      "category": "governance",
+      "history": [
+        {
+          "version": "1.1.0",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-moderation-1.1.0-darwin-arm64.mtpkg",
+          "sha256": "44b938bd3f431391f95d4a808026d99b35bd41c706e23470fd1119293341ee5d",
+          "size": 1907997,
+          "signature": "e91a40d106d616dee4e2dfb6373aef6154aecbe8dca4d0c58aac22bb331ee962a234228159e6f790f615a17a32cf28dd8fed61b9558f8809d9187ed59d8fd20e"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-moderation-1.1.0-darwin-amd64.mtpkg",
+          "sha256": "4b232f27a5d5b1b715b4cb01202b8841b17e1c032a8d64fa0038ce5535ea4c22",
+          "size": 2066745,
+          "signature": "624bffb41e4d39ea31734b579487e01ef162286a271bc013ddbffbfad835573c993349a070cadc6fe0e441fa026d10d9eeba745b87c8da4577a25881ae7c7d01"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-moderation-1.1.0-windows-amd64.mtpkg",
+          "sha256": "f93a62ebbdf92c2359054c0efe02ef9e10675eea8d676ba094513e784e2569d2",
+          "size": 2076898,
+          "signature": "1c92c2aad2d12c22d6f179be680ff261de8f80de040261d432115e88475ae3f306983fc96e5356d5b896357c70dc1b9a05cdfae18673a0fdfdbbec45834ecc0f"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-moderation-1.1.0-windows-arm64.mtpkg",
+          "sha256": "8208870f7b245bf0b8e2f63ca24e0b4c825f6dc98e6a69b3f463fc748b468ace",
+          "size": 1864244,
+          "signature": "a2c4da803224c507cedb0e434b995e3177d55a10d4871021baed8dbead50957968a0b8f01d49c11b456baa6a57c4444128e38631ce75d1d54b5a355f6a61270f"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-moderation-1.1.0-linux-amd64.mtpkg",
+          "sha256": "931b1de237a3556b0230d08d1f587a4ec8863282fe9ed10c198f8dbd4b500598",
+          "size": 2025726,
+          "signature": "324603c7b3e73db67fa717928bdd7489157c3a64733c5950355a150dcdb1546d50d1d501846cc06faa4d355fd62427728a8324bc860bda9d004e202f03970c0d"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-moderation-1.1.0-linux-arm64.mtpkg",
+          "sha256": "5cc77ddcb30eedef4f4731dd5c1024a4c38d78e0ed526a268f39e8f93f7572ec",
+          "size": 1831386,
+          "signature": "77bf473c7090800491633545f6562ff402f65eab433dc8fea9cbc3011bf222d1260eb698f3b6e4b901b6b5288595428c2e15d4611bc32dc01a02e12cc5f8980d"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "allowed_hosts": [
+          "open.feishu.cn",
+          "oapi.dingtalk.com",
+          "qyapi.weixin.qq.com",
+          "api.telegram.org",
+          "hooks.slack.com",
+          "discord.com"
+        ],
+        "author": "myToken Official",
+        "config_schema": [
+          {
+            "default_val": "feishu",
+            "key": "channel_type",
+            "label_en": "Channel Type",
+            "label_zh": "推送渠道",
+            "type": "select"
+          },
+          {
+            "default_val": "",
+            "key": "webhook_url",
+            "label_en": "Webhook URL",
+            "label_zh": "Webhook / Bot 地址",
+            "type": "string"
+          },
+          {
+            "default_val": 80,
+            "key": "budget_alert_pct",
+            "label_en": "Daily Budget Alert (%)",
+            "label_zh": "日预算告警阈值 (%)",
+            "type": "int"
+          }
+        ],
+        "cron_tasks": [
+          {
+            "name": "daily_cost_digest",
+            "schedule": "0 21 * * *",
+            "timeout_seconds": 20
+          }
+        ],
+        "description_en": "Real-time IM alert cards and scheduled daily cost digests for Feishu, DingTalk, WeCom, Telegram, Slack, and Discord with HMAC signing, cooldown deduplication, budget thresholds, and error burst detection.",
+        "description_zh": "原生支持飞书（含签名校验）、钉钉（含加签）、企业微信、Telegram、Slack 与 Discord 卡片告警；实时监听预算阈值、429/5xx 故障尖峰与渠道熔断，支持防轰炸冷却与定时费用日报推送。",
+        "entrypoint": "notify-bots",
+        "id": "mytoken-notify-bots",
+        "min_host_version": "0.1.0",
+        "name": "IM Alert Bots \u0026 Cost Digest",
+        "name_en": "IM Alert Bots \u0026 Cost Digest",
+        "name_zh": "多通道告警机器人与日报",
+        "pages": [
+          {
+            "audience": "admin",
+            "badge_text": "BOT",
+            "icon_svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003cpath d=\"M20.4 3.6L10.4 13.6\"/\u003e\u003cpath d=\"M20.4 3.6l-6.2 16.8-3.8-6.8-6.8-3.8L20.4 3.6z\"/\u003e\u003c/svg\u003e",
+            "id": "mytoken-notify-bots:alerts",
+            "priority": 28,
+            "route": "alerts",
+            "section": "extensions",
+            "title_en": "Alert Bots",
+            "title_zh": "消息推送"
+          }
+        ],
+        "permissions": [
+          "gateway.hook",
+          "usage.read",
+          "notify.send",
+          "task.cron",
+          "net.http_outbound",
+          "kv.storage",
+          "ui.slot"
+        ],
+        "runtime": "sidecar",
+        "version": "1.0.0"
+      },
+      "category": "governance",
+      "history": [
+        {
+          "version": "1.0.0",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-notify-bots-1.0.0-darwin-arm64.mtpkg",
+          "sha256": "cd2f95333d92e26fcc302d7dc6b9b4b19b6bdc476aa8d0e493ea651d792f88e2",
+          "size": 2705287,
+          "signature": "fa5587995be9127a2c049b747e857d69e0127e850bf3e695cfa201f81117d5f375431a500bfd799e2936a58bddde677c676419b2e30bd99243dacbc754fc9c04"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-notify-bots-1.0.0-darwin-amd64.mtpkg",
+          "sha256": "dc12d8a7f6dbe1015937a94f666784f7f6de7e05f5f13ecccb45af3a93348b24",
+          "size": 2951844,
+          "signature": "dc893f30b20163fe6add83ef1aea413c9a8824a689c3fff74c8c870e79ac1c8ec52d6def6b06dbb94fd59e5584e711e7da18572c48a1578b5547ed2c8ab34e08"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-notify-bots-1.0.0-windows-amd64.mtpkg",
+          "sha256": "96fe0d4c80e297bbf74ed10b312c4ed84370ca2a64e351ab84577e1917fbb4a8",
+          "size": 2973361,
+          "signature": "686dd0fbbdb319b8aa177ee0fc5f5b4502edfd9538040fd7612494e1aa5003d1e74dbfc7cee50727b53b157e6f3e5f22e125f09d271fc5f03772191a16247c0d"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-notify-bots-1.0.0-windows-arm64.mtpkg",
+          "sha256": "09401c2ea0d53644f61a191995fce4a36cc0372758f312c0451a5b87a5125c06",
+          "size": 2645709,
+          "signature": "fd23fe7d8b3fb3f01979e5788ca40cfc3bdd649697eac9ad495738c297606aee5e34435fe9b747d3ce857f98940c5adf6467585fd7d2b09e11c80900f24fa807"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-notify-bots-1.0.0-linux-amd64.mtpkg",
+          "sha256": "8b202cb80eacbbfa423331ef6e3078db5a9c2d39119f2604d258be1c19e498aa",
+          "size": 2904072,
+          "signature": "39d61ef4cdd6daf4c6c02d12228eb5c1864c33ce5782971a9f1bf3faa855ae32a87a7beedbe9119619c0cb9763455bd991167988925d6d17fb2485010925820a"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-notify-bots-1.0.0-linux-arm64.mtpkg",
+          "sha256": "59762eea7bb36e20fc16d606cf7d754f45f03f87290e9e1e40635b5ac464d4af",
+          "size": 2608820,
+          "signature": "8fc38ac84f1f2e6ed91085239e102f6101b7ac6791418c68b258239d0c30195b5ba9b907c305ca9a169d0872a06c6cef11ee2ac0e16238b62d2910924e39460c"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "author": "myToken Official",
+        "config_schema": [
+          {
+            "default_val": true,
+            "key": "enabled",
+            "label_en": "Enable Observability",
+            "label_zh": "启用可观测性采集",
+            "type": "bool"
+          },
+          {
+            "default_val": "1.0",
+            "key": "sample_rate",
+            "label_en": "Trace Sample Rate (0.0 - 1.0)",
+            "label_zh": "轨迹采样率 (0.0 - 1.0)",
+            "type": "string"
+          },
+          {
+            "default_val": "",
+            "key": "otlp_endpoint",
+            "label_en": "OTLP/HTTP Traces Endpoint",
+            "label_zh": "OTLP/HTTP Traces 地址",
+            "type": "string"
+          },
+          {
+            "default_val": "https://cloud.langfuse.com",
+            "key": "langfuse_host",
+            "label_en": "Langfuse Host URL",
+            "label_zh": "Langfuse 服务地址",
+            "type": "string"
+          }
+        ],
+        "description_en": "Non-blocking production observability bridge with built-in Prometheus /metrics scrape endpoint, OpenTelemetry OTLP/HTTP trace exporter, and Langfuse ingestion API, featuring configurable sampling and automatic PII redaction.",
+        "description_zh": "面向生产运维的异步可观测性桥接：内置 Prometheus /metrics 抓取端点、OpenTelemetry OTLP/HTTP 轨迹导出与 Langfuse LLM 观测上报，支持采样率控制与自动 PII 脱敏，对网关主链路零阻塞。",
+        "entrypoint": "otel-observability",
+        "id": "mytoken-otel-observability",
+        "min_host_version": "0.1.0",
+        "name": "Observability Bridge (Langfuse / OTel / Prometheus)",
+        "name_en": "Observability \u0026 Traces",
+        "name_zh": "可观测性与轨迹导出",
+        "pages": [
+          {
+            "audience": "admin",
+            "badge_text": "OTEL",
+            "icon_svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003cpath d=\"M3.2 12.2h3.6l2.4-6.4 4.2 12.4 2.6-6.0h4.8\"/\u003e\u003c/svg\u003e",
+            "id": "mytoken-otel-observability:otel",
+            "priority": 29,
+            "route": "otel",
+            "section": "extensions",
+            "title_en": "Observability",
+            "title_zh": "可观测性"
+          }
+        ],
+        "permissions": [
+          "gateway.hook",
+          "usage.read",
+          "http.route",
+          "net.http_outbound",
+          "kv.storage",
+          "ui.slot"
+        ],
+        "runtime": "sidecar",
+        "version": "1.0.0"
+      },
+      "category": "governance",
+      "history": [
+        {
+          "version": "1.0.0",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-otel-observability-1.0.0-darwin-arm64.mtpkg",
+          "sha256": "4ec3c830d69efa465b610ba5aadc69e2512d2579493fe3d795892251b0e2babd",
+          "size": 2822848,
+          "signature": "141a1c899c85f342102aaa7a2e11c15e74f8ae7eaa998a925a33857a33bf4ec0d23ae2a356ec68c2f7110f33e15b508d20102c2ca4f9cf62df9da057f49ea80c"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-otel-observability-1.0.0-darwin-amd64.mtpkg",
+          "sha256": "9ff5935c8a2980ca2e5158cf8904e25cbcca573ffa87ac73e34af353b5d65701",
+          "size": 3079060,
+          "signature": "4490441e8e88ca8a5c3056875c25d39320b6dd5c958c8e4bfa9296ffb0ba6b8b6042dfbe1356131c1d0147b273d1cc5053d6afe671c9c0827b45b62bb8ba2308"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-otel-observability-1.0.0-windows-amd64.mtpkg",
+          "sha256": "29efbcb81c7d60c8b80c9d443dbd3bd0cdf13aebbed3e834077cb5a7ef498c93",
+          "size": 3100540,
+          "signature": "6b91c75e0dc0245d75e61039b2456e9b717daa404bdadf0d61316d4e06221b2c9c976d1316ff0b8b52f4ac2310428b9d5058d7f417ed0cfa9e19396d856b2003"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-otel-observability-1.0.0-windows-arm64.mtpkg",
+          "sha256": "5bda84cda1042fbd8aff6bbbb27d2c52b4b3884982fc2f352139105cad099696",
+          "size": 2758139,
+          "signature": "26bcf97c1519551cc9a0174f102159e95c218462b1ffde7341087f5c37977bf816176a63c68fda7553bef1bcdfb244be5e2821a0c4dda5307f2626f53661ea0c"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-otel-observability-1.0.0-linux-amd64.mtpkg",
+          "sha256": "9184743fef7a4853958323978408c54f979d5216074a9ae250485ed8a91da09f",
+          "size": 3029707,
+          "signature": "a2f91806212e3ef247919fc271c40218fe15425bb8f536ba3c1d0abf4539049e26e10096fd16f43fa04aa6f0450458b41ec9668ba288bd3ede82aa6e5cef310e"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-otel-observability-1.0.0-linux-arm64.mtpkg",
+          "sha256": "feafd40d5e7c3ef84d8f4cb8fc38101225716e1ae352f6916cc3d435d9a491e6",
+          "size": 2719914,
+          "signature": "cf656542e4d13f882f3f824f28efca5e730dba74c5483ecb8694d8565a33a782e4a73d05567277b6fa435832e55d5897ecf5389bdb3f3d7bbe31af864f4c250f"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "author": "myToken Official",
+        "config_schema": [
+          {
+            "default_val": true,
+            "key": "enabled",
+            "label_en": "Enable Local Privacy Masking",
+            "label_zh": "启用本地双向脱敏",
+            "type": "bool"
+          },
+          {
+            "default_val": "mask",
+            "key": "action",
+            "label_en": "Action Mode",
+            "label_zh": "命中处理模式",
+            "type": "select"
+          },
+          {
+            "default_val": true,
+            "key": "mask_secrets",
+            "label_en": "Mask Secrets \u0026 Credentials",
+            "label_zh": "脱敏密钥与凭证",
+            "type": "bool"
+          },
+          {
+            "default_val": true,
+            "key": "mask_pii",
+            "label_en": "Mask Personal Info (PII)",
+            "label_zh": "脱敏个人隐私信息 (PII)",
+            "type": "bool"
+          },
+          {
+            "default_val": "",
+            "key": "custom_words",
+            "label_en": "Custom Sensitive Words (comma-separated)",
+            "label_zh": "自定义敏感词（逗号分隔）",
+            "type": "string"
+          },
+          {
+            "default_val": "",
+            "key": "allowlist",
+            "label_en": "Allowlist Exemptions (comma-separated)",
+            "label_zh": "白名单放行项（逗号分隔）",
+            "type": "string"
+          }
+        ],
+        "description_en": "Replaces API keys, private keys, tokens, DB credentials, and PII with deterministic placeholders before leaving the host (preserving Prompt Cache) and restores them live in streaming text and tool calls. Raw secrets never touch disk.",
+        "description_zh": "请求离开本机前将 API Key、私钥、Token、数据库连接串及个人信息替换为一致性占位符（不破坏 Prompt Cache），流式与工具调用回复中实时无损还原，原值永不落盘。",
+        "entrypoint": "privacy-masking",
+        "fail_closed": true,
+        "id": "mytoken-privacy-masking",
+        "min_host_version": "0.1.0",
+        "name": "Privacy Masking",
+        "name_en": "Local Privacy Masking",
+        "name_zh": "本地双向隐私脱敏",
+        "pages": [
+          {
+            "audience": "admin",
+            "badge_text": "PII",
+            "icon_svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003cpath d=\"M3.6 3.6l16.8 16.8\"/\u003e\u003cpath d=\"M10.4 6.2A9.2 9.2 0 0 1 12 6.0c5.0 0 8.6 4.4 9.2 6.0a11.4 11.4 0 0 1-2.5 3.4\"/\u003e\u003cpath d=\"M6.4 8.2A11.8 11.8 0 0 0 2.8 12c.7 1.6 4.2 6.0 9.2 6.0 1.4 0 2.7-.3 3.9-.9\"/\u003e\u003cpath d=\"M9.8 9.8a3.1 3.1 0 0 0 4.4 4.4\"/\u003e\u003c/svg\u003e",
+            "id": "mytoken-privacy-masking:audit",
+            "priority": 18,
+            "route": "audit",
+            "section": "governance",
+            "title_en": "Privacy Masking",
+            "title_zh": "隐私脱敏"
+          }
+        ],
+        "patches": [
+          {
+            "after_id": "status",
+            "column": {
+              "id": "privacy_masked",
+              "renderer": "meta:privacy_masked",
+              "title_en": "Masked",
+              "title_zh": "脱敏",
+              "width": 84
+            },
+            "description": "Insert Privacy Masking masked item count column into Usage Logs table",
+            "enabled": true,
+            "id": "privacy-usage-col",
+            "op": "insert_column",
+            "plugin_id": "mytoken-privacy-masking",
+            "priority": 12,
+            "target": "v1:table:usage_logs"
+          }
+        ],
+        "permissions": [
+          "gateway.hook",
+          "kv.storage",
+          "ui.slot",
+          "ui.patch"
+        ],
+        "runtime": "sidecar",
+        "slots": [
+          {
+            "priority": 10,
+            "slot_id": "usage.summary.cards",
+            "title_en": "Privacy Masking Stats",
+            "title_zh": "隐私脱敏统计"
+          }
+        ],
+        "version": "1.0.0"
+      },
+      "category": "governance",
+      "history": [
+        {
+          "version": "1.0.0",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-privacy-masking-1.0.0-darwin-arm64.mtpkg",
+          "sha256": "e0632157201acbd775ff8fafb25e34e38a6bbbd25d9c019f0e6bb04fa7c544a0",
+          "size": 2056066,
+          "signature": "acf797244c21d2b808a066eb1cf448d4bf4862fae9860c6fb18187c7ce904edb6109643334450969dd8c9ff0440c741db5300139707e86482ef5465eb3f29d0f"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-privacy-masking-1.0.0-darwin-amd64.mtpkg",
+          "sha256": "8cfc405a28db70755e3123a400a8d5068f2592308fff90cb26fabbf79378fde1",
+          "size": 2229536,
+          "signature": "44f01e0d4294685736f1d62869d4c8b5a68a0bf6ae685d80f8a9402e63757fb3742db0cbc3d6805b4e9b986254c339bb6639e6513b9bf38a8bb27c996c34ce0f"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-privacy-masking-1.0.0-windows-amd64.mtpkg",
+          "sha256": "9ea2316f6b42df5a7383e7267ac3880c8804f150aed3987e6911dedb85a228a9",
+          "size": 2241224,
+          "signature": "644c54f4679d2843836c2049635b854046c62b8ef19843aead66edba3dc4ff450c745dfd3d0b9a1e77e35e8c95818e35a93e05bb90a0b07bafdc6fb1f7320807"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-privacy-masking-1.0.0-windows-arm64.mtpkg",
+          "sha256": "da8b18162b7127993c034c355212c767cce232186b3ae528f5724cf55836ba88",
+          "size": 2008831,
+          "signature": "c97944563e48154efbc2e615e49165fb09ae8c4b2b7b6ebaa71fa22153b7f619ddfa01185214a5ccd03b74ea3e8dc299deb93402938fd699695a1ffb31fe4a08"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-privacy-masking-1.0.0-linux-amd64.mtpkg",
+          "sha256": "d95869a78a7393041cfcd10af3f94febcb9e4f39a78eac712dc32a70f9d8ee46",
+          "size": 2185682,
+          "signature": "e13e08c7e6e285a9755d903edfac319eefac6ee97123604d5845d697fdc8ab36cd9a7058aea5c7daa2343e4945ca84c38aeae2335c56f0f58f94f4b3884a2509"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-privacy-masking-1.0.0-linux-arm64.mtpkg",
+          "sha256": "71614ece3be745a9d0fa117428b775aa52f3d78c2924c18da94fac69caaa2d26",
+          "size": 1976648,
+          "signature": "a05585db37ad9d2e5d00d97742e5c913fedba89607bb7d6fc992e30cdcc7949368fdb9acb23830026c1ee6d702552f741543bc0f92631917d8b2580422ce1302"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "author": "myToken Official",
+        "config_schema": [
+          {
+            "default_val": true,
+            "key": "enabled",
+            "label_en": "Enable Prompt Virtual Model Expansion",
+            "label_zh": "启用虚拟模型 Prompt 展开",
+            "type": "bool"
+          },
+          {
+            "default_val": "prompt/",
+            "key": "virtual_prefix",
+            "label_en": "Virtual Model Prefix",
+            "label_zh": "虚拟模型前缀",
+            "type": "string"
+          }
+        ],
+        "description_en": "Versioned system prompt registry and weighted A/B experimentation engine: call virtual models like prompt/\u003cslug\u003e or prompt/\u003cslug\u003e@v2 to auto-expand target model, system prompt, and sampling params with live per-variant TTFT, token, and cost telemetry.",
+        "description_zh": "将系统提示词与推理参数资产化管理：客户端调用虚拟模型 prompt/\u003cslug\u003e 或固定版本 prompt/\u003cslug\u003e@v2 即可自动展开目标模型与系统提示词；支持按权重 A/B 灰度切流、实时聚合每版本 TTFT/Token/成本指标及一键全量发布与回滚。",
+        "entrypoint": "prompt-vault",
+        "id": "mytoken-prompt-vault",
+        "min_host_version": "0.1.0",
+        "name": "Prompt Version Vault \u0026 A/B Experiments",
+        "name_en": "Prompt Vault \u0026 A/B Lab",
+        "name_zh": "Prompt 版本库与 A/B 灰度实验",
+        "pages": [
+          {
+            "audience": "all",
+            "badge_text": "A/B",
+            "icon_svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003cpath d=\"M9.2 3.4h5.6\"/\u003e\u003cpath d=\"M10.2 3.4v5.2L5.2 17.6a2.0 2.0 0 0 0 1.7 3.0h10.2a2.0 2.0 0 0 0 1.7-3.0l-5.0-9.0V3.4\"/\u003e\u003cpath d=\"M7.4 14.8h9.2\"/\u003e\u003c/svg\u003e",
+            "id": "mytoken-prompt-vault:prompts",
+            "priority": 16,
+            "route": "prompts",
+            "section": "workspace",
+            "title_en": "Prompt Vault",
+            "title_zh": "Prompt 实验"
+          }
+        ],
+        "permissions": [
+          "gateway.hook",
+          "usage.read",
+          "kv.storage",
+          "ui.slot"
+        ],
+        "runtime": "sidecar",
+        "version": "1.0.0"
+      },
+      "category": "governance",
+      "history": [
+        {
+          "version": "1.0.0",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-prompt-vault-1.0.0-darwin-arm64.mtpkg",
+          "sha256": "dc023292a4c3075b42145d2747c236329198a62ccbb3c9b1596c196143606761",
+          "size": 1147968,
+          "signature": "f6efd6dbdcffc78d0203e6d39afb214f22599bdd839873b7682dc82a963fbe2ef6a9b955f05a85cd933775d7a9b7c92360e143518e36d3f7a7a5859adc45fb02"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-prompt-vault-1.0.0-darwin-amd64.mtpkg",
+          "sha256": "23eaf8b94f4a2f1270e9692a02bc14abe8f943a93c1a972d572a33cec4217dd6",
+          "size": 1249714,
+          "signature": "e8353cbfa8b8cd1683cdfebb9f985829e1a3bed4c480ae27e87e19e571a1a0c3f230a0adaef4926b51a12d36f35d3f0e2990175d6f207d2028ee6b22b13c2104"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-prompt-vault-1.0.0-windows-amd64.mtpkg",
+          "sha256": "56920761725236d5339e8c3a918f58757506f24259c585e53061dbe51262d4fd",
+          "size": 1288246,
+          "signature": "c5991ff6f763cf5829f0c6a95a01284738097d7e6daba5d61dcaaf77771eef06ff44689a03ce432dd88c3ceed2249a812c0e3f3e384041c29ef3beaf7195b004"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-prompt-vault-1.0.0-windows-arm64.mtpkg",
+          "sha256": "d8598a7fadf34b8bce26a6d5b0038959bd132d8a10d46a1fe4396c383ac4fefa",
+          "size": 1151296,
+          "signature": "ad71cedd99afecbe5f25ea2b3cb33795272d79b0f0305c4ca946d1d7610f1f11b96c8fab51f200b925acea537efda0e06296f7cf48e4b72d6caba502051d5307"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-prompt-vault-1.0.0-linux-amd64.mtpkg",
+          "sha256": "9463434a6517e84842897d9ddc84927087be4c1edb34bf210173aa4d8110355c",
+          "size": 1229163,
+          "signature": "32613ecb26bbc9b2c44580ba06e1f976eff47ac6555426861c0fda3ead0228edaf0f06d97863e23428ed07db8b9d998e84f9bfdb874278daa13c19839fb14303"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-prompt-vault-1.0.0-linux-arm64.mtpkg",
+          "sha256": "cd5aa219a33fccad24ba67f25cfc922dc36a4e6600f240f9c8f8063d15287118",
+          "size": 1108209,
+          "signature": "357ed334b0adcaf34be6870f93542a7a92626a4a702310a1389d69c0799e94f08c96207d6db2c2700a2479131aa89a0cea493c645206e41f15c77eb4d8327d05"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "author": "myToken Team",
+        "capabilities": [
+          "provider.model-badge.v1"
+        ],
+        "config_schema": [
+          {
+            "default_val": "agy",
+            "key": "agy_bin",
+            "label_en": "agy CLI Binary Path",
+            "label_zh": "agy 可执行文件路径",
+            "type": "string"
+          },
+          {
+            "default_val": "",
+            "key": "default_model",
+            "label_en": "Default Model Slug (blank = request model)",
+            "label_zh": "默认模型 Slug（留空沿用请求模型）",
+            "type": "string"
+          },
+          {
+            "default_val": "",
+            "key": "default_effort",
+            "label_en": "Default Effort (blank = use model suffix)",
+            "label_zh": "默认思考力度（留空沿用模型后缀）",
+            "type": "string"
+          },
+          {
+            "default_val": "plan",
+            "key": "execution_mode",
+            "label_en": "Execution Mode (plan / default)",
+            "label_zh": "安全执行模式 (plan / default)",
+            "type": "string"
+          },
+          {
+            "default_val": true,
+            "key": "enable_sandbox",
+            "label_en": "Enable --sandbox OS Containment",
+            "label_zh": "启用 --sandbox 终端沙箱隔离",
+            "type": "bool"
+          },
+          {
+            "default_val": true,
+            "key": "use_warm_pool",
+            "label_en": "Enable stream-json Warm Worker Pool",
+            "label_zh": "启用 stream-json 预热进程池（降低首字延迟）",
+            "type": "bool"
+          },
+          {
+            "default_val": 180,
+            "key": "turn_timeout_seconds",
+            "label_en": "Turn Timeout (seconds)",
+            "label_zh": "单轮推理超时（秒）",
+            "type": "int"
+          }
+        ],
+        "description_en": "Official Antigravity CLI (agy) headless stream-json upstream adapter with agy models discovery, zero-login agy /usage live quota badges, warm worker pooling, empty-directory read-only sandbox isolation, and real-time token usage reporting.",
+        "description_zh": "基于官方 Antigravity CLI (agy) Headless / stream-json 协议的上游插件，支持 agy models 自动探活、agy /usage 免登录零消耗实时额度展示、预热常驻进程池降延迟、空目录只读沙箱隔离与实时 token 用量统计。",
+        "entrypoint": "mytoken-provider-agy-cli",
+        "id": "mytoken-provider-agy-cli",
+        "min_host_version": "0.1.0",
+        "name": "Antigravity CLI Upstream (agy stream-json)",
+        "name_en": "Antigravity CLI Upstream (agy stream-json)",
+        "name_zh": "Antigravity CLI 上游适配器",
+        "permissions": [
+          "provider.adapter",
+          "kv.storage",
+          "ui.slot"
+        ],
+        "platforms": [
+          "agy_cli",
+          "antigravity_cli"
+        ],
+        "provider_descriptors": [
+          {
+            "auth_type": "apikey",
+            "credentials": [
+              {
+                "key": "agy_bin",
+                "label_en": "agy executable path (optional)",
+                "label_zh": "agy 可执行路径 (可选)",
+                "type": "string"
+              },
+              {
+                "key": "home_dir",
+                "label_en": "Separate account HOME directory (optional)",
+                "label_zh": "独立账号 HOME 目录 (可选多账号隔离)",
+                "type": "string"
+              }
+            ],
+            "name_en": "Antigravity CLI",
+            "name_zh": "Antigravity CLI",
+            "platform": "agy_cli",
+            "protocols": [
+              "openai_chat",
+              "anthropic_messages",
+              "gemini_generate"
+            ]
+          }
+        ],
+        "runtime": "sidecar",
+        "slots": [
+          {
+            "priority": 15,
+            "slot_id": "providers.row.badges",
+            "title_en": "Antigravity CLI Status Pill",
+            "title_zh": "Antigravity CLI 状态胶囊"
+          },
+          {
+            "priority": 15,
+            "slot_id": "providers.detail.tabs",
+            "title_en": "Antigravity CLI Status",
+            "title_zh": "Antigravity CLI 诊断"
+          }
+        ],
+        "version": "0.3.1"
+      },
+      "category": "provider",
+      "history": [
+        {
+          "version": "0.3.1",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-provider-agy-cli-0.3.1-darwin-arm64.mtpkg",
+          "sha256": "342e4458dae073d1db4ee710f624b292413cbe26c2cc701f973a1074b6196fa1",
+          "size": 1268185,
+          "signature": "0adaaa06a048e07bd365545fe21f702421149f2e5145c04d1b8947c37873782f8c451ac2120842f7c35718ff528442292639846753a8b0d5a3ade003f3adfc0f"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-provider-agy-cli-0.3.1-darwin-amd64.mtpkg",
+          "sha256": "75f2ace8c9221f8508591019b418c0c9b8283bec568a8ec63e63823088d5cf70",
+          "size": 1376459,
+          "signature": "70baa455cb1b87f9f422245b47f50ae02d268cc62ea1bdd0307fe119aa5bcedc3cf811eae47798ff07f2accf526b0058a904abc3d3080f6f2026f6b1fe403200"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-provider-agy-cli-0.3.1-windows-amd64.mtpkg",
+          "sha256": "0dd99997890ae20d405f87ff7a19d82af21cc97a9530cad67b745141b4178c7d",
+          "size": 1442365,
+          "signature": "869e800105386fe6790b2908565df7ad626420ee36b1aa83ac6adf09568d318560cc901f9aac7705aae6d847b33129e90dfdf0e1be9b44ee6366c6246201cb0d"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-provider-agy-cli-0.3.1-windows-arm64.mtpkg",
+          "sha256": "4aa12fe2ebe6863d2c69bcfc3a5ec55e12777b01593626144220ca68e36dec8b",
+          "size": 1287993,
+          "signature": "bdbeb2bcd2f87b979b552d6d5380f283860f062fdaa427ad06a4794e14a380197f7f9d124fd528f44d7a04b7852fe0c2f45e4df67de11ed1cb5ce29ec1d0950f"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-provider-agy-cli-0.3.1-linux-amd64.mtpkg",
+          "sha256": "6b2140784766a7f28be8af984e4f99c84e3a465316aa930227aeab9bdfbeacb5",
+          "size": 1390550,
+          "signature": "d90bd2c365c1712471334b50c7fb2b38887d57b751c98997df1cd26a7ef112417cbc280abd568bd2ceb8a1279a9e02faebe8b4a064c51f1bd03924ec81a51c0f"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-provider-agy-cli-0.3.1-linux-arm64.mtpkg",
+          "sha256": "f4e9dd564a6e355c21a14cc71699bbe3814db737f5baa7a20f33abc913459274",
+          "size": 1254225,
+          "signature": "5785c2b922eb519f01047e1f76d9efa448bc7a17082b0ec7a1fa6a81c85881a06fdd6effe7a7a549f4ee977134f81703e490b90099f20045d7a26372f0da9d0e"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "allowed_hosts": [
+          "*.amazonaws.com"
+        ],
+        "author": "myToken Official",
+        "config_schema": [
+          {
+            "default_val": "us-east-1",
+            "key": "default_region",
+            "label_en": "Default AWS Region",
+            "label_zh": "默认 AWS 区域",
+            "type": "string"
+          },
+          {
+            "default_val": "",
+            "key": "endpoint_override",
+            "label_en": "Endpoint Override (Optional)",
+            "label_zh": "自定义终端节点（可选）",
+            "type": "string"
+          }
+        ],
+        "description_en": "Native Amazon Bedrock provider adapter with pure-Go AWS SigV4 signing (IAM \u0026 STS session tokens), Converse API translation (text, reasoning, tool_use, usage), and foundation-models health probing.",
+        "description_zh": "Amazon Bedrock 官方适配器，内置纯 Go AWS SigV4 签名器（支持 IAM 长期凭证与 STS 临时会话令牌），对接 Converse / ConverseStream API 及基础模型探活。",
+        "entrypoint": "provider-bedrock",
+        "id": "mytoken-provider-bedrock",
+        "min_host_version": "0.1.0",
+        "name": "Amazon Bedrock",
+        "name_en": "Amazon Bedrock Adapter",
+        "name_zh": "Amazon Bedrock 适配器",
+        "permissions": [
+          "provider.adapter",
+          "net.http_outbound",
+          "kv.storage",
+          "ui.slot"
+        ],
+        "platforms": [
+          "bedrock"
+        ],
+        "provider_descriptors": [
+          {
+            "auth_type": "bedrock",
+            "credentials": [
+              {
+                "key": "aws_access_key_id",
+                "label_en": "AWS Access Key ID",
+                "label_zh": "AWS 访问密钥 ID",
+                "required": true,
+                "secret": true,
+                "type": "string"
+              },
+              {
+                "key": "aws_secret_access_key",
+                "label_en": "AWS Secret Access Key",
+                "label_zh": "AWS 私有访问密钥",
+                "required": true,
+                "secret": true,
+                "type": "string"
+              },
+              {
+                "default_val": "us-east-1",
+                "key": "aws_region",
+                "label_en": "AWS Region",
+                "label_zh": "AWS 区域",
+                "type": "string"
+              },
+              {
+                "key": "aws_session_token",
+                "label_en": "STS Session Token (optional)",
+                "label_zh": "STS 会话令牌 (可选)",
+                "secret": true,
+                "type": "string"
+              }
+            ],
+            "name_en": "Amazon Bedrock",
+            "name_zh": "Amazon Bedrock",
+            "platform": "bedrock",
+            "protocols": [
+              "openai_chat",
+              "anthropic_messages"
+            ]
+          }
+        ],
+        "runtime": "sidecar",
+        "slots": [
+          {
+            "priority": 20,
+            "slot_id": "providers.detail.tabs",
+            "title_en": "Bedrock SigV4",
+            "title_zh": "Bedrock 区域与签名"
+          }
+        ],
+        "version": "1.0.1"
+      },
+      "category": "provider",
+      "history": [
+        {
+          "version": "1.0.1",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-provider-bedrock-1.0.1-darwin-arm64.mtpkg",
+          "sha256": "a1368ddf94d7676f0eb7176738182ebf21e31f8329013b7cdb52840b8ea6b041",
+          "size": 2722787,
+          "signature": "3040143d8e1aea8365435cea6b16212d7b66d9f31d0356c549144a5093ca905cc7e2d548f474be3735723d3b2d7a658cc71a826282046247870a1b05d881530a"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-provider-bedrock-1.0.1-darwin-amd64.mtpkg",
+          "sha256": "697e12330718246f02eab589bcced01158c3abe487659e4e0bfe7ad2ef3e6b72",
+          "size": 2970159,
+          "signature": "38b6042cdbcb72bc05300c9de0d801510182ba1bb7a17ebf236f769d8fc83f3e9d7316c836d4be7ab69dcf4976395f401e8629365aff1ae1e312777cf1919306"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-provider-bedrock-1.0.1-windows-amd64.mtpkg",
+          "sha256": "ec2fec918ebb25b3d21e5a9ba44ddd88b30dac8ca3c759256fae9beb7f18a437",
+          "size": 2994692,
+          "signature": "c23179a0db2771693b6b9a2682042797e14fa8b4b47b2b5cbbd221e0e2a2136d41438306ef5d6ee42d4c01ac2e43cb3b7ab9dacb01130b68b777e35c1ba6ed06"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-provider-bedrock-1.0.1-windows-arm64.mtpkg",
+          "sha256": "6307b239d5009c6f286f6734bddf86b9fcc1445f21296fa907130e0286a1e3ce",
+          "size": 2664346,
+          "signature": "72b17dc6459bd0febd03af09380796f723fca56cdb7d82c069d1d3931eb779249e7817be2ee2405df01c2a6b8e9eee7af69292fa27298c2e57ac358f7bdb4906"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-provider-bedrock-1.0.1-linux-amd64.mtpkg",
+          "sha256": "9622688aa36e2e62df448125e28e8ba8365c31c1373df9f096b3f43c20c3266e",
+          "size": 2921291,
+          "signature": "3b0a7af2abab1bbd2e111c1fc9df1d2d89e9ef41e17760201b8740db298f448c4d6702d3f9a8fc9743682cc253f8dce62e1f9f0199ac7b4d3c5dc82726b11d0b"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-provider-bedrock-1.0.1-linux-arm64.mtpkg",
+          "sha256": "99d11b57f58df3d31e7a621077961acb9f55c1dae79e4dbe0ffd579d57f71031",
+          "size": 2623296,
+          "signature": "b872abe0c51025263da46e03553284b80e1aeff9d3a9cfbc19e77e1a5907847bbfaa7b1c6161d0b89c26ab78c425e8c8fa8f0dafdf3a528768540053cd46bb0e"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "author": "myToken Official",
+        "config_schema": [
+          {
+            "default_val": "2024-10-21",
+            "key": "azure_api_version",
+            "label_en": "Azure Default api-version",
+            "label_zh": "Azure 默认 api-version",
+            "type": "string"
+          },
+          {
+            "default_val": "",
+            "key": "vertex_project_id",
+            "label_en": "Vertex Default Project ID",
+            "label_zh": "Vertex 默认 Project ID",
+            "type": "string"
+          },
+          {
+            "default_val": "us-central1",
+            "key": "vertex_location",
+            "label_en": "Vertex Default Location",
+            "label_zh": "Vertex 默认区域 (Location)",
+            "type": "string"
+          }
+        ],
+        "description_en": "Enterprise dual-cloud provider adapter supporting Azure OpenAI (deployment mapping, api-version, API key \u0026 Entra ID OAuth2) and Google Vertex AI (pure-Go RS256 Service Account JWT auth, regional endpoints for both Gemini and Claude on Vertex).",
+        "description_zh": "企业级双云上游适配器：原生支持 Azure OpenAI（Deployment 映射、api-version、API Key 与 Microsoft Entra ID OAuth2）及 Google Vertex AI（纯 Go GCP Service Account RS256 JWT 签发、区域路由，同时支持 Gemini 与 Claude on Vertex）。",
+        "entrypoint": "provider-cloud-enterprise",
+        "id": "mytoken-provider-cloud-enterprise",
+        "min_host_version": "0.1.0",
+        "name": "Enterprise Cloud Adapter (Azure OpenAI / Vertex AI)",
+        "name_en": "Enterprise Cloud (Azure / Vertex)",
+        "name_zh": "企业云厂商适配器 (Azure / Vertex)",
+        "pages": [
+          {
+            "audience": "admin",
+            "badge_text": "CLOUD",
+            "icon_svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003cpath d=\"M4.2 20.0V7.2a1.8 1.8 0 0 1 1.8-1.8h6.4a1.8 1.8 0 0 1 1.8 1.8V20.0\"/\u003e\u003cpath d=\"M14.2 11.4h4.0a1.8 1.8 0 0 1 1.8 1.8V20.0\"/\u003e\u003cpath d=\"M2.6 20.0h18.8\"/\u003e\u003cpath d=\"M7.6 9.4h1.4M10.8 9.4h1.4M7.6 12.8h1.4M10.8 12.8h1.4M7.6 16.2h1.4M10.8 16.2h1.4M16.4 15.0h1.4\"/\u003e\u003c/svg\u003e",
+            "id": "mytoken-provider-cloud-enterprise:enterprise",
+            "priority": 26,
+            "route": "enterprise",
+            "section": "extensions",
+            "title_en": "Enterprise Cloud",
+            "title_zh": "企业云适配"
+          }
+        ],
+        "permissions": [
+          "provider.adapter",
+          "kv.storage",
+          "net.http_outbound",
+          "ui.slot"
+        ],
+        "platforms": [
+          "azure_openai",
+          "vertex_ai"
+        ],
+        "provider_descriptors": [
+          {
+            "auth_type": "apikey",
+            "name_en": "Azure OpenAI",
+            "name_zh": "Azure OpenAI",
+            "platform": "azure_openai",
+            "protocols": [
+              "openai_chat"
+            ]
+          },
+          {
+            "auth_type": "service_account",
+            "default_url": "https://us-central1-aiplatform.googleapis.com",
+            "name_en": "Google Vertex AI",
+            "name_zh": "Google Vertex AI",
+            "platform": "vertex_ai",
+            "protocols": [
+              "gemini_generate",
+              "anthropic_messages"
+            ]
+          }
+        ],
+        "runtime": "sidecar",
+        "slots": [
+          {
+            "priority": 22,
+            "slot_id": "providers.detail.tabs",
+            "title_en": "Azure / Vertex Routing",
+            "title_zh": "Azure / Vertex 路由与鉴权"
+          },
+          {
+            "priority": 22,
+            "slot_id": "providers.row.badges",
+            "title_en": "Enterprise Cloud Badge",
+            "title_zh": "企业云平台徽章"
+          }
+        ],
+        "version": "1.0.0"
+      },
+      "category": "provider",
+      "history": [
+        {
+          "version": "1.0.0",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-provider-cloud-enterprise-1.0.0-darwin-arm64.mtpkg",
+          "sha256": "438140ece29f1bd1ee4e5d5c68e718a2558133a94d1752e07a381ed6e616847a",
+          "size": 2770397,
+          "signature": "907e87361641aaf881413d8258dfc263c3f4b6d649b9d11f5ed3ddb6750e656d899ba9908fcecb1da1cd7f5e3c15c3cb1c59a94b48684ffe7c41ba6e5c6d1e07"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-provider-cloud-enterprise-1.0.0-darwin-amd64.mtpkg",
+          "sha256": "9ab7d6026161b5636a0cd1f39f80dd3755501c9487d897bcd44271c0beff8f07",
+          "size": 3024508,
+          "signature": "89cc4f4483398f39d6bb270b2934971eda4299380243718f28823a903e4d453120559b13e2631254db87ab5925b2bf6144396bc9329e63bc6bc77d211b116608"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-provider-cloud-enterprise-1.0.0-windows-amd64.mtpkg",
+          "sha256": "49df8896aa0f3581970fb7562b1e486c79964b7a1aa7bcb9af57cc36bd83a185",
+          "size": 3047436,
+          "signature": "9529ed22c4624d7e0d995138f621f53456b5fb4b8f363cbd87a537d9f79a9aa464fefac270046535e940ae243b5b7c7dd282ddc10090ec7c186fe63c6034d608"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-provider-cloud-enterprise-1.0.0-windows-arm64.mtpkg",
+          "sha256": "0f89f19af4981cfdf7fb7ade4416a7ade1dcba3be958924c99a8379b179334f1",
+          "size": 2711908,
+          "signature": "97d3b7c1383d26dc65463039f5e3c310b2b0fc7253f1d2574f4b4ef7b33f3bdb4072dc6c41ea3dbac587f9843cffb8bc3f71c6ec99fea0ca50e8d636f4ccdb0e"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-provider-cloud-enterprise-1.0.0-linux-amd64.mtpkg",
+          "sha256": "a386ea7fcdaa002c673ee3a842c7d49c31417184bd147386683dbf583a70b781",
+          "size": 2973285,
+          "signature": "6cf929641f2bc834383af5b175d748e83b3b423896102fa53b45ea2ff139eeb2f9deeb6d3ceee21ec1b4a4c47f312f752cbd2197bbde49cb7d63543674a6350d"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-provider-cloud-enterprise-1.0.0-linux-arm64.mtpkg",
+          "sha256": "171a67a0652cd6da140233a570c48835cca1e9263402745233f41cc40291ac20",
+          "size": 2671594,
+          "signature": "3b3c27888aed48ff2d3df141fb164f31421b7da89fd2d8e054c9aaaa7e7647b2c36ca608a43fcef1f3326dfa62bc06e95eeebb9a6d6187b620388ae37791c604"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "author": "myToken Team",
+        "config_schema": [
+          {
+            "default_val": "codex",
+            "key": "codex_bin",
+            "label_en": "codex CLI Binary Path",
+            "label_zh": "codex 可执行文件路径",
+            "type": "string"
+          },
+          {
+            "default_val": "gpt-5.4",
+            "key": "default_model",
+            "label_en": "Default Model (blank = request/CLI default)",
+            "label_zh": "默认模型（留空沿用请求模型或 CLI 默认）",
+            "type": "string"
+          },
+          {
+            "default_val": "medium",
+            "key": "default_effort",
+            "label_en": "Default Reasoning Effort (low/medium/high/xhigh)",
+            "label_zh": "默认思考力度 (low/medium/high/xhigh)",
+            "type": "string"
+          },
+          {
+            "default_val": "read-only",
+            "key": "sandbox_policy",
+            "label_en": "Sandbox Policy (default read-only)",
+            "label_zh": "沙箱策略 (默认强制 read-only)",
+            "type": "string"
+          },
+          {
+            "default_val": 180,
+            "key": "turn_timeout_seconds",
+            "label_en": "Turn Timeout (seconds)",
+            "label_zh": "单轮推理超时（秒）",
+            "type": "int"
+          }
+        ],
+        "description_en": "Official OpenAI Codex CLI (`codex exec --json` + `codex app-server`) upstream adapter reusing local ChatGPT Plus/Pro/Team login with zero-login 5h/7d live quota badges, CODEX_HOME multi-account isolation, read-only empty-workspace sandboxing, reasoning streams, and JSON Schema output.",
+        "description_zh": "基于官方 OpenAI Codex CLI (`codex exec --json` + `codex app-server`) 的上游插件，直接复用本机 ChatGPT Plus/Pro/Team 订阅登录态，支持免登录 5h/周限实时额度展示、CODEX_HOME 多账号隔离、只读空目录沙箱、思考流与结构化 JSON Schema 输出。",
+        "entrypoint": "mytoken-provider-codex-cli",
+        "id": "mytoken-provider-codex-cli",
+        "min_host_version": "0.1.0",
+        "name": "OpenAI Codex CLI Upstream (codex exec --json)",
+        "name_en": "OpenAI Codex CLI Upstream (codex exec --json)",
+        "name_zh": "OpenAI Codex CLI 上游适配器",
+        "permissions": [
+          "provider.adapter",
+          "kv.storage",
+          "ui.slot"
+        ],
+        "platforms": [
+          "codex_cli",
+          "openai_codex_cli"
+        ],
+        "provider_descriptors": [
+          {
+            "auth_type": "apikey",
+            "credentials": [
+              {
+                "key": "codex_bin",
+                "label_en": "codex executable path (optional)",
+                "label_zh": "codex 可执行路径 (可选)",
+                "type": "string"
+              },
+              {
+                "key": "codex_home",
+                "label_en": "CODEX_HOME directory (optional)",
+                "label_zh": "CODEX_HOME 目录 (可选多账号隔离)",
+                "type": "string"
+              },
+              {
+                "key": "profile",
+                "label_en": "Profile (optional)",
+                "label_zh": "配置档案 (可选)",
+                "type": "string"
+              }
+            ],
+            "name_en": "Codex CLI",
+            "name_zh": "Codex CLI",
+            "platform": "codex_cli",
+            "protocols": [
+              "openai_responses",
+              "openai_chat",
+              "anthropic_messages"
+            ]
+          }
+        ],
+        "runtime": "sidecar",
+        "slots": [
+          {
+            "priority": 15,
+            "slot_id": "providers.row.badges",
+            "title_en": "Codex CLI Status Pill",
+            "title_zh": "Codex CLI 登录与状态胶囊"
+          },
+          {
+            "priority": 15,
+            "slot_id": "providers.detail.tabs",
+            "title_en": "Codex CLI Status",
+            "title_zh": "Codex CLI 诊断"
+          }
+        ],
+        "version": "0.2.0"
+      },
+      "category": "provider",
+      "history": [
+        {
+          "version": "0.2.0",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-provider-codex-cli-0.2.0-darwin-arm64.mtpkg",
+          "sha256": "99ac9bcd0e5ac44733d26f9b1bd8771a82eeba0b08dbb5328e8210c17988ef60",
+          "size": 1260985,
+          "signature": "0216c662657eac5f03b7c00cc7cdd0b1809be7f868395fa119204770d9acd5f6a0bb8fb99575fdd403985d7977da5d2dc4e9dabffb3ecfa48179a79e4317d60b"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-provider-codex-cli-0.2.0-darwin-amd64.mtpkg",
+          "sha256": "6d967be6014fd868efc12bf9a084c49c8a10e64bde15aab7937d82872fcc187f",
+          "size": 1370103,
+          "signature": "4a4ad5a5d3198a1cb0d69cd790f348406e64fc0ddace236ce4ace5d5bf158d171720a694d7e21624db75b09b74d174b6a495bd3f3bb568f2e7332ecd0aea860f"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-provider-codex-cli-0.2.0-windows-amd64.mtpkg",
+          "sha256": "7067e983941d09916e3ab1f7a8336f9f456c316dd3bd70cb5184c4d2181117aa",
+          "size": 1435725,
+          "signature": "acaa5cc6e7c300478f5fbde345129391ac5749d8a0bd0266112b1b2201a4393a5e41fbd7ab6be8be92cd34fae080a6dec2105a0545490560c0bb1136eaba2107"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-provider-codex-cli-0.2.0-windows-arm64.mtpkg",
+          "sha256": "e10ef8f0c7c1c82fb30dd3e65278a912b3d31c45b9baa13b52746f7d902ceb2f",
+          "size": 1281648,
+          "signature": "78861726d596fe3eecb05d3e15b266ac3ba980acd93e55405255ca1e2de09373eff5c0879c7d69f273d9feb2eb0ef3289ec57c53dcb077915ed9059ecef38e02"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-provider-codex-cli-0.2.0-linux-amd64.mtpkg",
+          "sha256": "ff7192303e42747596c1abcb73c838acba05be29b29e09c6c2e5400e26d18de3",
+          "size": 1384461,
+          "signature": "bd09261b0320ead9cdc1031243cb69279b894fa715be9df7c25e1d9f956a46dd96705350032138c67af01b257022e5ae123309dc188dafc0efc3676a30019105"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-provider-codex-cli-0.2.0-linux-arm64.mtpkg",
+          "sha256": "49a284aa779b9fd6c0b65824a59b79250f9ac11486c9213708b2b260c8871212",
+          "size": 1247439,
+          "signature": "9a7dfb46114bcbd3ca43d8396f1d080a84fd1d41e42cf4a5b1057385991ac3a008ca4007a3088beb761fe30d8c2f5db1de1570645db6db5beb4fc5ed30423301"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "allowed_hosts": [
+          "127.0.0.1",
+          "localhost"
+        ],
+        "author": "myToken Official",
+        "config_schema": [
+          {
+            "default_val": "http://127.0.0.1:11434",
+            "key": "ollama_url",
+            "label_en": "Ollama Endpoint",
+            "label_zh": "Ollama 地址",
+            "type": "string"
+          },
+          {
+            "default_val": "http://127.0.0.1:1234",
+            "key": "lmstudio_url",
+            "label_en": "LM Studio Endpoint",
+            "label_zh": "LM Studio 地址",
+            "type": "string"
+          },
+          {
+            "default_val": "http://127.0.0.1:8000",
+            "key": "vllm_url",
+            "label_en": "vLLM / SGLang Endpoint",
+            "label_zh": "vLLM / SGLang 地址",
+            "type": "string"
+          },
+          {
+            "default_val": "http://127.0.0.1:8080",
+            "key": "mlx_url",
+            "label_en": "MLX / llama.cpp Endpoint",
+            "label_zh": "MLX / llama.cpp 地址",
+            "type": "string"
+          }
+        ],
+        "cron_tasks": [
+          {
+            "name": "refresh_local_runtimes",
+            "schedule": "@every 2m",
+            "timeout_seconds": 10
+          }
+        ],
+        "description_en": "Auto-discovers local \u0026 LAN Ollama, LM Studio, vLLM, and MLX runtimes with live Ollama VRAM hot-model telemetry, one-click model warmup/unload, and zero-cost OpenAI-compatible inference.",
+        "description_zh": "自动发现本机与局域网 Ollama、LM Studio、vLLM 与 MLX 推理服务，实时监测 Ollama 常驻显存模型（VRAM）与量化精度，支持一键预热/卸载释放显存，并提供零成本本地 OpenAI 兼容转发。",
+        "entrypoint": "provider-local-llm",
+        "id": "mytoken-provider-local-llm",
+        "min_host_version": "0.1.0",
+        "name": "Local LLM Manager (Ollama / LM Studio / vLLM / MLX)",
+        "name_en": "Local LLM Manager",
+        "name_zh": "本地模型与显存管家",
+        "pages": [
+          {
+            "audience": "admin",
+            "badge_text": "LOCAL",
+            "icon_svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003crect x=\"3.2\" y=\"5.0\" width=\"17.6\" height=\"14.0\" rx=\"2.6\"/\u003e\u003cpath d=\"M3.2 13.8h17.6\"/\u003e\u003ccircle cx=\"7.2\" cy=\"16.4\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/\u003e\u003ccircle cx=\"10.4\" cy=\"16.4\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/\u003e\u003cpath d=\"M7.2 9.4h9.6\"/\u003e\u003c/svg\u003e",
+            "id": "mytoken-provider-local-llm:local",
+            "priority": 26,
+            "route": "local",
+            "section": "governance",
+            "title_en": "Local LLMs",
+            "title_zh": "本地模型"
+          }
+        ],
+        "permissions": [
+          "provider.adapter",
+          "kv.storage",
+          "net.http_outbound",
+          "ui.slot",
+          "task.cron"
+        ],
+        "platforms": [
+          "ollama",
+          "lmstudio",
+          "vllm",
+          "mlx"
+        ],
+        "provider_descriptors": [
+          {
+            "auth_type": "apikey",
+            "default_url": "http://127.0.0.1:11434/v1",
+            "name_en": "Local LLM (Ollama / vLLM)",
+            "name_zh": "本地模型 (Ollama / vLLM)",
+            "platform": "ollama",
+            "protocols": [
+              "openai_chat"
+            ]
+          },
+          {
+            "auth_type": "apikey",
+            "default_url": "http://127.0.0.1:1234/v1",
+            "name_en": "LM Studio",
+            "name_zh": "LM Studio",
+            "platform": "lmstudio",
+            "protocols": [
+              "openai_chat"
+            ]
+          },
+          {
+            "auth_type": "apikey",
+            "default_url": "http://127.0.0.1:8000/v1",
+            "name_en": "vLLM",
+            "name_zh": "vLLM",
+            "platform": "vllm",
+            "protocols": [
+              "openai_chat"
+            ]
+          },
+          {
+            "auth_type": "apikey",
+            "default_url": "http://127.0.0.1:8080/v1",
+            "name_en": "MLX",
+            "name_zh": "MLX",
+            "platform": "mlx",
+            "protocols": [
+              "openai_chat"
+            ]
+          }
+        ],
+        "runtime": "sidecar",
+        "slots": [
+          {
+            "priority": 24,
+            "slot_id": "home.topology.right_nodes",
+            "title_en": "Local GPU Inference Node",
+            "title_zh": "本地 GPU 推理节点"
+          },
+          {
+            "priority": 24,
+            "slot_id": "providers.row.badges",
+            "title_en": "Local VRAM Status Pill",
+            "title_zh": "本地显存状态胶囊"
+          }
+        ],
+        "version": "1.0.0"
+      },
+      "category": "provider",
+      "history": [
+        {
+          "version": "1.0.0",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-provider-local-llm-1.0.0-darwin-arm64.mtpkg",
+          "sha256": "3d85fa84d5d208a73a5bed6bf809be08e0ea2cd2c5c44619b5d6d965a578a6b8",
+          "size": 2713187,
+          "signature": "414e358e133b2454ce0cf9f48f42bc05d0a7010f8c31e3badb37abb339c0a58a0c928a6148d8aaf6d985c61db6bc6697183eebf019e234306bd215fa35605c0d"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-provider-local-llm-1.0.0-darwin-amd64.mtpkg",
+          "sha256": "4fdd51a76ca942eb037344981b4b5c4b215e7aa93542131378b76525c9749c9b",
+          "size": 2958497,
+          "signature": "e9a18ac4311710facbd5a851c856b044c7d5203ddc7d4809b148d28f43382fb548d778e9bf259d954f895daaa9397152be5ca4918de923debc088262c750800f"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-provider-local-llm-1.0.0-windows-amd64.mtpkg",
+          "sha256": "3058f402a12b964c966eb4746af73e13cd0d9ac7b732752386ec289595cc175a",
+          "size": 2982308,
+          "signature": "675372933f8a69c08f4a57f113a43a4aaffa3b48e05ab2901e38616bd8660b99546e9798fbadae3e88877d29c3ab1afbf30ecdf5c81219fe54e1f6417b0a7d0f"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-provider-local-llm-1.0.0-windows-arm64.mtpkg",
+          "sha256": "6ac658b62a751e0bb6166216b97e3820481cfcd333c22c79fabe544eea12dff5",
+          "size": 2655084,
+          "signature": "a1e7b06cb2b355770689a38530fc696dc80da488cc980dd72fd2fa5200ade6f11f1c5a13a62c519ea71150f0bf51fcc72785a1c79d550bcd50c7650522d9e001"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-provider-local-llm-1.0.0-linux-amd64.mtpkg",
+          "sha256": "7462b86a119da1f8f0bcedf9caaa89e07b7ab61847413bc7d733e6acf4c2b71b",
+          "size": 2912179,
+          "signature": "20c486d33812442c907e952afc94de03b811fe82928368dca7d35a59a07bd30e9d2f45b5f9f2f15645e4604c1abeb7ced38fb2a0dc24ee047b7de05d910ebf02"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-provider-local-llm-1.0.0-linux-arm64.mtpkg",
+          "sha256": "dd9c9d79307476bff09aa755012586b7a658c6a668c55c83f39fa63a2e9feef7",
+          "size": 2614778,
+          "signature": "352be81963238ef86d38284d890301c177b85c776560a29f21faa51ed9b6c74c237d4a185e34c7446cc321afca66e7119c726964acd3ad7316b5bd6e4efe3109"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "author": "myToken Official",
+        "config_schema": [
+          {
+            "default_val": true,
+            "key": "enabled",
+            "label_en": "Enable Request Rules",
+            "label_zh": "启用请求规则引擎",
+            "type": "bool"
+          },
+          {
+            "default_val": "off",
+            "key": "think_mode",
+            "label_en": "\u003cthink\u003e Tag Mode",
+            "label_zh": "\u003cthink\u003e 标签处理模式",
+            "type": "select"
+          },
+          {
+            "default_val": "",
+            "key": "system_prompt_prefix",
+            "label_en": "System Prompt Prefix",
+            "label_zh": "系统提示词前缀",
+            "type": "string"
+          },
+          {
+            "default_val": "",
+            "key": "system_prompt_suffix",
+            "label_en": "System Prompt Suffix",
+            "label_zh": "系统提示词后缀",
+            "type": "string"
+          }
+        ],
+        "description_en": "Lightweight gateway rewrite middleware: conditional param overrides, system prompt injection, \u003cthink\u003e tag stripping/conversion, and word guard.",
+        "description_zh": "轻量级网关改写中间件：支持按模型/条件覆写或删除请求参数 (param_override)、注入系统提示词 (system_prompt)、剥离或转换 \u003cthink\u003e 思考标签 (think_tags) 及敏感词拦截/替换 (word_guard)。",
+        "entrypoint": "request-rules",
+        "id": "mytoken-request-rules",
+        "min_host_version": "0.1.0",
+        "name": "Request \u0026 Stream Rules",
+        "name_en": "Request \u0026 Stream Rules",
+        "name_zh": "请求与流式规则引擎",
+        "pages": [
+          {
+            "audience": "admin",
+            "badge_text": "RULES",
+            "icon_svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003cpath d=\"M4.0 6.8h4.2M12.6 6.8h7.4M4.0 12.0h9.4M17.8 12.0h2.2M4.0 17.2h5.2M13.6 17.2h6.4\"/\u003e\u003ccircle cx=\"10.4\" cy=\"6.8\" r=\"2.1\"/\u003e\u003ccircle cx=\"15.6\" cy=\"12.0\" r=\"2.1\"/\u003e\u003ccircle cx=\"11.4\" cy=\"17.2\" r=\"2.1\"/\u003e\u003c/svg\u003e",
+            "id": "mytoken-request-rules:rules",
+            "priority": 22,
+            "route": "rules",
+            "section": "governance",
+            "title_en": "Request Rules",
+            "title_zh": "请求规则"
+          }
+        ],
+        "permissions": [
+          "gateway.hook",
+          "kv.storage",
+          "ui.slot"
+        ],
+        "runtime": "sidecar",
+        "version": "1.0.0"
+      },
+      "category": "governance",
+      "history": [
+        {
+          "version": "1.0.0",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-request-rules-1.0.0-darwin-arm64.mtpkg",
+          "sha256": "8b870be6fce77ef65fc4841fb0518cf4a8e6786f396faefedfdab2fdca406fe7",
+          "size": 1940460,
+          "signature": "edd182ee8781b882b0d634ca58f735bbc2431eddda7ba9c8a5595f49a42b3f68daf034171a30ab6c48045c831b2a81e9aee5d064ed21cd7e7a5cba21ac72f003"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-request-rules-1.0.0-darwin-amd64.mtpkg",
+          "sha256": "74036d1ba22a9475e7281447a5e1d45f813a5a4c2039930a3d6a2996a7ea2a0a",
+          "size": 2102810,
+          "signature": "98b49db37a4ce153e2e6c261a0ed6bf17a4c220d76caf48ed575351b58001955c18eb4e2ecd873631a69157d2cfb6296bfd3b841291a2f7c40b96d9f1aab950b"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-request-rules-1.0.0-windows-amd64.mtpkg",
+          "sha256": "b81b000237677bd0927851b832378026ae2d38bad940b6c446f4166ce8fbacbf",
+          "size": 2113209,
+          "signature": "f5bc1440126a10099621052e11e39338020e7f535119e5ec9c90233ada15073279d06eb1f9b271fcd47f0dde41f789d3997d3ff3602a0bda99b457543d4c910e"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-request-rules-1.0.0-windows-arm64.mtpkg",
+          "sha256": "f3c5b3aa443c3ad4adf7d197ebd9b7f050aba6db58e0fabcba0cc473f2973bfd",
+          "size": 1896213,
+          "signature": "cd6b1ee82d903039b59e6e9b9960b739dbd15ad2f8eb2cf7047f6f343442ba2d5854e04d10788abf367d5b56c358dc89b6fbcb96c24d514f658faf5749f0040e"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-request-rules-1.0.0-linux-amd64.mtpkg",
+          "sha256": "8792e21e6f091b5366da15372b5dea71c06cbac79c4b58aa6bc0d78e953521ff",
+          "size": 2059820,
+          "signature": "7f31f3cf13a568498812694efbfc3c034de8f83c942fcdb6b5bb729d5df45b6491e9d44c442804dc32b43ed67e7b37c791082cb1ef0e7583b75a334012df670b"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-request-rules-1.0.0-linux-arm64.mtpkg",
+          "sha256": "3d3378df812decfb4c0d82387bab217e88e8ecb823862e14ac7afcb81470b9f4",
+          "size": 1864716,
+          "signature": "e597b05178b2d93ba2140cdc5003b73f17f081db57f5498778b1f979b276af45a0e5cc73ac38c3f35d0b873fc9817d8ab8209eeb72efbb15eb8c5c57f5d3bc0f"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "author": "myToken Official",
+        "config_schema": [
+          {
+            "default_val": true,
+            "key": "enabled",
+            "label_en": "Enable Response Cache",
+            "label_zh": "启用响应缓存",
+            "type": "bool"
+          },
+          {
+            "default_val": 3600,
+            "key": "ttl_seconds",
+            "label_en": "Cache TTL (seconds)",
+            "label_zh": "缓存有效期（秒）",
+            "type": "int"
+          },
+          {
+            "default_val": "0.90",
+            "key": "similarity_threshold",
+            "label_en": "L2 Similarity Threshold",
+            "label_zh": "L2 语义相似度阈值",
+            "type": "string"
+          }
+        ],
+        "description_en": "Two-tier LLM response cache: L1 exact canonical hash (0ms short-circuit with zero upstream cost) + L2 semantic similarity matching (built-in cosine + optional Ollama/OpenAI embeddings) with tool-call/temperature safety guardrails.",
+        "description_zh": "两级响应缓存降本中间件：L1 精确规范化哈希（0ms 命中并直接短路零上游调用）+ L2 语义相似度匹配（内置轻量 N-Gram 余弦及可选 Ollama/OpenAI Embedding），自动跳过工具调用与高随机性请求，并向用量表注入缓存命中列。",
+        "entrypoint": "semantic-cache",
+        "id": "mytoken-semantic-cache",
+        "min_host_version": "0.1.0",
+        "name": "Semantic Response Cache",
+        "name_en": "Semantic Response Cache",
+        "name_zh": "语义缓存与降本引擎",
+        "pages": [
+          {
+            "audience": "admin",
+            "badge_text": "CACHE",
+            "icon_svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003cpath d=\"M4.4 6.2a7.6 2.6 0 1 0 15.2 0a7.6 2.6 0 1 0-15.2 0z\"/\u003e\u003cpath d=\"M4.4 6.2v5.6c0 1.4 3.4 2.6 7.6 2.6s7.6-1.2 7.6-2.6V6.2\"/\u003e\u003cpath d=\"M4.4 11.8v5.8c0 1.4 3.4 2.6 7.6 2.6s7.6-1.2 7.6-2.6v-5.8\"/\u003e\u003c/svg\u003e",
+            "id": "mytoken-semantic-cache:cache",
+            "priority": 25,
+            "route": "cache",
+            "section": "governance",
+            "title_en": "Response Cache",
+            "title_zh": "响应缓存"
+          }
+        ],
+        "patches": [
+          {
+            "after_id": "model",
+            "column": {
+              "id": "cache_tier",
+              "renderer": "meta:cache_tier",
+              "title_en": "Cache",
+              "title_zh": "缓存",
+              "width": 84
+            },
+            "description": "在用量日志表格中注入响应缓存命中列",
+            "enabled": true,
+            "id": "cache-usage-col",
+            "op": "insert_column",
+            "plugin_id": "mytoken-semantic-cache",
+            "priority": 18,
+            "target": "v1:table:usage_logs"
+          }
+        ],
+        "permissions": [
+          "gateway.hook",
+          "kv.storage",
+          "net.http_outbound",
+          "ui.slot",
+          "ui.patch"
+        ],
+        "runtime": "sidecar",
+        "slots": [
+          {
+            "priority": 18,
+            "slot_id": "usage.summary.cards",
+            "title_en": "Response Cache Savings",
+            "title_zh": "响应缓存节省统计"
+          }
+        ],
+        "version": "1.0.0"
+      },
+      "category": "governance",
+      "history": [
+        {
+          "version": "1.0.0",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-semantic-cache-1.0.0-darwin-arm64.mtpkg",
+          "sha256": "2206a86e450b87e2479233a21e3816b91ee2d36fd6a83ab18478017bdde8cc9c",
+          "size": 2703363,
+          "signature": "82c499fb9dc28d40fc16902ffc939121ff97724cb8439e9af144a671b42a8a949190c96425a2c41ae47e12ef1cc8dd607501db6b2f38385e8f7787be84497e0a"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-semantic-cache-1.0.0-darwin-amd64.mtpkg",
+          "sha256": "816fca1d83e5a3b3940b4621a902253db5c555ad7487bc58ed2a9daf9125b0f9",
+          "size": 2947419,
+          "signature": "0df418ebcd8715b7cc9b17b9913a96c625f3f4f35f780220c0c45b86fb5c409ca3e2eafc8748b03898ea8e359ed4c6c4692be95a5512010c4ca523465acd3c09"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-semantic-cache-1.0.0-windows-amd64.mtpkg",
+          "sha256": "d107fd24598396accfb24d792b206382b04e7efd33122e8a41b521e50ff60ab4",
+          "size": 2969328,
+          "signature": "0b0019701007cdc909bd78b4b1246310c8f912948179e5a1841b847ee9970a3eb8fc33c967186b3134dbc53de394057598300b094d325ccc5ca9b78de5da0b0a"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-semantic-cache-1.0.0-windows-arm64.mtpkg",
+          "sha256": "0f3b7de456086ed9e8cb3481ecc99f9b6c98ed0b5febde09e72a47d2443e4e74",
+          "size": 2642861,
+          "signature": "e11327d7d45a2616790c85006cc2d6e2cbc44906af0d868bff83225a7a544e801c9a800a0cc76560313dcc40ac7b2c81f969d7c10f830ab3cc77b2fbc08ded0a"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-semantic-cache-1.0.0-linux-amd64.mtpkg",
+          "sha256": "e59ef1f1aaea0e5842bd67b932996fc6756a2fc92c74619cbdf4ff96830740e6",
+          "size": 2898949,
+          "signature": "0241c489ffbfeb69d82c5d1983541650ca0059e935ddc09ee56285d03d0654923e85f88f7673febe6a0e092d07d4bed42212c4f69e5ee06b3566d19c49908308"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-semantic-cache-1.0.0-linux-arm64.mtpkg",
+          "sha256": "384e7120835480c2d0b85ac1ea9573801a2c23f961cf6be2cf79692c8f06cd70",
+          "size": 2604918,
+          "signature": "a657ee0d72d257ccf8dec8b8b2b240f45a124001a356ea45d97a6ef179d0b39006633c5722cb8fcfa72e3b8f2666ddb645080d15f6f82e629c7582e0b5264001"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "author": "myToken Official",
+        "config_schema": [
+          {
+            "default_val": "MT",
+            "key": "default_prefix",
+            "label_en": "Default Code Prefix",
+            "label_zh": "默认卡密前缀",
+            "type": "string"
+          },
+          {
+            "default_val": "user-default",
+            "key": "default_user_id",
+            "label_en": "Default Redeem User ID",
+            "label_zh": "默认核销用户 ID",
+            "type": "string"
+          },
+          {
+            "default_val": 30,
+            "key": "default_expiry_days",
+            "label_en": "Default Expiry Days",
+            "label_zh": "默认有效天数",
+            "type": "int"
+          }
+        ],
+        "description_en": "Voucher cards, promo codes, and referral gift credit engine with cryptographic batch generation, expiry \u0026 usage caps, idempotent wallet crediting (AdjustWallet), redemption ledger audit, HTTP API, and member checkout slot.",
+        "description_zh": "团队额度分发与商业化卡密引擎：支持批量生成安全随机兑换码/活动券、设定面额/有效期/限领次数/邀请返佣、一键导出与作废，并通过幂等钱包入账（AdjustWallet）自动写入账本审计；同时在账单页注入成员核销入口。",
+        "entrypoint": "voucher-coupons",
+        "id": "mytoken-voucher-coupons",
+        "min_host_version": "0.1.0",
+        "name": "Voucher Cards, Promo Codes \u0026 Gift Credits",
+        "name_en": "Vouchers \u0026 Gift Credits",
+        "name_zh": "兑换码、卡密与赠金分发",
+        "pages": [
+          {
+            "audience": "all",
+            "badge_text": "CARD",
+            "icon_svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003cpath d=\"M3.2 8.4a2.0 2.0 0 0 1 2.0-2.0h13.6a2.0 2.0 0 0 1 2.0 2.0v2.0a1.6 1.6 0 0 0 0 3.2v2.0a2.0 2.0 0 0 1-2.0 2.0H5.2a2.0 2.0 0 0 1-2.0-2.0v-2.0a1.6 1.6 0 0 0 0-3.2V8.4z\"/\u003e\u003cpath d=\"M9.6 7.8v1.6M9.6 11.2v1.6M9.6 14.6v1.6\"/\u003e\u003c/svg\u003e",
+            "id": "mytoken-voucher-coupons:vouchers",
+            "priority": 22,
+            "route": "vouchers",
+            "section": "governance",
+            "title_en": "Vouchers",
+            "title_zh": "兑换码与赠金"
+          }
+        ],
+        "permissions": [
+          "wallet.read",
+          "wallet.adjust",
+          "kv.storage",
+          "http.route",
+          "ui.slot"
+        ],
+        "runtime": "sidecar",
+        "slots": [
+          {
+            "priority": 14,
+            "slot_id": "billing.checkout.methods",
+            "title_en": "Redeem Voucher Code",
+            "title_zh": "兑换码 / 卡密核销"
+          },
+          {
+            "priority": 14,
+            "slot_id": "billing.overview.cards",
+            "title_en": "Voucher Credits Overview",
+            "title_zh": "卡密赠金发放概览"
+          }
+        ],
+        "version": "1.0.0"
+      },
+      "category": "commerce",
+      "history": [
+        {
+          "version": "1.0.0",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-voucher-coupons-1.0.0-darwin-arm64.mtpkg",
+          "sha256": "ff0bab696c802f9df5afa307cf6446553e787db32c5e87903df371dc0932e533",
+          "size": 1913257,
+          "signature": "624e6305e442ed04acc59b9bac9bfd1a2709a6568dd4de55c76c3ed3fed88cd6a63a2be58d0b4c9364947c11f496492cc65f959e624544a5df052435b4fe030d"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-voucher-coupons-1.0.0-darwin-amd64.mtpkg",
+          "sha256": "de7a73d1b1ad8d607e8d4234251dd1df854899de0ff71d4c4b942e7e34042589",
+          "size": 2072652,
+          "signature": "d8bbb6ad467909484ef9a2d9bd02b80ac209aef55a82459bde2ba2ba3ce696dd997b59b95c6feb71bd9a56db8c60b03c3dab1b65df3602251474e2521287f30e"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-voucher-coupons-1.0.0-windows-amd64.mtpkg",
+          "sha256": "37a2558eeb19a055427f836bc2ff6246501d3784df5a95c6a26d7fdd9e6ef123",
+          "size": 2086755,
+          "signature": "e4144216eaf30565101bdd9b401098c0e76143a5315e3fb49439027c6c6a87ee5490695e50911385d8deef9986a02f22b1186d04a4e38a1cc49a63d70b5f2f04"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-voucher-coupons-1.0.0-windows-arm64.mtpkg",
+          "sha256": "6f728679fe88c2b90a30210a3f71e6cda6c4954e511bacd36665e88afac5b0a1",
+          "size": 1870680,
+          "signature": "4441f392e004d245da5a689ea06937f6ae0ba4bc1b48b840299116a973a68e4b33ef200971cc712d6a81aa992dd1f57ae388d49b3eab13c5a7e3b810151ea00d"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-voucher-coupons-1.0.0-linux-amd64.mtpkg",
+          "sha256": "6dc0923554a2e0c8e6dd5986595dd49959ee896b17f4ce0ae8cad71b457dbb6d",
+          "size": 2032999,
+          "signature": "ac7aab5acfb38ddde21f8ac5f699e0659f3b4070cac73908e6f897324527b1e0f0954508ab5e99503d4dd380d4846f13d6ae4591420a123b22fe60722aff5302"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-voucher-coupons-1.0.0-linux-arm64.mtpkg",
+          "sha256": "a4b958092e51fbae9b1292d8b2789cf01d6b3c0c239404f0b0e45fd51ef4291e",
+          "size": 1839341,
+          "signature": "bd45c2255c2bd6b6e6e447953cd7c9e43125fb5c15eea2d65dbcfce7895dfb509477efee9e293cb4a43a9b0ecc01a2756aac3c26b3c39ea0f966445e667a8405"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "author": "myToken Official",
+        "config_schema": [
+          {
+            "default_val": "tavily",
+            "key": "default_provider",
+            "label_en": "Default Provider",
+            "label_zh": "默认搜索商",
+            "type": "select"
+          },
+          {
+            "default_val": "",
+            "key": "searxng_url",
+            "label_en": "SearXNG Instance URL",
+            "label_zh": "SearXNG 实例地址",
+            "type": "string"
+          },
+          {
+            "default_val": 5,
+            "key": "max_results",
+            "label_en": "Default Max Results",
+            "label_zh": "默认最大结果数",
+            "type": "int"
+          }
+        ],
+        "description_en": "Aggregates Tavily, Brave, Exa, and SearXNG with multi-key rotation and cooldown failover, exposing SSRF-safe web_search and web_fetch over MCP and HTTP.",
+        "description_zh": "聚合 Tavily、Brave、Exa、SearXNG 多搜索商与多密钥轮换容灾，并提供内置 SSRF 防护的 web_search / web_fetch MCP 与 HTTP 端点。",
+        "entrypoint": "web-search-proxy",
+        "id": "mytoken-web-search",
+        "min_host_version": "0.1.0",
+        "name": "Web Search Proxy",
+        "name_en": "Web Search \u0026 Fetch Proxy",
+        "name_zh": "统一联网搜索与网页读取",
+        "pages": [
+          {
+            "audience": "all",
+            "badge_text": "WEB",
+            "icon_svg": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"8.6\"/\u003e\u003cpath d=\"M3.6 12h16.8\"/\u003e\u003cpath d=\"M12 3.4c2.5 2.4 3.6 5.4 3.6 8.6s-1.1 6.2-3.6 8.6\"/\u003e\u003cpath d=\"M12 3.4c-2.5 2.4-3.6 5.4-3.6 8.6s1.1 6.2 3.6 8.6\"/\u003e\u003c/svg\u003e",
+            "id": "mytoken-web-search:search",
+            "priority": 25,
+            "route": "search",
+            "section": "extensions",
+            "title_en": "Web Search",
+            "title_zh": "联网搜索"
+          }
+        ],
+        "permissions": [
+          "http.route",
+          "net.http_outbound",
+          "kv.storage",
+          "ui.slot"
+        ],
+        "runtime": "sidecar",
+        "version": "1.0.1"
+      },
+      "category": "developer",
+      "history": [
+        {
+          "version": "1.0.1",
+          "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+        }
+      ],
+      "artifacts": [
+        {
+          "target": "darwin/arm64",
+          "file": "mytoken-web-search-1.0.1-darwin-arm64.mtpkg",
+          "sha256": "2cc19d527637ac85476d848308d4844bb15548abdb97bb054e610ee8a1ece910",
+          "size": 2782575,
+          "signature": "ca9cef40a500f42586ed499d07b6959c56a18976617875866259dfd8817c8db54b575daaa3b72d32da0684fdc2a441c1890600194d4bd6faf47be6b6fd0f1008"
+        },
+        {
+          "target": "darwin/amd64",
+          "file": "mytoken-web-search-1.0.1-darwin-amd64.mtpkg",
+          "sha256": "25e3236a1c0a6ea72fc22c836426ec808c6f94dd4c1eeea851c8e55290a30619",
+          "size": 3030465,
+          "signature": "38f4a8d85fbba09e31426ebcbb53ebedff4a6f189f418fb5466da536b25a7bc139115cf85ae568c3d4ba61947223789d80fd1b7041a4665dc782f9e36d05c701"
+        },
+        {
+          "target": "windows/amd64",
+          "file": "mytoken-web-search-1.0.1-windows-amd64.mtpkg",
+          "sha256": "7d9f9175cb4afa651df82a279150a0a3e3cc5cda75fb03a02f2f618246ba62d9",
+          "size": 3049644,
+          "signature": "d7ca9e2ba18aed1ed2c335cbc6cb6f39314643ff08f278033deefca9c171e994bcfd3e106d383f60b8147eb25f861cdc1fe17270aed5bed77c3d24fccaa64607"
+        },
+        {
+          "target": "windows/arm64",
+          "file": "mytoken-web-search-1.0.1-windows-arm64.mtpkg",
+          "sha256": "94deaeda18f641fa03c9b223c009e32bfd813d844819b06800000e5a637b6ad2",
+          "size": 2716822,
+          "signature": "71292fccc88d1ed55b3412a715297008022d34b83b77b0f84a103a1a072d9f782aaf53b16fb365c4b9dd39f276f818e1302c92d931e197df11bd500be60a200b"
+        },
+        {
+          "target": "linux/amd64",
+          "file": "mytoken-web-search-1.0.1-linux-amd64.mtpkg",
+          "sha256": "9ac847d80cf6a5b216759dd49adf8dad649976752659893ae9a065170e5d81c3",
+          "size": 2978502,
+          "signature": "4651ae4ede55d3adc62fd625e8f84c5a3b7bf405caa4c77d80c6ce8daabd4f6a3d7167edf2a4cc7c8ee9f86c0aaa8cc8806864740bbf047565045daa382f3201"
+        },
+        {
+          "target": "linux/arm64",
+          "file": "mytoken-web-search-1.0.1-linux-arm64.mtpkg",
+          "sha256": "d0a6900de3d5e299903d646aeaa2dae080d3dfcd4820deccc4be1207ac9fa01f",
+          "size": 2676963,
+          "signature": "43e54f74b8eb4c193fdce0ce1132f7760fbfbbd4a25470781f0e135d68f3332826c8296859c3e95341979130552a8ac3dbbd712cad1bb98ab123f61bebd99b06"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "manifest": {
+    "id": "mytoken-semantic-cache",
+    "name": "Semantic Response Cache",
+    "name_zh": "语义缓存与降本引擎",
+    "name_en": "Semantic Response Cache",
+    "version": "1.0.0",
+    "description_zh": "两级响应缓存降本中间件：L1 精确规范化哈希（0ms 命中并直接短路零上游调用）+ L2 语义相似度匹配（内置轻量 N-Gram 余弦及可选 Ollama/OpenAI Embedding），自动跳过工具调用与高随机性请求，并向用量表注入缓存命中列。",
+    "description_en": "Two-tier LLM response cache: L1 exact canonical hash (0ms short-circuit with zero upstream cost) + L2 semantic similarity matching (built-in cosine + optional Ollama/OpenAI embeddings) with tool-call/temperature safety guardrails.",
+    "author": "myToken Official",
+    "min_host_version": "0.1.0",
+    "runtime": "sidecar",
+    "entrypoint": "semantic-cache",
+    "permissions": [
+      "gateway.hook",
+      "kv.storage",
+      "net.http_outbound",
+      "ui.slot",
+      "ui.patch"
+    ],
+    "config_schema": [
+      {
+        "key": "enabled",
+        "label_zh": "启用响应缓存",
+        "label_en": "Enable Response Cache",
+        "type": "bool",
+        "default_val": true
+      },
+      {
+        "key": "ttl_seconds",
+        "label_zh": "缓存有效期（秒）",
+        "label_en": "Cache TTL (seconds)",
+        "type": "int",
+        "default_val": 3600
+      },
+      {
+        "key": "similarity_threshold",
+        "label_zh": "L2 语义相似度阈值",
+        "label_en": "L2 Similarity Threshold",
+        "type": "string",
+        "default_val": "0.90"
+      }
+    ],
+    "pages": [
+      {
+        "id": "mytoken-semantic-cache:cache",
+        "route": "cache",
+        "title_zh": "响应缓存",
+        "title_en": "Response Cache",
+        "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4.4 6.2a7.6 2.6 0 1 0 15.2 0a7.6 2.6 0 1 0-15.2 0z\"/><path d=\"M4.4 6.2v5.6c0 1.4 3.4 2.6 7.6 2.6s7.6-1.2 7.6-2.6V6.2\"/><path d=\"M4.4 11.8v5.8c0 1.4 3.4 2.6 7.6 2.6s7.6-1.2 7.6-2.6v-5.8\"/></svg>",
+        "section": "governance",
+        "audience": "admin",
+        "badge_text": "CACHE",
+        "priority": 25
+      }
+    ],
+    "slots": [
+      {
+        "slot_id": "usage.summary.cards",
+        "title_zh": "响应缓存节省统计",
+        "title_en": "Response Cache Savings",
+        "priority": 18
+      }
+    ],
+    "patches": [
+      {
+        "id": "cache-usage-col",
+        "plugin_id": "mytoken-semantic-cache",
+        "target": "v1:table:usage_logs",
+        "op": "insert_column",
+        "priority": 18,
+        "enabled": true,
+        "description": "在用量日志表格中注入响应缓存命中列",
+        "after_id": "model",
+        "column": {
+          "id": "cache_tier",
+          "title_zh": "缓存",
+          "title_en": "Cache",
+          "width": 84,
+          "renderer": "meta:cache_tier"
+        }
+      }
+    ]
+  },
+  "category": "governance",
+  "history": [
+    {
+      "version": "1.0.0",
+      "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+    }
+  ]
+}

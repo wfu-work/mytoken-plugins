@@ -1,0 +1,9 @@
+.DS_Store
+*.key
+*.pem
+.env*
+*.mtpkg
+*.log
+dist/
+bin/
+mytoken-plugins

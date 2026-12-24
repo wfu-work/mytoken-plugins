@@ -1,0 +1,127 @@
+{
+  "manifest": {
+    "id": "mytoken-commerce-pay",
+    "name": "Commerce Pay & Multi-Currency Checkout",
+    "name_zh": "商业支付与多币种收银台",
+    "name_en": "Commerce Pay & Multi-Currency Checkout",
+    "version": "0.1.0",
+    "description_zh": "多币种商业化支付收银台与钱包履约插件，支持支付宝、微信支付、Stripe 与 EPUSDT 加密支付，提供基准币种精确汇率换算、原生二维码弹窗收银台及幂等钱包入账。",
+    "description_en": "Multi-currency commercial payment checkout and wallet fulfillment plugin supporting Alipay, WeChat Pay, Stripe, and EPUSDT with hub-currency conversion, native QRCode checkout modal, and idempotent wallet crediting.",
+    "author": "myToken Official",
+    "min_host_version": "0.1.0",
+    "runtime": "sidecar",
+    "entrypoint": "mytoken-commerce-pay",
+    "permissions": [
+      "kv.storage",
+      "wallet.adjust",
+      "net.http_outbound",
+      "ui.slot",
+      "task.cron"
+    ],
+    "allowed_hosts": [
+      "openapi.alipay.com",
+      "api.mch.weixin.qq.com",
+      "api.stripe.com"
+    ],
+    "config_schema": [
+      {
+        "key": "base_currency",
+        "label_zh": "基准结算币种",
+        "label_en": "Hub Base Currency",
+        "type": "select",
+        "default_val": "USD"
+      },
+      {
+        "key": "default_user_id",
+        "label_zh": "默认充值用户 ID",
+        "label_en": "Default Checkout User ID",
+        "type": "string",
+        "default_val": "user-default"
+      },
+      {
+        "key": "order_ttl_minutes",
+        "label_zh": "订单超时时间（分钟）",
+        "label_en": "Order Expiration TTL (minutes)",
+        "type": "int",
+        "default_val": 30
+      },
+      {
+        "key": "sandbox_mode",
+        "label_zh": "沙盒模拟回调模式",
+        "label_en": "Sandbox Callback Simulation",
+        "type": "bool",
+        "default_val": true
+      },
+      {
+        "key": "stripe_secret_key",
+        "label_zh": "Stripe Secret Key",
+        "label_en": "Stripe Secret Key",
+        "type": "string",
+        "secret": true,
+        "default_val": ""
+      },
+      {
+        "key": "alipay_app_id",
+        "label_zh": "支付宝 AppID",
+        "label_en": "Alipay AppID",
+        "type": "string",
+        "default_val": ""
+      },
+      {
+        "key": "wechat_mch_id",
+        "label_zh": "微信支付商户号",
+        "label_en": "WeChat Pay Merchant ID",
+        "type": "string",
+        "default_val": ""
+      },
+      {
+        "key": "epusdt_endpoint",
+        "label_zh": "EPUSDT 网关地址",
+        "label_en": "EPUSDT Endpoint",
+        "type": "string",
+        "default_val": ""
+      }
+    ],
+    "cron_tasks": [
+      {
+        "name": "expire_pending_orders",
+        "schedule": "@every 5m",
+        "timeout_seconds": 15
+      }
+    ],
+    "pages": [
+      {
+        "id": "mytoken-commerce-pay:orders",
+        "route": "orders",
+        "title_zh": "订单与收银台",
+        "title_en": "Orders & Checkout",
+        "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.0\" y=\"5.4\" width=\"18.0\" height=\"13.2\" rx=\"2.6\"/><path d=\"M3.0 9.8h18.0M7.0 14.4h3.6\"/></svg>",
+        "section": "governance",
+        "audience": "all",
+        "badge_text": "Pay",
+        "priority": 18
+      }
+    ],
+    "slots": [
+      {
+        "slot_id": "billing.checkout.methods",
+        "title_zh": "多币种收银台",
+        "title_en": "Multi-Currency Checkout",
+        "priority": 10
+      },
+      {
+        "slot_id": "billing.overview.cards",
+        "title_zh": "多币种营收概览",
+        "title_en": "Multi-Currency Revenue KPI",
+        "priority": 10
+      }
+    ]
+  },
+  "category": "commerce",
+  "history": [
+    {
+      "version": "0.1.0",
+      "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+    }
+  ]
+}
