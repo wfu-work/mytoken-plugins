@@ -62,7 +62,6 @@ type index struct {
 	Schema   int       `json:"schema"`
 	Sequence int64     `json:"sequence"`
 	Created  time.Time `json:"created_at"`
-	Expires  time.Time `json:"expires_at"`
 	BasePath string    `json:"base_path,omitempty"`
 	Plugins  []listing `json:"plugins"`
 }
@@ -75,12 +74,14 @@ func main() {
 }
 func run(args []string) error {
 	if len(args) == 0 {
-		return errors.New("usage: mytoken-plugins keygen|review|build|verify|files [flags]")
+		return errors.New("usage: mytoken-plugins keygen|check-key|review|build|verify|files [flags]")
 	}
 	f := flag.NewFlagSet(args[0], flag.ContinueOnError)
 	key := f.String("key", "", "private key path, outside the repository")
+	config := f.String("config", "", "path to local signing configuration")
 	pub := f.String("pub", "market.pub", "pinned Ed25519 public key")
 	root := f.String("registry", "plugins", "reviewed listings")
+	previous := f.String("newer-than", "", "verify sequence is newer than an existing signed index directory")
 	only := f.Bool("index-only", false, "verify only the signed index")
 	dir := f.String("dir", "dist", "directory of .mtpkg archives and index")
 	base := f.String("base", "", "optional absolute URL path to versioned assets")
@@ -111,28 +112,26 @@ func run(args []string) error {
 		}
 		fmt.Printf("Validated %d listings\n", len(entries))
 		return nil
+	case "check-key":
+		_, _, err := loadSigningKey(*key, *config, *pub)
+		if err == nil {
+			fmt.Println("Signing key matches the pinned public key.")
+		}
+		return err
 	case "build":
 		entries, err := readListings(*root, false)
 		if err != nil {
 			return err
 		}
-		raw, err := readHex(*key, ed25519.SeedSize)
+		secret, pk, err := loadSigningKey(*key, *config, *pub)
 		if err != nil {
 			return err
-		}
-		secret := ed25519.NewKeyFromSeed(raw)
-		pk, err := readHex(*pub, ed25519.PublicKeySize)
-		if err != nil {
-			return err
-		}
-		if !bytes.Equal(pk, secret.Public().(ed25519.PublicKey)) {
-			return errors.New("signing key mismatch")
 		}
 		if *base != "" && (!regexp.MustCompile(`^/[A-Za-z0-9._/-]+/$`).MatchString(*base) || strings.Contains(*base, "..") || strings.Contains(*base, "//")) {
 			return errors.New("invalid base path")
 		}
 		now := time.Now().UTC().Truncate(time.Second)
-		doc := index{Schema: 1, Sequence: now.Unix(), Created: now, Expires: now.Add(90 * 24 * time.Hour), BasePath: *base, Plugins: entries}
+		doc := index{Schema: 1, Sequence: now.Unix(), Created: now, BasePath: *base, Plugins: entries}
 		for i := range doc.Plugins {
 			entry := &doc.Plugins[i]
 			for _, target := range strings.Split(*targets, ",") {
@@ -183,7 +182,16 @@ func run(args []string) error {
 		if err != nil {
 			return err
 		}
-		return verify(*dir, pk, !*only)
+		if err := verify(*dir, pk, !*only); err != nil {
+			return err
+		}
+		if *previous != "" {
+			if err := verify(*previous, pk, false); err != nil {
+				return err
+			}
+			return checkSequence(*dir, *previous)
+		}
+		return nil
 	}
 	return fmt.Errorf("unknown command %q", args[0])
 }
@@ -416,8 +424,8 @@ func verify(dir string, pk ed25519.PublicKey, full bool) error {
 	if err := json.Unmarshal(b, &doc); err != nil {
 		return err
 	}
-	if doc.Schema != 1 || len(doc.Plugins) == 0 || len(doc.Plugins) > 1000 || len(b) > 4<<20 || doc.Sequence <= 0 || !doc.Expires.After(doc.Created) || doc.Expires.Sub(doc.Created) > 91*24*time.Hour || !doc.Expires.After(time.Now()) {
-		return errors.New("expired or invalid catalog")
+	if doc.Schema != 1 || len(doc.Plugins) == 0 || len(doc.Plugins) > 1000 || len(b) > 4<<20 || doc.Sequence <= 0 || doc.Created.IsZero() || doc.Created.After(time.Now().Add(5*time.Minute)) {
+		return errors.New("invalid catalog or creation time")
 	}
 	seen := map[string]bool{}
 	for _, e := range doc.Plugins {
@@ -453,5 +461,25 @@ func verify(dir string, pk ed25519.PublicKey, full bool) error {
 		}
 	}
 	fmt.Printf("Verified %d listings and %d target records (read archives: %t)\n", len(doc.Plugins), len(seen), full)
+	return nil
+}
+
+// Called after both indexes have passed signature verification.
+func checkSequence(dir, previous string) error {
+	var seq [2]int64
+	for i, root := range []string{dir, previous} {
+		b, err := os.ReadFile(filepath.Join(root, "index.json"))
+		if err != nil {
+			return err
+		}
+		var doc index
+		if err = json.Unmarshal(b, &doc); err != nil {
+			return err
+		}
+		seq[i] = doc.Sequence
+	}
+	if seq[0] <= seq[1] {
+		return errors.New("market sequence must increase, check the signing machine clock")
+	}
 	return nil
 }

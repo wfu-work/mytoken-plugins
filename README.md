@@ -33,4 +33,19 @@ go run . review -registry submissions
 go run . verify -dir . -index-only
 ```
 
-首次信任从客户端内置公钥或独立渠道取得。发布维护者应在 90 天有效期前刷新索引。私有源码构建环境可调用 `bash publish.sh <新标签> <全量归档目录> <签名种子路径>`。它会生成新索引并在 GitHub 创建草稿，核对后发布。已发布版本不可覆盖。发布前需审核所有内容，GitHub CLI 需要目标仓库的发行权限。
+首次信任从客户端内置公钥或独立渠道取得。新索引不再写入 `expires_at`，无需按期重新发布。新版网关和发布工具验证旧索引的原始签名，忽略旧的到期日，仍检查创建时间、索引序号和签名。保留定期检查有助于及时收到撤回和更新。使用要求到期时间的旧网关时，请先升级网关。
+
+### 自动签名发布
+
+将 `market.local.example.json` 复制为已忽略的 `market.local.json`。在 `private_key_path` 中填写私钥文件的绝对路径、以 `~/` 开头的路径或相对于配置文件的路径。只填写路径。私钥文件应在仓库外，另做加密备份。
+
+发布工具优先使用 `-key` 指定的路径，其次是 `MARKET_KEY`、本地配置和默认路径 `~/.config/mytoken-plugins/release-v1.key`。可用 `MARKET_CONFIG` 或 `-config` 指定配置文件。调用 `keygen` 仍需显式传入全新的路径。
+
+```sh
+export CGO_ENABLED=0
+go run . check-key
+# 在受信环境中，用新的标签和已审核的归档目录发布
+bash publish.sh market-YYYY.MM.DD.N /absolute/path/to/archives
+```
+
+执行发布前需要审核全部清单并推送到 main。发布脚本检查密钥和公钥是否配对，验证新索引序号递增，签署各平台的归档和索引，创建 GitHub 草稿并核对所有文件摘要，全部一致后才设为正式版。旧版第三个路径参数仍可用。GitHub CLI 需要目标仓库的发行权限。不要把密钥放进公开仓库或投稿流程。

@@ -7,3 +7,5 @@
 dist/
 bin/
 mytoken-plugins
+
+/market.local.json

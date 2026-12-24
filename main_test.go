@@ -4,11 +4,14 @@ import (
 	"archive/tar"
 	"bytes"
 	"compress/gzip"
+	"crypto/ed25519"
+	"encoding/hex"
 	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestReview(t *testing.T) {
@@ -75,6 +78,57 @@ func TestRoundTrip(t *testing.T) {
 	if err := run([]string{"build", "-key", key, "-pub", pub, "-registry", root, "-dir", dir, "-targets", "linux/amd64"}); err != nil {
 		t.Fatal(err)
 	}
+	idxPath := filepath.Join(dir, "index.json")
+	sigPath := idxPath + ".sig"
+	b, err := os.ReadFile(idxPath)
+	if err != nil || bytes.Contains(b, []byte("expires_at")) {
+		t.Fatal("new catalogs must not expire")
+	}
+	original, err := os.ReadFile(sigPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	seed, err := readHex(key, ed25519.SeedSize)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var legacy map[string]any
+	if err = json.Unmarshal(b, &legacy); err != nil {
+		t.Fatal(err)
+	}
+	signed := func() {
+		raw, err := json.Marshal(legacy)
+		if err != nil {
+			t.Fatal(err)
+		}
+		sig := hex.EncodeToString(ed25519.Sign(ed25519.NewKeyFromSeed(seed), raw))
+		if err = os.WriteFile(idxPath, raw, 0600); err != nil {
+			t.Fatal(err)
+		}
+		if err = os.WriteFile(sigPath, []byte(sig), 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	legacy["created_at"] = time.Now().Add(-365 * 24 * time.Hour)
+	legacy["expires_at"] = time.Now().Add(-275 * 24 * time.Hour)
+	signed()
+	if err := run([]string{"verify", "-pub", pub, "-dir", dir}); err != nil {
+		t.Fatalf("legacy index: %v", err)
+	}
+	if err := run([]string{"verify", "-pub", pub, "-dir", dir, "-newer-than", dir}); err == nil {
+		t.Fatal("duplicate sequence accepted")
+	}
+	legacy["created_at"] = time.Now().Add(time.Hour)
+	signed()
+	if run([]string{"verify", "-pub", pub, "-dir", dir}) == nil {
+		t.Fatal("future index accepted")
+	}
+	if err = os.WriteFile(idxPath, b, 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err = os.WriteFile(sigPath, original, 0600); err != nil {
+		t.Fatal(err)
+	}
 	if err := os.WriteFile(pkg, append(buf.Bytes(), 1), 0600); err != nil {
 		t.Fatal(err)
 	}
@@ -86,5 +140,35 @@ func TestRoundTrip(t *testing.T) {
 	}
 	if run([]string{"verify", "-pub", pub, "-dir", dir, "-index-only"}) == nil {
 		t.Fatal("changed index accepted")
+	}
+}
+
+func TestSigningConfig(t *testing.T) {
+	root := t.TempDir()
+	cfg := filepath.Join(root, "market.local.json")
+	t.Setenv("MARKET_CONFIG", cfg)
+	t.Setenv("MARKET_KEY", "")
+	if _, err := signingKeyPath("", ""); err == nil {
+		t.Fatal("missing explicit config ignored")
+	}
+	if err := os.WriteFile(cfg, []byte(`{"private_key_path":"my folder/key"}`), 0600); err != nil {
+		t.Fatal(err)
+	}
+	path, err := signingKeyPath("", "")
+	if err != nil || path != filepath.Join(root, "my folder/key") {
+		t.Fatalf("relative key path: %v", err)
+	}
+	if err := os.WriteFile(cfg, []byte(`{"private_key":"never accepted"}`), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := signingKeyPath("", ""); err == nil {
+		t.Fatal("inline key accepted")
+	}
+	t.Setenv("MARKET_KEY", filepath.Join(root, "env"))
+	if path, err := signingKeyPath("", ""); err != nil || path != filepath.Join(root, "env") {
+		t.Fatal("environment priority")
+	}
+	if path, err := signingKeyPath(filepath.Join(root, "flag"), ""); err != nil || path != filepath.Join(root, "flag") {
+		t.Fatal("argument priority")
 	}
 }
