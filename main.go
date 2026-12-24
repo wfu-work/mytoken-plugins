@@ -22,6 +22,7 @@ import (
 	"path/filepath"
 	"reflect"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -30,9 +31,11 @@ import (
 const maxPackage = 64 << 20
 
 var (
-	idRE     = regexp.MustCompile(`^[a-z0-9][a-z0-9._-]{1,63}$`)
-	verRE    = regexp.MustCompile(`^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$`)
-	targetRE = regexp.MustCompile(`^(darwin|linux|windows)/(amd64|arm64)$`)
+	digestRE    = regexp.MustCompile(`^[0-9a-f]{64}$`)
+	signatureRE = regexp.MustCompile(`^[0-9a-f]{128}$`)
+	idRE        = regexp.MustCompile(`^[a-z0-9][a-z0-9._-]{1,63}$`)
+	verRE       = regexp.MustCompile(`^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$`)
+	targetRE    = regexp.MustCompile(`^(darwin|linux|windows)/(amd64|arm64)$`)
 )
 
 type note struct {
@@ -72,7 +75,7 @@ func main() {
 }
 func run(args []string) error {
 	if len(args) == 0 {
-		return errors.New("usage: mytoken-plugins keygen|review|build|verify [flags]")
+		return errors.New("usage: mytoken-plugins keygen|review|build|verify|files [flags]")
 	}
 	f := flag.NewFlagSet(args[0], flag.ContinueOnError)
 	key := f.String("key", "", "private key path, outside the repository")
@@ -219,6 +222,10 @@ func readListings(root string, submission bool) ([]listing, error) {
 		if !file.IsDir() {
 			return nil, fmt.Errorf("unexpected listing %s", file.Name())
 		}
+		children, err := os.ReadDir(filepath.Join(root, file.Name()))
+		if err != nil || len(children) != 1 || children[0].Name() != "listing.json" {
+			return nil, fmt.Errorf("%s: only listing.json allowed", file.Name())
+		}
 		p := filepath.Join(root, file.Name(), "listing.json")
 		info, err := os.Lstat(p)
 		if err != nil {
@@ -253,6 +260,21 @@ func validate(e listing, id string, submission bool) error {
 	get := func(k string) string { s, _ := mf[k].(string); return s }
 	if !idRE.MatchString(id) || strings.Contains(id, "..") || get("id") != id || !verRE.MatchString(get("version")) || get("name") == "" || get("author") == "" {
 		return errors.New("invalid id, version, name or author")
+	}
+	if v, ok := mf["permissions"]; ok {
+		perms, ok := v.([]any)
+		if !ok {
+			return errors.New("permissions must be an array")
+		}
+		known := strings.Fields("provider.adapter gateway.hook usage.read wallet.read wallet.adjust kv.storage net.http_outbound notify.send ui.slot ui.patch ui.theme task.cron backup.sync http.route")
+		seen := map[string]bool{}
+		for _, p := range perms {
+			name, ok := p.(string)
+			if !ok || !slices.Contains(known, name) || seen[name] {
+				return errors.New("invalid or duplicate permission")
+			}
+			seen[name] = true
+		}
 	}
 	if get("runtime") != "sidecar" && get("runtime") != "wasm" && get("runtime") != "ui_patch" {
 		return errors.New("unsupported runtime")
@@ -394,11 +416,18 @@ func verify(dir string, pk ed25519.PublicKey, full bool) error {
 	if err := json.Unmarshal(b, &doc); err != nil {
 		return err
 	}
-	if doc.Schema != 1 || len(doc.Plugins) == 0 || !doc.Expires.After(time.Now()) {
+	if doc.Schema != 1 || len(doc.Plugins) == 0 || len(doc.Plugins) > 1000 || len(b) > 4<<20 || doc.Sequence <= 0 || !doc.Expires.After(doc.Created) || doc.Expires.Sub(doc.Created) > 91*24*time.Hour || !doc.Expires.After(time.Now()) {
 		return errors.New("expired or invalid catalog")
 	}
 	seen := map[string]bool{}
 	for _, e := range doc.Plugins {
+		artifacts := e.Artifacts
+		e.Artifacts = nil
+		id, _ := e.Manifest["id"].(string)
+		if err := validate(e, id, false); err != nil {
+			return err
+		}
+		e.Artifacts = artifacts
 		if len(e.Artifacts) == 0 {
 			return errors.New("empty target matrix")
 		}
@@ -407,6 +436,9 @@ func verify(dir string, pk ed25519.PublicKey, full bool) error {
 				return errors.New("duplicate or invalid package")
 			}
 			seen[a.File] = true
+			if a.Size <= 0 || a.Size > maxPackage || !digestRE.MatchString(a.SHA) || !signatureRE.MatchString(a.Signature) {
+				return errors.New("invalid signed target metadata")
+			}
 			if !full {
 				continue
 			}

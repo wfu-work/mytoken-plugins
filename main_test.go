@@ -17,6 +17,11 @@ func TestReview(t *testing.T) {
 	if err := validate(item, id, true); err != nil {
 		t.Fatal(err)
 	}
+	item.Manifest["permissions"] = []any{"kv.storage", "unknown"}
+	if validate(item, id, true) == nil {
+		t.Fatal("unknown permission")
+	}
+	delete(item.Manifest, "permissions")
 	item.Featured = true
 	if validate(item, id, true) == nil {
 		t.Fatal("self promotion")
