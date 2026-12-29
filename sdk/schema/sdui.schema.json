@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mytoken.dev/schema/sdui.schema.json",
+  "title": "myToken Meso SDUI & UI Patch Protocol",
+  "description": "Declarative native UI schema shared across Desktop (Metal/D3D11/OpenGL) and embedded Web (WebGL 2 WASM) MyGo renderers.",
+  "type": "object",
+  "oneOf": [
+    { "$ref": "#/$defs/UIResponse" },
+    { "$ref": "#/$defs/UINode" },
+    { "$ref": "#/$defs/UIPatch" },
+    { "$ref": "#/$defs/UIEvent" }
+  ],
+  "$defs": {
+    "NodeKind": {
+      "type": "string",
+      "enum": [
+        "column", "row", "grid", "split_pane", "scroll", "meso_card", "inset_group", "divider", "spacer",
+        "text", "kpi_metric", "status_pill", "badge", "key_value_row", "data_table", "chart", "markdown", "canvas2d",
+        "setting_row", "button", "segmented", "switch", "input", "secret_input", "select", "slider", "code_editor", "file_drop", "qr_code",
+        "modal", "confirm_dialog", "external_link"
+      ]
+    },
+    "Tone": {
+      "type": "string",
+      "enum": ["neutral", "accent", "success", "warning", "danger"]
+    },
+    "SlotID": {
+      "type": "string",
+      "enum": [
+        "shell.sidebar.top_widget",
+        "shell.sidebar.footer_widget",
+        "shell.titlebar.actions",
+        "home.topology.left_nodes",
+        "home.topology.right_nodes",
+        "home.bento.cards",
+        "providers.toolbar.actions",
+        "providers.row.badges",
+        "providers.row.actions",
+        "providers.detail.tabs",
+        "keys.row.actions",
+        "keys.create_form.fields",
+        "usage.summary.cards",
+        "usage.detail.sections",
+        "billing.checkout.methods",
+        "billing.overview.cards",
+        "desktop.menubar.quick_rows"
+      ]
+    },
+    "PatchOp": {
+      "type": "string",
+      "enum": [
+        "insert_column",
+        "hide_column",
+        "reorder_column",
+        "hide_item",
+        "rename_item",
+        "append_section",
+        "override_slot",
+        "override_theme"
+      ]
+    },
+    "UINode": {
+      "type": "object",
+      "required": ["kind"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "$ref": "#/$defs/NodeKind" },
+        "props": { "type": "object", "additionalProperties": true },
+        "action_id": { "type": "string" },
+        "bind_key": { "type": "string" },
+        "tone": { "$ref": "#/$defs/Tone" },
+        "children": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/UINode" }
+        }
+      }
+    },
+    "PageDeclaration": {
+      "type": "object",
+      "required": ["id", "route", "title_en", "section", "audience"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "route": { "type": "string", "minLength": 1 },
+        "title_zh": { "type": "string" },
+        "title_en": { "type": "string" },
+        "section": { "type": "string", "enum": ["workspace", "governance", "extensions"] },
+        "icon_svg": { "type": "string" },
+        "audience": { "type": "string", "enum": ["all", "admin", "user"] },
+        "badge_text": { "type": "string" },
+        "priority": { "type": "integer" }
+      }
+    },
+    "SettingsTabDeclaration": {
+      "type": "object",
+      "required": ["id", "title_en"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title_zh": { "type": "string" },
+        "title_en": { "type": "string" },
+        "keywords": { "type": "string" },
+        "priority": { "type": "integer" }
+      }
+    },
+    "SlotDeclaration": {
+      "type": "object",
+      "required": ["slot_id"],
+      "additionalProperties": false,
+      "properties": {
+        "slot_id": { "$ref": "#/$defs/SlotID" },
+        "title_zh": { "type": "string" },
+        "title_en": { "type": "string" },
+        "priority": { "type": "integer" }
+      }
+    },
+    "TableColumnSpec": {
+      "type": "object",
+      "required": ["id", "title_en", "renderer"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title_zh": { "type": "string" },
+        "title_en": { "type": "string" },
+        "width": { "type": "number", "minimum": 0 },
+        "renderer": { "type": "string" }
+      }
+    },
+    "FormFieldSpec": {
+      "type": "object",
+      "required": ["key", "input_kind"],
+      "additionalProperties": false,
+      "properties": {
+        "key": { "type": "string", "minLength": 1 },
+        "label_zh": { "type": "string" },
+        "label_en": { "type": "string" },
+        "subtitle_zh": { "type": "string" },
+        "subtitle_en": { "type": "string" },
+        "input_kind": { "type": "string", "enum": ["text", "secret", "number", "switch", "select"] },
+        "options": { "type": "array", "items": { "type": "string" } },
+        "default_val": {},
+        "required": { "type": "boolean" }
+      }
+    },
+    "ThemeOverride": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "app_name": { "type": "string" },
+        "logo_svg": { "type": "string" },
+        "accent_light": { "type": "string" },
+        "accent_dark": { "type": "string" },
+        "footer_text": { "type": "string" }
+      }
+    },
+    "UIPatch": {
+      "type": "object",
+      "required": ["id", "target", "op"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "plugin_id": { "type": "string" },
+        "target": { "type": "string", "minLength": 1 },
+        "op": { "$ref": "#/$defs/PatchOp" },
+        "priority": { "type": "integer" },
+        "enabled": { "type": "boolean" },
+        "description": { "type": "string" },
+        "after_id": { "type": "string" },
+        "item_id": { "type": "string" },
+        "label_zh": { "type": "string" },
+        "label_en": { "type": "string" },
+        "column": { "$ref": "#/$defs/TableColumnSpec" },
+        "fields": { "type": "array", "items": { "$ref": "#/$defs/FormFieldSpec" } },
+        "theme": { "$ref": "#/$defs/ThemeOverride" },
+        "replacement": { "$ref": "#/$defs/UINode" }
+      }
+    },
+    "UIEvent": {
+      "type": "object",
+      "required": ["plugin_id", "view_id", "action_id"],
+      "additionalProperties": false,
+      "properties": {
+        "plugin_id": { "type": "string" },
+        "view_id": { "type": "string" },
+        "action_id": { "type": "string" },
+        "context_id": { "type": "string" },
+        "form_values": { "type": "object", "additionalProperties": true }
+      }
+    },
+    "NodeDelta": {
+      "type": "object",
+      "required": ["target_node_id", "op"],
+      "additionalProperties": false,
+      "properties": {
+        "target_node_id": { "type": "string" },
+        "op": { "type": "string", "enum": ["replace", "remove", "append_child"] },
+        "node": { "$ref": "#/$defs/UINode" }
+      }
+    },
+    "ToastMessage": {
+      "type": "object",
+      "required": ["text", "tone"],
+      "additionalProperties": false,
+      "properties": {
+        "text": { "type": "string" },
+        "tone": { "$ref": "#/$defs/Tone" }
+      }
+    },
+    "UIResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "root": { "$ref": "#/$defs/UINode" },
+        "deltas": { "type": "array", "items": { "$ref": "#/$defs/NodeDelta" } },
+        "toast": { "$ref": "#/$defs/ToastMessage" },
+        "navigate_to": { "type": "string" },
+        "refresh_host": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

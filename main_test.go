@@ -172,3 +172,48 @@ func TestSigningConfig(t *testing.T) {
 		t.Fatal("argument priority")
 	}
 }
+
+func TestOfficialSourceConsistency(t *testing.T) {
+	entries, err := readListings("plugins", false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := checkSources("official", entries); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSourcesMatchesIDAndRejectsDrift(t *testing.T) {
+	dir := t.TempDir()
+	mf := map[string]any{"id": "mytoken-a", "version": "1.0.0"}
+	listings := []listing{{Manifest: mf}, {Manifest: map[string]any{"id": "community-tool"}}}
+	if checkSources(dir, listings) == nil {
+		t.Fatal("missing source accepted")
+	}
+	add := func(name string, version string) {
+		t.Helper()
+		root := filepath.Join(dir, name)
+		if err := os.MkdirAll(root, 0755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(root, "go.mod"), []byte("module example"), 0644); err != nil {
+			t.Fatal(err)
+		}
+		raw := []byte(`{"id":"mytoken-a","version":"` + version + `"}`)
+		if err := os.WriteFile(filepath.Join(root, "manifest.json"), raw, 0644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	add("legacy-name", "1.0.1")
+	if checkSources(dir, listings) == nil {
+		t.Fatal("version drift accepted")
+	}
+	add("legacy-name", "1.0.0")
+	if err := checkSources(dir, listings); err != nil {
+		t.Fatal(err)
+	}
+	add("duplicate", "1.0.0")
+	if checkSources(dir, listings) == nil {
+		t.Fatal("duplicate ID accepted")
+	}
+}

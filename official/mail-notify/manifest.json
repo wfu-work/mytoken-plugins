@@ -1,0 +1,76 @@
+{
+  "id": "mytoken-mail-notify",
+  "name": "Mail Service & Notification Center",
+  "name_zh": "邮件服务与通知中心",
+  "name_en": "Mail Service & Notification Center",
+  "version": "1.0.0",
+  "description_zh": "全站统一邮件发信服务与多场景通知中心：原生零 CGO 支持 SMTP（SSL/STARTTLS/明文，内置 QQ/163/腾讯企邮/阿里企邮/Gmail/Outlook/AWS SES 预设）与 Resend/HTTP 发信，AES-256-GCM 密文保护凭据；提供 10 套内置+自定义消息内容模板面板（变量插值、HTML/Markdown 实时预览与样信试发），自动监听网关故障/预算/额度告警、定时日报及统一 HTTP 发信 API。",
+  "description_en": "Unified email delivery & templated notification center supporting zero-CGO SMTP (SSL/STARTTLS/Plain with 8 provider presets) and Resend/HTTP Mailer with AES-256-GCM encrypted secrets, 10 built-in + custom message templates, live preview, gateway alerts, daily digest cron, and shared HTTP send APIs.",
+  "author": "myToken Official",
+  "min_host_version": "0.1.0",
+  "runtime": "sidecar",
+  "entrypoint": "mail-notify",
+  "permissions": [
+    "gateway.hook",
+    "usage.read",
+    "notify.send",
+    "task.cron",
+    "net.http_outbound",
+    "http.route",
+    "kv.storage",
+    "ui.slot"
+  ],
+  "allowed_hosts": [
+    "smtp.qq.com",
+    "smtp.163.com",
+    "smtp.exmail.qq.com",
+    "smtp.qiye.aliyun.com",
+    "smtp.gmail.com",
+    "smtp.office365.com",
+    "api.resend.com",
+    "api.sendgrid.com"
+  ],
+  "config_schema": [
+    {
+      "key": "vault_secret",
+      "label_zh": "邮件凭据 Vault 加密密钥（可选，启用宿主密文保护）",
+      "label_en": "Mail Credentials Vault Secret (Optional)",
+      "type": "string",
+      "secret": true
+    },
+    {
+      "key": "app_name",
+      "label_zh": "邮件落款应用名",
+      "label_en": "Brand App Name in Emails",
+      "type": "string",
+      "default_val": "myToken"
+    },
+    {
+      "key": "hourly_limit",
+      "label_zh": "每小时最大发信量（防风暴上限）",
+      "label_en": "Hourly Send Rate Limit",
+      "type": "int",
+      "default_val": 60
+    }
+  ],
+  "cron_tasks": [
+    {
+      "name": "daily_mail_digest",
+      "schedule": "0 21 * * *",
+      "timeout_seconds": 30
+    }
+  ],
+  "pages": [
+    {
+      "id": "mytoken-mail-notify:mail",
+      "route": "mail",
+      "title_zh": "邮件通知",
+      "title_en": "Mail Center",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.0\" y=\"5.0\" width=\"18.0\" height=\"14.0\" rx=\"2.6\"/><path d=\"M3.8 7.2l8.2 6.0 8.2-6.0\"/></svg>",
+      "section": "extensions",
+      "audience": "admin",
+      "badge_text": "MAIL",
+      "priority": 27
+    }
+  ]
+}

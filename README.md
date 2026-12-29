@@ -1,10 +1,41 @@
 # 词渡 · myToken 插件市场
 
-这里维护公开的插件清单、版本记录、投稿审核和静态市场生成器。官方原生插件的可执行包由发布流程分平台构建。使用词渡客户端可以在「插件中心」浏览、审阅权限和安装，无需手动运行下载的程序。
+本仓库维护 30 个官方插件的源码、Go SDK、市场清单、投稿审核和跨平台打包发布工具。克隆本仓库即可独立构建和测试插件。使用词渡客户端可以在「插件中心」浏览、审阅权限和安装，无需手动运行下载的程序。
 
 - [最新插件包](https://github.com/wfu-work/mytoken-plugins/releases/latest)
 - [稳定市场索引](https://github.com/wfu-work/mytoken-plugins/releases/latest/download/index.json) 和 [索引签名](https://github.com/wfu-work/mytoken-plugins/releases/latest/download/index.json.sig)
 - [官方公钥](market.pub) · [收录清单](plugins) · [开发者投稿](CONTRIBUTING.md)
+
+## 开发与构建
+
+使用 Go 1.27.3、GNU Make、Bash 和 tar。所有 Go 目标均设置 `CGO_ENABLED=0`。
+
+| 目录 | 内容 |
+| --- | --- |
+| [official](official) | 每个官方插件的 Go 模块、实现、测试与 manifest.json |
+| [sdk/plugin-go](sdk/plugin-go) | MIT 许可的 sidecar、sdui、plugintest 和[版本化能力说明](sdk/plugin-go/CAPABILITIES.md) |
+| [sdk/schema](sdk/schema) | 插件清单和 SDUI 的 JSON Schema |
+| [plugins](plugins) | 按插件 ID 存储的 listing.json，包含审核过的清单、分类和版本历史 |
+| [submissions](submissions) | 社区投稿，审核通过前不会进入发行包 |
+| [scripts/release](scripts/release) 和 [tools/pluginmanifest](tools/pluginmanifest) | 归档、跨平台入口转换与发布脚本 |
+
+```sh
+make gate                 # 校验清单和签名快照，测试工具、SDK 和全部插件
+make plugins              # 当前系统和架构，输出到 build/plugins
+make plugins PLUGIN_TARGETS=linux/amd64,windows/arm64
+make starter-plugins      # 本地开发包，输出到 build/starter
+make market-build         # 六个平台的归档，默认输出到 build/market
+```
+
+每个插件都是独立的 Go 模块，使用 `../../sdk/plugin-go`。根目录的 `go test ./...` 只遍历工具模块，完整检查请执行 `make gate`。开发单个插件可以运行下列命令。
+
+```sh
+(cd official/provider-codex-cli && CGO_ENABLED=0 go test ./...)
+```
+
+修改官方插件时，在同一次提交中更新源码和版本号，按 manifest 中的 ID 找到 `plugins/<id>/listing.json`，同步完整的 manifest 并在 history 首行记录版本、变更和权限变化。部分源码目录名与 ID 不同。`make review` 会检查两份清单是否一致。已签名的 `index.json` 和 `index.json.sig` 表示最近一次正式发布，日常提交保留其原始字节。
+
+本地开发包可以通过客户端的插件中心导入。正式安装程序只使用固定索引中可验签的归档。请勿向仓库提交构建产物、账号凭据或私钥。
 
 ## 使用私有仓库或镜像
 
@@ -26,26 +57,29 @@ go run . verify -dir dist -pub private.pub
 
 ```sh
 export CGO_ENABLED=0
-go vet ./...
-go test ./...
-go run . review
-go run . review -registry submissions
-go run . verify -dir . -index-only
+make gate
 ```
 
 首次信任从客户端内置公钥或独立渠道取得。新索引不再写入 `expires_at`，无需按期重新发布。新版网关和发布工具验证旧索引的原始签名，忽略旧的到期日，仍检查创建时间、索引序号和签名。保留定期检查有助于及时收到撤回和更新。使用要求到期时间的旧网关时，请先升级网关。
 
-### 自动签名发布
+## 官方签名发布
 
 将 `market.local.example.json` 复制为已忽略的 `market.local.json`。在 `private_key_path` 中填写私钥文件的绝对路径、以 `~/` 开头的路径或相对于配置文件的路径。只填写路径。私钥文件应在仓库外，另做加密备份。
 
 发布工具优先使用 `-key` 指定的路径，其次是 `MARKET_KEY`、本地配置和默认路径 `~/.config/mytoken-plugins/release-v1.key`。可用 `MARKET_CONFIG` 或 `-config` 指定配置文件。调用 `keygen` 仍需显式传入全新的路径。
 
 ```sh
-export CGO_ENABLED=0
-go run . check-key
-# 在受信环境中，用新的标签和已审核的归档目录发布
-bash publish.sh market-YYYY.MM.DD.N /absolute/path/to/archives
+make market-check
+make market-build
+make market-sign         # 本地检查已构建归档并生成签名索引，不上传
+# 从经过审核且已推送的 main 发布
+make market-release MARKET_TAG=market-YYYY.MM.DD.N
 ```
 
-执行发布前需要审核全部清单并推送到 main。发布脚本检查密钥和公钥是否配对，验证新索引序号递增，签署各平台的归档和索引，创建 GitHub 草稿并核对所有文件摘要，全部一致后才设为正式版。旧版第三个路径参数仍可用。GitHub CLI 需要目标仓库的发行权限。不要把密钥放进公开仓库或投稿流程。
+`make market-release` 会重新构建。已有审核过的归档时可执行 `bash scripts/release/publish-market.sh publish market-YYYY.MM.DD.N`。归档目录由 `MARKET_DIST` 指定，构建会清理其中的旧归档，请使用专用目录。本机发布需要已登录 GitHub CLI 和仓库发行权限。发布脚本检查 main 的提交、清单、可执行文件架构、签名和索引序号，推送签名快照，核对草稿中的文件摘要后公开 Release。
+
+### GitHub Actions
+
+普通推送和拉取请求只运行无密钥的校验与测试。发布前在本仓库建立受保护的 `plugin-market` 环境，设置审批人和允许发布的分支或标签，并将匹配 `market.pub` 的签名种子作为环境密钥 `PLUGIN_MARKET_SEED`。仅签名任务使用该环境和具有本仓库内容写权限的 GitHub 令牌。请确认分支策略允许发布任务提交两个签名快照文件。
+
+在 main 手动运行 **Publish plugin market**，或给当前 main 提交推送 `publish-market-YYYY.MM.DD.N` 标签。产出的 Release 标签为 `market-YYYY.MM.DD.N`。构建任务运行测试并上传六个平台的归档，签名任务在新的工作区校验并发布，输出 `next-embedded-snapshot`。客户端维护者可使用此快照或发布后的仓库目录执行 `make sync-market MARKET_DIR=/path/to/snapshot`，无需重新签名。每个发行版本只使用一种发布方式。

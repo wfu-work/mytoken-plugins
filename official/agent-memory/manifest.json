@@ -1,0 +1,55 @@
+{
+  "id": "mytoken-agent-memory",
+  "name": "Cross-Client Agent Memory Hub (Mem0-Style)",
+  "name_zh": "跨客户端长期记忆中枢",
+  "name_en": "Agent Memory Hub",
+  "version": "1.0.0",
+  "description_zh": "在网关层为 Claude Code、Codex CLI、Cursor 与对话调试台提供统一长期记忆（Mem0 风格）：自动提炼个人偏好与项目事实、按语义相似度检索 Top-K 注入系统上下文，并暴露原生 Streamable HTTP MCP Memory 服务。",
+  "description_en": "Gateway-level Mem0-style long-term memory hub across Claude Code, Codex CLI, Cursor, and Playground: automatic preference/fact extraction, top-K relevance injection, editable memory notebook UI, and Streamable HTTP MCP Memory server.",
+  "author": "myToken Official",
+  "min_host_version": "0.1.0",
+  "runtime": "sidecar",
+  "entrypoint": "agent-memory",
+  "permissions": [
+    "gateway.hook",
+    "kv.storage",
+    "http.route",
+    "ui.slot"
+  ],
+  "config_schema": [
+    {
+      "key": "enabled",
+      "label_zh": "启用记忆自动检索注入",
+      "label_en": "Enable Memory Injection",
+      "type": "bool",
+      "default_val": true
+    },
+    {
+      "key": "auto_extract",
+      "label_zh": "自动提炼用户偏好与事实",
+      "label_en": "Auto-Extract Facts & Preferences",
+      "type": "bool",
+      "default_val": true
+    },
+    {
+      "key": "top_k",
+      "label_zh": "单次最多注入条数 (Top-K)",
+      "label_en": "Max Injected Memories (Top-K)",
+      "type": "int",
+      "default_val": 5
+    }
+  ],
+  "pages": [
+    {
+      "id": "mytoken-agent-memory:memory",
+      "route": "memory",
+      "title_zh": "长期记忆",
+      "title_en": "Memory Hub",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4.2a4.0 4.0 0 0 0-3.8 2.8A3.4 3.4 0 0 0 4.4 10.4a3.4 3.4 0 0 0 1.2 2.6A3.6 3.6 0 0 0 7.6 19.2c1.8 0 3.2-1.0 4.4-2.2\"/><path d=\"M12 4.2a4.0 4.0 0 0 1 3.8 2.8a3.4 3.4 0 0 1 3.8 3.4a3.4 3.4 0 0 1-1.2 2.6a3.6 3.6 0 0 1-2.0 6.2c-1.8 0-3.2-1.0-4.4-2.2\"/><path d=\"M12 4.2v12.8\"/><path d=\"M8.6 9.8h1.8M13.6 9.8h1.8M8.6 13.6h1.8M13.6 13.6h1.8\"/></svg>",
+      "section": "workspace",
+      "audience": "all",
+      "badge_text": "MEM",
+      "priority": 14
+    }
+  ]
+}

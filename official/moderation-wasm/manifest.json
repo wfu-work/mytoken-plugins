@@ -1,0 +1,110 @@
+{
+  "id": "mytoken-moderation",
+  "name": "Content Moderation",
+  "name_zh": "内容安全审核（WASM）",
+  "name_en": "Content Moderation",
+  "version": "1.1.0",
+  "description_zh": "基于关键词与 SHA-256 哈希的热路径内容风控审核引擎，支持同步 400 拦截与异步观察标记",
+  "description_en": "Hot-path keyword and SHA-256 content-hash moderation engine with sync HTTP 400 blocking and async observation modes",
+  "author": "myToken Official",
+  "min_host_version": "0.1.0",
+  "runtime": "sidecar",
+  "entrypoint": "moderation-wasm",
+  "permissions": [
+    "gateway.hook",
+    "kv.storage",
+    "ui.slot",
+    "ui.patch"
+  ],
+  "config_schema": [
+    {
+      "key": "enabled",
+      "label_zh": "启用内容审核",
+      "label_en": "Enable Moderation",
+      "type": "bool",
+      "default_val": true
+    },
+    {
+      "key": "mode",
+      "label_zh": "审核模式",
+      "label_en": "Moderation Mode",
+      "type": "select",
+      "default_val": "同步拦截"
+    },
+    {
+      "key": "safe_message",
+      "label_zh": "拦截安全提示",
+      "label_en": "Safe Block Message",
+      "type": "string",
+      "default_val": "请求内容触发安全审核策略，已被拦截。"
+    }
+  ],
+  "pages": [
+    {
+      "id": "mytoken-moderation:rules",
+      "route": "rules",
+      "title_zh": "内容风控",
+      "title_en": "Moderation",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3.0L4.4 6.2v5.6c0 4.6 3.2 7.8 7.6 9.2 4.4-1.4 7.6-4.6 7.6-9.2V6.2L12 3.0z\"/><path d=\"M8.8 12.2l2.2 2.2 4.4-4.6\"/></svg>",
+      "section": "governance",
+      "audience": "admin",
+      "badge_text": "GUARD",
+      "priority": 20
+    }
+  ],
+  "patches": [
+    {
+      "id": "mod-usage-col",
+      "plugin_id": "mytoken-moderation",
+      "target": "v1:table:usage_logs",
+      "op": "insert_column",
+      "priority": 10,
+      "enabled": true,
+      "description": "Insert Moderation status column into Usage Logs table",
+      "after_id": "status",
+      "column": {
+        "id": "moderation_status",
+        "title_zh": "审核",
+        "title_en": "Moderation",
+        "width": 96,
+        "renderer": "meta:moderation_status"
+      }
+    },
+    {
+      "id": "mod-group-policy",
+      "plugin_id": "mytoken-moderation",
+      "target": "v1:form:group_edit",
+      "op": "append_section",
+      "priority": 20,
+      "enabled": true,
+      "description": "Configure per-group content moderation toggle and enforcement mode",
+      "item_id": "moderation_policy",
+      "label_zh": "内容审核策略",
+      "label_en": "Content Moderation Policy",
+      "fields": [
+        {
+          "key": "moderation_enabled",
+          "label_zh": "启用内容审核",
+          "label_en": "Enable Content Moderation",
+          "subtitle_zh": "对该分组流量执行关键词与 SHA-256 哈希风控检测",
+          "subtitle_en": "Inspect traffic in this group using keyword and SHA-256 hash rules",
+          "input_kind": "switch",
+          "default_val": true
+        },
+        {
+          "key": "moderation_mode",
+          "label_zh": "审核执行模式",
+          "label_en": "Moderation Mode",
+          "subtitle_zh": "「同步拦截」命中时直接返回 HTTP 400；「异步观察」放行并记录审核标记",
+          "subtitle_en": "Sync Block rejects with HTTP 400; Async Observe allows traffic and annotates logs",
+          "input_kind": "select",
+          "options": [
+            "同步拦截",
+            "异步观察"
+          ],
+          "default_val": "同步拦截"
+        }
+      ]
+    }
+  ]
+}

@@ -1,8 +1,14 @@
 # 开发者投稿与审核
 
+## 官方插件
+
+请在 `official/<模块名>/` 中维护源码、测试和 manifest.json。按插件 ID 同步 `plugins/<id>/listing.json` 的 manifest，更新 history 并注明权限变更。使用 `make gate` 检查 SDK、插件与市场工具。已签名的索引只由发布流程更新。
+
+## 社区投稿
+
 1. 选择未占用的插件 ID，保留前缀 `mytoken-` 仅用于第一方插件。新建 `submissions/<id>/listing.json`，参考 [示例](submissions/README.md)。清单必须如实描述网络域名、权限、配置和声明式 Meso SDUI 扩展。
 2. 提交源码仓库 HTTPS 地址和不可变的 40 位 Git 提交号。禁止在投稿中携带二进制、私钥、访问令牌和用户数据。每次更新必须增加版本号并在 history 首行说明变更和新增权限。
-3. 运行 `CGO_ENABLED=0 go run . review -registry submissions` 后提交 PR。投稿在 submissions 中不会出现在市场中，也不会被签名。CI 只读检查 JSON，未经信任的提交不可使用发布密钥。
+3. 运行 `CGO_ENABLED=0 go run . review -registry submissions` 后提交 PR。投稿在 submissions 中不会出现在市场中，也不会被签名。PR 检查使用只读权限，校验清单、测试和打包官方源码，不会拉取投稿仓库或使用发布密钥。
 4. 维护者核实作者及许可，审核固定提交的源码、依赖、最小权限、敏感数据处理、出站访问和 SDK 兼容性。Sidecar 拥有操作系统进程能力，应在隔离且无发布凭证的环境测试。对新增网络域名、账务、备份或密钥访问单独说明审核理由。
 5. 维护者批准后将审核过的 listing.json 移到 plugins/<id>/ 并登记在 PR。按固定提交构建并复核各平台归档，分离构建和签名，使用受信发布环境重新生成签名索引。未批准的 PR 不得进入发布流程。建议仓库开启 main 分支保护，并要求 CODEOWNERS 审核。
 6. 撤回问题版本时移除对应记录并发布更高序号的签名索引。通知用户在已安装详情中停用或手动回滚，组织新版本修复。不要复用已有版本标签。

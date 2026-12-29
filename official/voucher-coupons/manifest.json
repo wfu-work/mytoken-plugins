@@ -1,0 +1,70 @@
+{
+  "id": "mytoken-voucher-coupons",
+  "name": "Voucher Cards, Promo Codes & Gift Credits",
+  "name_zh": "兑换码、卡密与赠金分发",
+  "name_en": "Vouchers & Gift Credits",
+  "version": "1.0.0",
+  "description_zh": "团队额度分发与商业化卡密引擎：支持批量生成安全随机兑换码/活动券、设定面额/有效期/限领次数/邀请返佣、一键导出与作废，并通过幂等钱包入账（AdjustWallet）自动写入账本审计；同时在账单页注入成员核销入口。",
+  "description_en": "Voucher cards, promo codes, and referral gift credit engine with cryptographic batch generation, expiry & usage caps, idempotent wallet crediting (AdjustWallet), redemption ledger audit, HTTP API, and member checkout slot.",
+  "author": "myToken Official",
+  "min_host_version": "0.1.0",
+  "runtime": "sidecar",
+  "entrypoint": "voucher-coupons",
+  "permissions": [
+    "wallet.read",
+    "wallet.adjust",
+    "kv.storage",
+    "http.route",
+    "ui.slot"
+  ],
+  "config_schema": [
+    {
+      "key": "default_prefix",
+      "label_zh": "默认卡密前缀",
+      "label_en": "Default Code Prefix",
+      "type": "string",
+      "default_val": "MT"
+    },
+    {
+      "key": "default_user_id",
+      "label_zh": "默认核销用户 ID",
+      "label_en": "Default Redeem User ID",
+      "type": "string",
+      "default_val": "user-default"
+    },
+    {
+      "key": "default_expiry_days",
+      "label_zh": "默认有效天数",
+      "label_en": "Default Expiry Days",
+      "type": "int",
+      "default_val": 30
+    }
+  ],
+  "pages": [
+    {
+      "id": "mytoken-voucher-coupons:vouchers",
+      "route": "vouchers",
+      "title_zh": "兑换码与赠金",
+      "title_en": "Vouchers",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3.2 8.4a2.0 2.0 0 0 1 2.0-2.0h13.6a2.0 2.0 0 0 1 2.0 2.0v2.0a1.6 1.6 0 0 0 0 3.2v2.0a2.0 2.0 0 0 1-2.0 2.0H5.2a2.0 2.0 0 0 1-2.0-2.0v-2.0a1.6 1.6 0 0 0 0-3.2V8.4z\"/><path d=\"M9.6 7.8v1.6M9.6 11.2v1.6M9.6 14.6v1.6\"/></svg>",
+      "section": "governance",
+      "audience": "all",
+      "badge_text": "CARD",
+      "priority": 22
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "billing.checkout.methods",
+      "title_zh": "兑换码 / 卡密核销",
+      "title_en": "Redeem Voucher Code",
+      "priority": 14
+    },
+    {
+      "slot_id": "billing.overview.cards",
+      "title_zh": "卡密赠金发放概览",
+      "title_en": "Voucher Credits Overview",
+      "priority": 14
+    }
+  ]
+}

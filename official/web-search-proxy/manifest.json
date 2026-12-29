@@ -1,0 +1,55 @@
+{
+  "id": "mytoken-web-search",
+  "name": "Web Search Proxy",
+  "name_zh": "统一联网搜索与网页读取",
+  "name_en": "Web Search & Fetch Proxy",
+  "version": "1.0.1",
+  "description_zh": "聚合 Tavily、Brave、Exa、SearXNG 多搜索商与多密钥轮换容灾，并提供内置 SSRF 防护的 web_search / web_fetch MCP 与 HTTP 端点。",
+  "description_en": "Aggregates Tavily, Brave, Exa, and SearXNG with multi-key rotation and cooldown failover, exposing SSRF-safe web_search and web_fetch over MCP and HTTP.",
+  "author": "myToken Official",
+  "min_host_version": "0.1.0",
+  "runtime": "sidecar",
+  "entrypoint": "web-search-proxy",
+  "permissions": [
+    "http.route",
+    "net.http_outbound",
+    "kv.storage",
+    "ui.slot"
+  ],
+  "config_schema": [
+    {
+      "key": "default_provider",
+      "label_zh": "默认搜索商",
+      "label_en": "Default Provider",
+      "type": "select",
+      "default_val": "tavily"
+    },
+    {
+      "key": "searxng_url",
+      "label_zh": "SearXNG 实例地址",
+      "label_en": "SearXNG Instance URL",
+      "type": "string",
+      "default_val": ""
+    },
+    {
+      "key": "max_results",
+      "label_zh": "默认最大结果数",
+      "label_en": "Default Max Results",
+      "type": "int",
+      "default_val": 5
+    }
+  ],
+  "pages": [
+    {
+      "id": "mytoken-web-search:search",
+      "route": "search",
+      "title_zh": "联网搜索",
+      "title_en": "Web Search",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8.6\"/><path d=\"M3.6 12h16.8\"/><path d=\"M12 3.4c2.5 2.4 3.6 5.4 3.6 8.6s-1.1 6.2-3.6 8.6\"/><path d=\"M12 3.4c-2.5 2.4-3.6 5.4-3.6 8.6s1.1 6.2 3.6 8.6\"/></svg>",
+      "section": "extensions",
+      "audience": "all",
+      "badge_text": "WEB",
+      "priority": 25
+    }
+  ]
+}

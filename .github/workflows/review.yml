@@ -1,4 +1,4 @@
-name: Registry review
+name: Plugin tests and registry review
 on: [pull_request, push, workflow_dispatch]
 permissions:
   contents: read
@@ -15,6 +15,7 @@ jobs:
         with:
           go-version-file: go.mod
           cache: false
-      - run: go vet ./... && go test ./...
-      - run: go run . review && go run . review -registry submissions
-      - run: go run . verify -dir . -index-only
+      - run: make gate
+      - run: make plugins
+      - run: cd build/plugins && sha256sum -c SHA256SUMS
+      - run: bash -n publish.sh && for script in scripts/release/*.sh; do bash -n "$script"; done

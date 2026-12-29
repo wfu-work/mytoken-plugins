@@ -4,7 +4,7 @@
     "name": "OpenAI Codex CLI Upstream (codex exec --json)",
     "name_zh": "OpenAI Codex CLI 上游适配器",
     "name_en": "OpenAI Codex CLI Upstream (codex exec --json)",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "description_zh": "基于官方 OpenAI Codex CLI (`codex exec --json` + `codex app-server`) 的上游插件，直接复用本机 ChatGPT Plus/Pro/Team 订阅登录态，支持免登录 5h/周限实时额度展示、CODEX_HOME 多账号隔离、只读空目录沙箱、思考流与结构化 JSON Schema 输出。",
     "description_en": "Official OpenAI Codex CLI (`codex exec --json` + `codex app-server`) upstream adapter reusing local ChatGPT Plus/Pro/Team login with zero-login 5h/7d live quota badges, CODEX_HOME multi-account isolation, read-only empty-workspace sandboxing, reasoning streams, and JSON Schema output.",
     "author": "myToken Team",
@@ -107,6 +107,10 @@
   },
   "category": "provider",
   "history": [
+    {
+      "version": "0.2.1",
+      "notes": "从 Codex CLI 的 model/list 分页读取可见模型，读取失败时提示并保留上次探测结果。权限不变。"
+    },
     {
       "version": "0.2.0",
       "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"

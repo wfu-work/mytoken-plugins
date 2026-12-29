@@ -15,9 +15,8 @@ if gh release view "$tag" --repo "$repo" --json tagName >/dev/null 2>&1; then
   echo "Release tag already exists, choose a new tag." >&2
   exit 1
 fi
+go run . check-sources
 go run . check-key -key "$key"
-go vet ./...
-go test ./...
 go run . review
 go run . review -registry submissions
 go run . build -key "$key" -dir "$dir" -base "/$repo/releases/download/$tag/"

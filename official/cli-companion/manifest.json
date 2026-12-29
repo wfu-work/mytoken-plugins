@@ -1,0 +1,60 @@
+{
+  "id": "mytoken-cli-companion",
+  "name": "CLI Companion",
+  "name_zh": "CLI 客户端伴侣",
+  "name_en": "CLI Companion",
+  "version": "1.0.0",
+  "description_zh": "Coding-Agent 接入伴侣，支持 Claude Code / Codex CLI / Gemini CLI / OpenCode / Cursor 无损配置写入、快照暂存与还原、漂移检测、Dry-Run Diff 预览与多配置方案切换",
+  "description_en": "Coding-Agent companion with format-preserving config wiring, stash/restore, drift detection, dry-run diff preview, multi-profile switching, and menu bar quick toggles for Claude Code, Codex CLI, Gemini CLI, OpenCode, and Cursor",
+  "author": "myToken Official",
+  "min_host_version": "0.1.0",
+  "runtime": "sidecar",
+  "entrypoint": "cli-companion",
+  "permissions": [
+    "kv.storage",
+    "ui.slot"
+  ],
+  "config_schema": [
+    {
+      "key": "gateway_url",
+      "label_zh": "网关地址",
+      "label_en": "Gateway Base URL",
+      "type": "string",
+      "default_val": "http://127.0.0.1:3333"
+    },
+    {
+      "key": "default_client",
+      "label_zh": "默认 CLI 客户端",
+      "label_en": "Default CLI Client",
+      "type": "select",
+      "default_val": "claude_code"
+    }
+  ],
+  "pages": [
+    {
+      "id": "mytoken-cli-companion:setup",
+      "route": "setup",
+      "title_zh": "CLI 接入助手",
+      "title_en": "CLI Setup",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2.8\" y=\"4.2\" width=\"18.4\" height=\"15.6\" rx=\"2.6\"/><path d=\"M6.8 9.2L10.2 12l-3.4 2.8M12.4 14.8h4.8\"/></svg>",
+      "section": "extensions",
+      "audience": "all",
+      "badge_text": "CLI",
+      "priority": 15
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "keys.row.actions",
+      "title_zh": "一键配置 CLI",
+      "title_en": "Configure CLI",
+      "priority": 10
+    },
+    {
+      "slot_id": "desktop.menubar.quick_rows",
+      "title_zh": "CLI 代理快捷开关",
+      "title_en": "CLI Proxy Quick Toggles",
+      "priority": 10
+    }
+  ]
+}

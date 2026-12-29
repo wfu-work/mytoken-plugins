@@ -1,0 +1,106 @@
+{
+  "id": "mytoken-provider-codex-cli",
+  "name": "OpenAI Codex CLI Upstream (codex exec --json)",
+  "name_zh": "OpenAI Codex CLI 上游适配器",
+  "name_en": "OpenAI Codex CLI Upstream (codex exec --json)",
+  "version": "0.2.1",
+  "description_zh": "基于官方 OpenAI Codex CLI (`codex exec --json` + `codex app-server`) 的上游插件，直接复用本机 ChatGPT Plus/Pro/Team 订阅登录态，支持免登录 5h/周限实时额度展示、CODEX_HOME 多账号隔离、只读空目录沙箱、思考流与结构化 JSON Schema 输出。",
+  "description_en": "Official OpenAI Codex CLI (`codex exec --json` + `codex app-server`) upstream adapter reusing local ChatGPT Plus/Pro/Team login with zero-login 5h/7d live quota badges, CODEX_HOME multi-account isolation, read-only empty-workspace sandboxing, reasoning streams, and JSON Schema output.",
+  "author": "myToken Team",
+  "min_host_version": "0.1.0",
+  "runtime": "sidecar",
+  "entrypoint": "mytoken-provider-codex-cli",
+  "permissions": [
+    "provider.adapter",
+    "kv.storage",
+    "ui.slot"
+  ],
+  "provider_descriptors": [
+    {
+      "platform": "codex_cli",
+      "name_zh": "Codex CLI",
+      "name_en": "Codex CLI",
+      "protocols": [
+        "openai_responses",
+        "openai_chat",
+        "anthropic_messages"
+      ],
+      "auth_type": "apikey",
+      "credentials": [
+        {
+          "key": "codex_bin",
+          "type": "string",
+          "label_zh": "codex 可执行路径 (可选)",
+          "label_en": "codex executable path (optional)"
+        },
+        {
+          "key": "codex_home",
+          "type": "string",
+          "label_zh": "CODEX_HOME 目录 (可选多账号隔离)",
+          "label_en": "CODEX_HOME directory (optional)"
+        },
+        {
+          "key": "profile",
+          "type": "string",
+          "label_zh": "配置档案 (可选)",
+          "label_en": "Profile (optional)"
+        }
+      ]
+    }
+  ],
+  "platforms": [
+    "codex_cli",
+    "openai_codex_cli"
+  ],
+  "config_schema": [
+    {
+      "key": "codex_bin",
+      "label_zh": "codex 可执行文件路径",
+      "label_en": "codex CLI Binary Path",
+      "type": "string",
+      "default_val": "codex"
+    },
+    {
+      "key": "default_model",
+      "label_zh": "默认模型（留空沿用请求模型或 CLI 默认）",
+      "label_en": "Default Model (blank = request/CLI default)",
+      "type": "string",
+      "default_val": "gpt-5.4"
+    },
+    {
+      "key": "default_effort",
+      "label_zh": "默认思考力度 (low/medium/high/xhigh)",
+      "label_en": "Default Reasoning Effort (low/medium/high/xhigh)",
+      "type": "string",
+      "default_val": "medium"
+    },
+    {
+      "key": "sandbox_policy",
+      "label_zh": "沙箱策略 (默认强制 read-only)",
+      "label_en": "Sandbox Policy (default read-only)",
+      "type": "string",
+      "default_val": "read-only"
+    },
+    {
+      "key": "turn_timeout_seconds",
+      "label_zh": "单轮推理超时（秒）",
+      "label_en": "Turn Timeout (seconds)",
+      "type": "int",
+      "default_val": 180
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "providers.row.badges",
+      "title_zh": "Codex CLI 登录与状态胶囊",
+      "title_en": "Codex CLI Status Pill",
+      "priority": 15
+    },
+    {
+      "slot_id": "providers.detail.tabs",
+      "title_zh": "Codex CLI 诊断",
+      "title_en": "Codex CLI Status",
+      "priority": 15
+    }
+  ]
+}

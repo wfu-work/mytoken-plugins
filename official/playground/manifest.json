@@ -1,0 +1,73 @@
+{
+  "id": "mytoken-playground",
+  "name": "Model Playground & Arena",
+  "name_zh": "模型对话调试台与竞技场",
+  "name_en": "Model Playground & Arena",
+  "version": "0.4.0",
+  "description_zh": "一屏闭环多模型对话调试台、双模型并排对比竞技场与 IR 报文透视器：独立滚动消息视口与常驻发送栏、顶栏一键清空/重试/撤销、多轮上下文与单轮无状态切换、思考过程折叠、Max Tokens 与 Markdown/cURL 导出。",
+  "description_en": "Key-aware multi-model interactive chat playground, side-by-side Model Arena comparison, and live IR conversion payload inspector with KV session persistence.",
+  "author": "myToken Official",
+  "min_host_version": "0.1.0",
+  "runtime": "sidecar",
+  "entrypoint": "mytoken-playground",
+  "permissions": [
+    "kv.storage",
+    "net.http_outbound",
+    "ui.slot"
+  ],
+  "allowed_hosts": [
+    "127.0.0.1",
+    "localhost"
+  ],
+  "config_schema": [
+    {
+      "key": "gateway_base_url",
+      "label_zh": "网关地址",
+      "label_en": "Gateway Base URL",
+      "type": "string",
+      "default_val": "http://127.0.0.1:3333"
+    },
+    {
+      "key": "api_key",
+      "label_zh": "网关 API Key",
+      "label_en": "Gateway API Key",
+      "type": "string",
+      "secret": true,
+      "default_val": ""
+    },
+    {
+      "key": "default_model_a",
+      "label_zh": "默认主模型 A",
+      "label_en": "Default Primary Model A",
+      "type": "string",
+      "default_val": "claude-sonnet-4-6"
+    },
+    {
+      "key": "default_model_b",
+      "label_zh": "默认对比模型 B",
+      "label_en": "Default Arena Model B",
+      "type": "string",
+      "default_val": "gpt-5.4"
+    },
+    {
+      "key": "available_models",
+      "label_zh": "可选模型列表（逗号分隔）",
+      "label_en": "Available Models (comma-separated)",
+      "type": "string",
+      "default_val": "claude-sonnet-4-6,gpt-5.4,gemini-2.5-pro,deepseek-reasoner,qwen-max"
+    }
+  ],
+  "pages": [
+    {
+      "id": "mytoken-playground:chat",
+      "route": "chat",
+      "title_zh": "对话调试台",
+      "title_en": "Playground",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4.2 6.8a2.6 2.6 0 0 1 2.6-2.6h10.4a2.6 2.6 0 0 1 2.6 2.6v6.8a2.6 2.6 0 0 1-2.6 2.6H8.8L4.2 19.6V6.8z\"/><path d=\"M8.6 9.0h6.8M8.6 12.2h4.4\"/></svg>",
+      "section": "workspace",
+      "audience": "all",
+      "badge_text": "Arena",
+      "priority": 12
+    }
+  ]
+}

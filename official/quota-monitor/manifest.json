@@ -1,0 +1,113 @@
+{
+  "id": "mytoken-quota-monitor",
+  "name": "Quota & Balance Monitor",
+  "name_zh": "余额与额度监控",
+  "name_en": "Quota & Balance Monitor",
+  "version": "1.3.6",
+  "capabilities": ["provider.quota.v1", "settlement.replay.v1"],
+  "hook_stages": ["pre_route", "post_settle", "request_end"],
+  "description_zh": "统一多平台余额与窗口额度监控中心：支持 Antigravity（agy CLI）、OpenAI Codex（codex app-server）与 Claude Code（claude auth + 官方 statusLine 桥接）三大 CLI 免登录实时额度监控，以及 DeepSeek、Kimi、OpenRouter、硅基流动、New API/One API 中转站与自定义 JSON 接口；配备时间进度标线、实占+预占双段条与高占用自动保护。",
+  "description_en": "Unified multi-platform balance & rolling-window quota monitor supporting zero-login Antigravity CLI (/usage), OpenAI Codex CLI (app-server), and Claude Code CLI (auth status + official statusLine rate_limits bridge), plus DeepSeek, Kimi, OpenRouter, SiliconFlow, New API/One API relays, custom JSON endpoints, Pace Markers, and Actual+Reserved dual progress bars.",
+  "author": "myToken Official",
+  "min_host_version": "0.1.0",
+  "runtime": "sidecar",
+  "entrypoint": "quota-monitor",
+  "permissions": [
+    "kv.storage",
+    "gateway.hook",
+    "net.http_outbound",
+    "task.cron",
+    "http.route",
+    "ui.slot"
+  ],
+  "allowed_hosts": [
+    "api.deepseek.com",
+    "api.moonshot.cn",
+    "api.moonshot.ai",
+    "openrouter.ai",
+    "api.siliconflow.cn",
+    "api.anthropic.com",
+    "chatgpt.com",
+    "api.openai.com",
+    "cloudcode-pa.googleapis.com",
+    "generativelanguage.googleapis.com",
+    "dashscope.aliyuncs.com",
+    "open.bigmodel.cn",
+    "api.minimax.chat",
+    "api.minimaxi.com",
+    "api.x.ai",
+    "api.groq.com",
+    "api.mistral.ai",
+    "ark.cn-beijing.volces.com"
+  ],
+  "config_schema": [
+    {
+      "key": "warn_threshold_pct",
+      "label_zh": "预警阈值 (%)",
+      "label_en": "Warning Threshold (%)",
+      "type": "int",
+      "default_val": 80
+    },
+    {
+      "key": "danger_threshold_pct",
+      "label_zh": "高危红线阈值 (%)",
+      "label_en": "Danger Threshold (%)",
+      "type": "int",
+      "default_val": 90
+    },
+    {
+      "key": "probe_timeout_seconds",
+      "label_zh": "余额探测超时 (秒)",
+      "label_en": "Probe Timeout (seconds)",
+      "type": "int",
+      "default_val": 10
+    },
+    {
+      "key": "enable_passive_headers",
+      "label_zh": "被动捕获上游限流响应头",
+      "label_en": "Passive Upstream Rate-Limit Header Capture",
+      "type": "bool",
+      "default_val": true
+    }
+  ],
+  "cron_tasks": [
+    {
+      "name": "refresh_all_quotas",
+      "schedule": "@every 5m",
+      "timeout_seconds": 30
+    }
+  ],
+  "pages": [
+    {
+      "id": "mytoken-quota-monitor:overview",
+      "route": "overview",
+      "title_zh": "账号额度",
+      "title_en": "Account Quota",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.0\" y=\"4.2\" width=\"18.0\" height=\"15.6\" rx=\"3.0\"/><path d=\"M6.8 9.2h10.4M6.8 13.0h6.6M6.8 16.4h4.2\"/><circle cx=\"16.4\" cy=\"14.8\" r=\"2.1\"/></svg>",
+      "section": "workspace",
+      "audience": "all",
+      "badge_text": "QUOTA",
+      "priority": 14
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "home.bento.cards",
+      "title_zh": "可用额度总览",
+      "title_en": "Available Quota",
+      "priority": 8
+    },
+    {
+      "slot_id": "providers.row.badges",
+      "title_zh": "渠道实时余额与额度胶囊",
+      "title_en": "Provider Quota & Balance Pill",
+      "priority": 12
+    },
+    {
+      "slot_id": "desktop.menubar.quick_rows",
+      "title_zh": "菜单栏额度速览",
+      "title_en": "Menu Bar Quota Summary",
+      "priority": 12
+    }
+  ]
+}

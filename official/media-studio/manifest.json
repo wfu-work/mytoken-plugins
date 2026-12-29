@@ -1,0 +1,55 @@
+{
+  "id": "mytoken-media-studio",
+  "name": "Unified Media Gateway (Images / Audio / Embeddings / Rerank)",
+  "name_zh": "多模态媒体统一网关",
+  "name_en": "Media Studio Gateway",
+  "version": "1.0.0",
+  "description_zh": "补齐文本对话以外的全栈多模态路由：通过统一 HTTP 端点承接 /v1/images/generations、/v1/audio/speech、/v1/audio/transcriptions、/v1/embeddings 与 /v1/rerank，支持按模态分流至 OpenAI / Flux / SiliconFlow / DashScope / Ollama，并内置工坊快捷测试与媒体画廊记录。",
+  "description_en": "Unified multimodal HTTP gateway for /v1/images/generations, /v1/audio/speech, /v1/audio/transcriptions, /v1/embeddings, and /v1/rerank with per-modality upstream routing (OpenAI, Flux, SiliconFlow, DashScope, Ollama) and a built-in Studio & Gallery view.",
+  "author": "myToken Official",
+  "min_host_version": "0.1.0",
+  "runtime": "sidecar",
+  "entrypoint": "media-studio",
+  "permissions": [
+    "http.route",
+    "net.http_outbound",
+    "kv.storage",
+    "ui.slot"
+  ],
+  "config_schema": [
+    {
+      "key": "default_base_url",
+      "label_zh": "默认媒体上游 Base URL",
+      "label_en": "Default Upstream Base URL",
+      "type": "string",
+      "default_val": "https://api.openai.com/v1"
+    },
+    {
+      "key": "image_default_model",
+      "label_zh": "默认图像模型",
+      "label_en": "Default Image Model",
+      "type": "string",
+      "default_val": "gpt-image-1"
+    },
+    {
+      "key": "tts_default_voice",
+      "label_zh": "默认语音音色",
+      "label_en": "Default TTS Voice",
+      "type": "string",
+      "default_val": "alloy"
+    }
+  ],
+  "pages": [
+    {
+      "id": "mytoken-media-studio:studio",
+      "route": "studio",
+      "title_zh": "媒体工坊",
+      "title_en": "Media Studio",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.2\" y=\"4.4\" width=\"17.6\" height=\"15.2\" rx=\"2.6\"/><circle cx=\"8.6\" cy=\"9.6\" r=\"1.6\"/><path d=\"M3.8 16.8l4.8-4.4 3.4 3.0 2.8-2.4 5.4 4.2\"/></svg>",
+      "section": "workspace",
+      "audience": "all",
+      "badge_text": "MEDIA",
+      "priority": 15
+    }
+  ]
+}

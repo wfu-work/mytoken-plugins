@@ -1,0 +1,103 @@
+{
+  "id": "mytoken-cloud-sync",
+  "name": "Cloud Sync",
+  "name_zh": "WebDAV / S3 加密云同步",
+  "name_en": "WebDAV / S3 Encrypted Sync",
+  "version": "1.0.0",
+  "description_zh": "基于 AES-256-GCM 端到端加密的配置跨机同步插件，支持 WebDAV（坚果云 / Nextcloud）与 S3 / Cloudflare R2 / MinIO 定时推送与拉取恢复。",
+  "description_en": "End-to-end AES-256-GCM encrypted backup sync across devices via WebDAV (Nextcloud/Jianguoyun) or S3/R2/MinIO with scheduled sync.",
+  "author": "myToken Official",
+  "min_host_version": "0.1.0",
+  "runtime": "sidecar",
+  "entrypoint": "cloud-sync",
+  "permissions": [
+    "backup.sync",
+    "net.http_outbound",
+    "kv.storage",
+    "task.cron",
+    "ui.slot"
+  ],
+  "config_schema": [
+    {
+      "key": "backend",
+      "label_zh": "云存储后端",
+      "label_en": "Storage Backend",
+      "type": "select",
+      "default_val": "webdav"
+    },
+    {
+      "key": "endpoint",
+      "label_zh": "服务端点 URL",
+      "label_en": "Endpoint URL",
+      "type": "string",
+      "default_val": ""
+    },
+    {
+      "key": "bucket_or_path",
+      "label_zh": "桶名或远端路径",
+      "label_en": "Bucket or Remote Path",
+      "type": "string",
+      "default_val": "/mytoken/backup.mtenc"
+    },
+    {
+      "key": "region",
+      "label_zh": "区域 (S3 / R2)",
+      "label_en": "Region (S3 / R2)",
+      "type": "string",
+      "default_val": "auto"
+    },
+    {
+      "key": "access_key",
+      "label_zh": "用户名 / Access Key",
+      "label_en": "Username / Access Key",
+      "type": "string",
+      "default_val": ""
+    },
+    {
+      "key": "secret_key",
+      "label_zh": "密码 / Secret Key",
+      "label_en": "Password / Secret Key",
+      "type": "string",
+      "secret": true,
+      "default_val": ""
+    },
+    {
+      "key": "passphrase",
+      "label_zh": "端到端加密口令",
+      "label_en": "E2E Encryption Passphrase",
+      "type": "string",
+      "secret": true,
+      "default_val": ""
+    },
+    {
+      "key": "auto_push",
+      "label_zh": "启用定时自动推送",
+      "label_en": "Enable Scheduled Auto Push",
+      "type": "bool",
+      "default_val": false
+    }
+  ],
+  "cron_tasks": [
+    {
+      "name": "auto_sync",
+      "schedule": "@every 6h",
+      "timeout_seconds": 30
+    }
+  ],
+  "settings_tabs": [
+    {
+      "id": "cloud-sync",
+      "title_zh": "云同步",
+      "title_en": "Cloud Sync",
+      "priority": 25
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "settings.data.extra",
+      "title_zh": "加密云同步",
+      "title_en": "Encrypted Cloud Sync",
+      "priority": 10
+    }
+  ]
+}

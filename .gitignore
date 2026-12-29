@@ -9,3 +9,7 @@ bin/
 mytoken-plugins
 
 /market.local.json
+
+/build/
+*.test
+*.out

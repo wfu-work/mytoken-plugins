@@ -1,0 +1,92 @@
+name: Publish plugin market
+on:
+  push:
+    tags:
+      - 'publish-market-*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        type: string
+        description: Optional public market tag, defaults to the UTC build time
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: plugin-market-release
+  cancel-in-progress: false
+env:
+  CGO_ENABLED: '0'
+jobs:
+  build:
+    if: github.event_name == 'push' || github.ref == 'refs/heads/main'
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: release
+        name: Check release tag and main revision
+        shell: bash
+        env:
+          MARKET_TAG: ${{ github.event_name == 'push' && github.ref_name || inputs.tag }}
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$(git rev-parse origin/main)" ]] || { echo "Only release the current main revision."; exit 1; }
+          tag="${MARKET_TAG:-market-$(date -u +%Y.%m.%d.%H%M%S)}"
+          tag="${tag#publish-}"
+          [[ "$tag" =~ ^market-[0-9]+(\.[0-9]+)+$ ]] || exit 2
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: make gate
+      - run: make market-build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reviewed-packages
+          path: build/market/*.mtpkg
+          if-no-files-found: error
+          retention-days: 1
+  sign:
+    needs: build
+    environment: plugin-market
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: reviewed-packages
+          path: build/market
+      - name: Sign and publish the reviewed packages
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MARKET_SEED: ${{ secrets.PLUGIN_MARKET_SEED }}
+          TAG: ${{ needs.build.outputs.tag }}
+        run: |
+          set -euo pipefail
+          : "${MARKET_SEED:?Missing PLUGIN_MARKET_SEED}"
+          umask 077
+          export MARKET_KEY="$RUNNER_TEMP/market.key"
+          trap 'rm -f "$MARKET_KEY"' EXIT
+          printf '%s\n' "$MARKET_SEED" > "$MARKET_KEY"
+          unset MARKET_SEED
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bash scripts/release/publish-market.sh publish "$TAG"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: next-embedded-snapshot
+          path: build/market/index.json*

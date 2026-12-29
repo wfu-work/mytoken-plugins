@@ -74,7 +74,7 @@ func main() {
 }
 func run(args []string) error {
 	if len(args) == 0 {
-		return errors.New("usage: mytoken-plugins keygen|check-key|review|build|verify|files [flags]")
+		return errors.New("usage: mytoken-plugins keygen|check-key|review|check-sources|build|verify|files [flags]")
 	}
 	f := flag.NewFlagSet(args[0], flag.ContinueOnError)
 	key := f.String("key", "", "private key path, outside the repository")
@@ -112,6 +112,12 @@ func run(args []string) error {
 		}
 		fmt.Printf("Validated %d listings\n", len(entries))
 		return nil
+	case "check-sources":
+		entries, err := readListings(*root, false)
+		if err != nil {
+			return err
+		}
+		return checkSources("official", entries)
 	case "check-key":
 		_, _, err := loadSigningKey(*key, *config, *pub)
 		if err == nil {
