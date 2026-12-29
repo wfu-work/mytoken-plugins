@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "sequence": 1798108338,
-  "created_at": "2026-12-24T10:32:18Z",
-  "base_path": "/wfu-work/mytoken-plugins/releases/download/market-2026.12.24.2/",
+  "sequence": 1798511295,
+  "created_at": "2026-12-29T02:28:15Z",
+  "base_path": "/wfu-work/mytoken-plugins/releases/download/market-2026.12.29.1/",
   "plugins": [
     {
       "manifest": {
@@ -64,44 +64,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-api-docs-1.1.0-darwin-arm64.mtpkg",
-          "sha256": "cda07ca6150b27f83a23b8c5f5527d90cfc988663e8e20e8282437fa9cabf88a",
-          "size": 1934827,
-          "signature": "9498c72429f46c3356007f3a145fb272346e4b8981edb334b8f5212cdc6d86e167b1fcd47010df34c4876bc85e4cc90d8169bdcd8cd122a6e49916775324e20e"
+          "sha256": "cf5c900cc58e8566ade7e1e06e0e17cccfd59de7f199bd3a6c4f06ce1b6316b4",
+          "size": 1937056,
+          "signature": "5e1611887344f5fd14302fa7a55bcfaf290bbe0098b40eac3035f38f5e9a55c1aca0977c36a09e9c40a3aee2f480cdbadeb427bee74ab301461be48f03a58f0f"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-api-docs-1.1.0-darwin-amd64.mtpkg",
-          "sha256": "6c73c1be3d6894da32cc75a56d022629bbee888f3c1929059a0e3591ec68809c",
-          "size": 2093858,
-          "signature": "32c155c1486dcf4b54c3ba48609084117b3d81acc26ac7f4b54321bbe2872faac4aad4697478f9679a38ed90fa93e64fb7420ad315106fe89ac380c0e5f1930a"
+          "sha256": "ac9034c27d72285053c7095a0baa492c17e700f40789b0e45b6ae59f5f28a592",
+          "size": 2097116,
+          "signature": "5ab33863ad5c47bce6d0d406c7a4eb627e3a5a12b1e937d9de8b84e6e14bb79ec7b7a6a3ad954310256659bd4b216255c1ef9f061cd51d64e14219fd70f05802"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-api-docs-1.1.0-windows-amd64.mtpkg",
-          "sha256": "9a0114f929d8284d757f122c127d673a85fe8c587bde23ab8ee168220f42ecf2",
-          "size": 2106339,
-          "signature": "db954a3b38b0472b0b7b88312d62bb31ebf486cc430590e4cb9a969ded24952a90506dd0a2fcf9a175c1f1a56dbbc0689e6fc48e5e487b07eb6e5a27d0d42b0a"
+          "sha256": "1c4f223b89ce1e34418acb30349065e4cd28da62c48c921ad6580f8539e3bc8b",
+          "size": 2109954,
+          "signature": "261861cfb2acde132a56415d665a92331fe565da68e4d3c1f44639183201117d756824b5a1e9f8cca1011a4e4906d210347df3bd5e0bdba6958edf19d0b80c03"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-api-docs-1.1.0-windows-arm64.mtpkg",
-          "sha256": "1285c9a9966df368b589e9ece11b037d8f105089419d171e78878acd55ceca96",
-          "size": 1889129,
-          "signature": "c9193c90999d63b9a5ee345bfdcf2e053f802dd39a95e74eb2aa91e15191d793dbdd02498b95b466e746682c19a5da90542e188d57d17031d92af43f2f6f560a"
+          "sha256": "c91def29fbbacb1724e382c1078a0764046e99395df7a47e82b318709dde3f66",
+          "size": 1892354,
+          "signature": "0c5f023045581d04ba99b60c8007596a94b41f3c1bee3006519413a99160ff03933e9e257ec414e827631e4888fd5ca4d70d61b16946af77e122a53352e2030d"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-api-docs-1.1.0-linux-amd64.mtpkg",
-          "sha256": "b256b6dfe1ea61e47e16cfb63d4795f39dc60646cde6cd5e22f43d782097c41a",
-          "size": 2052341,
-          "signature": "c5213efb4501c25c2acd45183b3e680fb865a0cc7bf500d78b8777c30caba9f80f77842f4c1b01ddc97275f92dee2cc61c8e60c3c3e1add5a7d38ab852e34b01"
+          "sha256": "117e3e07f0891dfdbcb333b21225dbb43c38d163e9404a32a0ed4bfe477d8c11",
+          "size": 2056006,
+          "signature": "1ec85575ae2f0983a95bae0557c1fcdd21835638391bf9d62d7b59479f4c1bd5fee65571fef5dc9c47b15fc448d4bf7379b8bf1432654971d58acb7433dce303"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-api-docs-1.1.0-linux-arm64.mtpkg",
-          "sha256": "3dfeae6ef25ef3c83bdc9dc34ae3d77d56291173f2d037ae7c957fbabf7594ae",
-          "size": 1857011,
-          "signature": "c271b15edb5ef9695d8fb5d6d4b155aed03627074701db8bab9df18c00ba4563178d29eaeebc154599e02bae923bc7341b389d56b31db72c5745903496c7e10c"
+          "sha256": "60193093cd9953fec69524dd92f3ae50a7fba00a398620905533e6500ab3c31c",
+          "size": 1859924,
+          "signature": "a9eca169e6b7745e83430d897ea1175f53cb9d2655c5acab1f0752b275b127c108d5f58532198bc7899c12cc89b0ec077fa5c3a6c082da995833c6fd315d200b"
         }
       ]
     },
@@ -178,44 +178,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-cli-companion-1.0.0-darwin-arm64.mtpkg",
-          "sha256": "47ec51b28639727136b1336c13fff524f91fb0de2b6b51d020d950057e6af15b",
-          "size": 1303856,
-          "signature": "3c9d7a48f3ffd16e31ffb58c1c74ffddc523da336626e663df8b787401b71fb9e5d42466a844c79917fd7fe67d72b3080a6c6432aa3012b43174beba8a494c07"
+          "sha256": "99fb37d15353d5014736f3d7eca27565494cc19d933d8e88e187a1fff4129eaa",
+          "size": 1307337,
+          "signature": "98b52e156443710ff1f228dbd8b15577351bb2d1447ee788425afd5982e24df1574aa1d870c72e6b440c40e29794fe6eb3b51578c78e863543ade24fc19ca508"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-cli-companion-1.0.0-darwin-amd64.mtpkg",
-          "sha256": "ecce50b9274e391de7c0980c79e6fe4a24ed1708f9c5811705b8da597417162b",
-          "size": 1415133,
-          "signature": "6fe12bebfff5fd6838a4552702a2b3a6524bec8757546c47efea59ed8f7c84ee733e79d36a08458f586ee596a812c0fdb0e99a09498af8b2059b8b3f7d88f604"
+          "sha256": "eb06ee104d00df94b2d44cf41f9317b6f242f351a9ea829db512345e59a61fe8",
+          "size": 1417895,
+          "signature": "e5bf5296857d079ffa8d8d5c9f49dd9b82cd57c206fb36a71e2eb2e8c5557b601252c95d6e7a15256e3abb714bff9f7f3437544395477082b7231d7585af8d0b"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-cli-companion-1.0.0-windows-amd64.mtpkg",
-          "sha256": "aa1507e486d3c2c1455a4bb8a69b0e196483d55a598fdb50ae21df282cc1dc14",
-          "size": 1454027,
-          "signature": "618e13db14be4af294e4336d9cbc6406bdcb1c483bf6d81fa69249ab4a1605f55b4f4bceef30526d8aca8d40fa8f06c689d94e649e6b6b473fcacb3da3087e0e"
+          "sha256": "39bf08d52ed7bfb66483d8b04c63761db407e17fe510912c2148113ea3d45703",
+          "size": 1456638,
+          "signature": "81e98fac6feeb1fd231753f87b563e75d52d2a248bda7846c6ebaf06b7888b6fa34b1736700006cc02b27a7f013cb140654c794165e780731bc39d6d235d9509"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-cli-companion-1.0.0-windows-arm64.mtpkg",
-          "sha256": "73799eb6ce7d06f4e73889ceec5fb792a1ef8b40d0defb94170d81cb62676f2b",
-          "size": 1299623,
-          "signature": "84b5b7ffd1c7a7227d9c2f98b0858811cca0eb105f74dc92f5f750c78b9ade45a72f6f70eb54041d82dd65733552d3c59a11ce748073cf97917de22af8196201"
+          "sha256": "73d3f46f5b501d68d621a1c96951bf16bf559d4ffbcbb3392304e16d729c9b97",
+          "size": 1302266,
+          "signature": "a66e109aef89d4870a7b996b3b40d9f36d52864d22eec149a17f519582553d0ee933fdc78860a893a917cde31dd7d7b990247b8a6ec173fe5f5ed4a4fd912b0c"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-cli-companion-1.0.0-linux-amd64.mtpkg",
-          "sha256": "a1359a83529e5fa9c45c17d668817ee88df863a4ab826e6e0372b965dafd893a",
-          "size": 1400183,
-          "signature": "6d15dc84d20ed14868078cb912ecb63372e9a1094c293b5a02f4ee3d9ea66ca654f7c6b98228468fc94a3698c1b5c388301299ba8d143c68efc5ad03a285830e"
+          "sha256": "8e18ce2a06f80e67e1310ffb8a99ac85138705da1c1e328d88cbdc498866b337",
+          "size": 1403372,
+          "signature": "7e00cf6fea63375dacb6463c82b07d6bbd8f951908fb68924b68353fc473e6e7369088cd993f3d616cc77590b40567c91d624e4a25124855e4d07675bbc6420d"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-cli-companion-1.0.0-linux-arm64.mtpkg",
-          "sha256": "86e6447bd66385199132ab519c7fb69ad78be8a3c34b05af3e8751a6aaf3385e",
-          "size": 1264712,
-          "signature": "f0bfb9104a5f4e02d80862f6d6d9ea80ab22298e515955851883a93b3a0f6f8f3efe44e7b999fa3d8b1ad8a393b0d1394b773e650a644ecf0487be96ac5b970d"
+          "sha256": "02b0deb6c9760c528bdc99595556b164250aeeabeacb14b91c7e131df8b16335",
+          "size": 1265063,
+          "signature": "7b094fd013519d139e937c42ef9ebf68f2d3b37809b71bff3b9804baa406db1f2501b31b3b978f6befc753a7dce5bb4194590b9dea25ff1405a1cf54c71ee803"
         }
       ]
     },
@@ -305,44 +305,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-playground-0.4.0-darwin-arm64.mtpkg",
-          "sha256": "d8a894ab81caf791b38088e1c49e52d8ffbfe161f76ed9c5c20765a036512ac1",
-          "size": 2772614,
-          "signature": "8fd9c9bbbafaae648afe42a821bad2305cc505e5e3115236a6dab947236efc5bd5242bedbda7b306e56a3ab2ff3f9e27fd71902f4ae84cdf16ddc8c4717b5c0c"
+          "sha256": "d561e314b2840b747f11656ec97db01a0823a73a193a571b04377a1112c9f27f",
+          "size": 2777764,
+          "signature": "b2d29e9564cfcca372fef016555a640331de51c8de0a01a4e24529972a9ea55b434b11c84dfaebf64faf1d4d572d59704562c9eef0c1695b0cef12d6e35a420b"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-playground-0.4.0-darwin-amd64.mtpkg",
-          "sha256": "7ca16ff178c203245d254392c256aedfda3596f95d306c32f09f0d7c8c6442dc",
-          "size": 3023101,
-          "signature": "f2bad9f61553a24ca8ab79f4c4a3bb090a7b9beab87a461a1b579045c1658ec058af4bc33947c6d31eed783fae6eb45a9f36eb95968ef35f94375289cdbb260c"
+          "sha256": "0ad1fce19a8d7de6999e270e80cb559869f95ec1d550145ecea87d61073073fe",
+          "size": 3027404,
+          "signature": "10607687ed93e3b9c82abdd2065e62585cf33dab9301110818c334ea51d7744084524679a6b9e9ff8dcbdea65e574a2a05acdf520339b2d283a44b649f4fe105"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-playground-0.4.0-windows-amd64.mtpkg",
-          "sha256": "83dc1a9d528e6d3c7370a0c65f74f5b9b8bb347320fdda79da5d87a20069e091",
-          "size": 3046121,
-          "signature": "b29df552eec4263d04775ab77f015dbf4cb2b7aba63d188b7cfcc24b34966dc78cb84b9992a4c505b74b1f0d148438cd21c6cf7621b540d75b37ac6761b4e700"
+          "sha256": "6f34d4427da3d981d756aa5d701bcc5612263bfd401a8234bc181ca0bb4b4925",
+          "size": 3051074,
+          "signature": "1c3711d4c5a13bb295956366a6f71ce25ec1c09f654992a1e5b23df124b3dd8d5f71a039e1bee0f841585d6cfc452b318e12ecd72db25f7eeaad4b39ebccba03"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-playground-0.4.0-windows-arm64.mtpkg",
-          "sha256": "fbf39cbe1adf0d960ccdbcefa6172e36aaae536fbd301c8edd1f6f156da2c3de",
-          "size": 2711748,
-          "signature": "7b97c6df898f7ecedbac14ec65a9358f7d7d2e693b76740a62b209728c3a28904e61bdb26a7a1a97cb599af1ea57e2133759719826ec919b67f6f63cfebd650d"
+          "sha256": "a5ac15bd9c815b10cde29c691656463bd64f8319133cbfc7234f5c67d7b3ec4f",
+          "size": 2714733,
+          "signature": "479b61606d31373c694f0a041c25a2465d4c8d1a8cf0d5660179627515cd1c1375d654daf4412e3b7ba06c6bb5c1407e5d47177ee5041555068d57452c567b0f"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-playground-0.4.0-linux-amd64.mtpkg",
-          "sha256": "f166fab3a486cf1ecad414ecb6cf0f729023debecb3ee9c60f6891f5464547a3",
-          "size": 2974054,
-          "signature": "687fcba042582f2ebf393cea5d703c92a773782649f319ea7b567d7e6956a1e41a58598cb171f7ff33926eac4142fdf5e1e81459757590d5f56daf16fca3a00c"
+          "sha256": "031b0e211cdc668145743a088d69b96998f1f0f5c6ea9c095490192378b8e8df",
+          "size": 2978489,
+          "signature": "f5d582a9acff070a75c07f49d1d36ed1fa39aefd9ad93a5e0c8e9333d14f6a52188a3c27ff4d158a907985d3e224f9ecd5d06dee31da02c824470faf74e50606"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-playground-0.4.0-linux-arm64.mtpkg",
-          "sha256": "ce332851636d85aa11bdedc5e9ccb2649b4219215eb094cb65515e0c78d9f921",
-          "size": 2671214,
-          "signature": "8a87a837f9a015c6820f34c7ac8ea76ebb5dc6343d139441a5067928cd43927cd64b0148ba3113816f78bd54c91494bb0616f159448e25c02a425e89f7c5c301"
+          "sha256": "da3a1c02ef5f966f3d83f792ea773560a4555cb9b8139de49d42d0ee78d4bfc5",
+          "size": 2676027,
+          "signature": "ae770866fc809d9519cbad094c9cff5b6b024dd8deb147b3dcaf61d492bbcf32308123a1d406efe2c4ecd51fa9f3441af34ed123b8d296dd5de7ba73fa042d07"
         }
       ]
     },
@@ -490,44 +490,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-provider-cn-0.2.1-darwin-arm64.mtpkg",
-          "sha256": "40bdaedc7b4e207bfa349100b9cc06f033c637d4bd26b305af85a1c28726cca8",
-          "size": 2716023,
-          "signature": "8e512b229039fce93b16437aa11694a92c9186fa460efa435c687505556318f869325343ee59fcc1e046af2aeef05671edb4d2244195ae37d9de349d5e6e1b02"
+          "sha256": "30d958423447bdbe519b8f348442d8b9b6aa9be0bed29d725c248153d040db55",
+          "size": 2722003,
+          "signature": "d7d8dfe10f2fa9ec9c93a52786f7aedc75886d57744d88458c4e36d77f36807c539cab6e1583b657ad6e552c2276c0a8702d06899fbb70eac8b5710a5289230e"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-provider-cn-0.2.1-darwin-amd64.mtpkg",
-          "sha256": "9037a201512761821f6cb09e94dfabda643fb2c3156dab9088f4a443ae64966e",
-          "size": 2959973,
-          "signature": "b799ccb20a32e3fdd4f80872cc85c591d589707077bf216d0a09df5e1e1d7062854c3cef8b01d3846938a291599b9f56988b21cb598457ee6b4143af9aace905"
+          "sha256": "14fd898cb474ad95c2bceef93736516b3cd4733d513220be0e3a9189d35ddc80",
+          "size": 2965285,
+          "signature": "3059c0383bb8e6968ab14700974a4f272294e88274cba8daa599b769c0e73045d7f6f04325b82470d54ddbfb3495f4f1919d6a158ccaaf8b32d3432f1c50bc05"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-provider-cn-0.2.1-windows-amd64.mtpkg",
-          "sha256": "ccc49d2113bfb31837e4e505aa82e651a6d674b66ea26915812f734bbf0fc588",
-          "size": 2984586,
-          "signature": "edae34e29197ac045a325324e52815ac050da6b4a0eb2af5acf3884c7c5639cb94c511069d05cde72a3abe11a83753ebd414d9313c2635656e3c5b52e2c21b01"
+          "sha256": "0aa1ef8dc7d2e9a26d3725cf9c5de81b88b5b689e60a903baa559b2f1d2856d9",
+          "size": 2989408,
+          "signature": "87caca68a3530f3de41e13ef31389598e08ffb3c8d9953b476465fa6e5656b938a8077783546c5d12f460e31052b35c872caa77a22b080528bb013c01a237308"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-provider-cn-0.2.1-windows-arm64.mtpkg",
-          "sha256": "053954b9d65e3fd02e13f4543c12227d63300f31f52881b0f7eabd24a41cdd76",
-          "size": 2658585,
-          "signature": "002fec9dc85b73e62942efe9845ae63f0fc941a4c00649073d01fae2a92e480554525c032572ecb674da4e7c7cab2ead0e5d7439181ee91c2bae2ef84937d101"
+          "sha256": "c3e200d66e93db8f5b4fbe89470d396c844005386a40636ea85ab9013994e79b",
+          "size": 2660721,
+          "signature": "d0682260939c9ba704b9cceebf2240d3467c4d948e8582f252e2f4684ec4f04d6e0dc847b4eddfc40bc63770c9c8bb2deb96e79d0237647ad9c5f2f168423b0d"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-provider-cn-0.2.1-linux-amd64.mtpkg",
-          "sha256": "d4a966c786341cc0d93cf60f048cab5a5fc05fff1ba3f74985c5102525fa2939",
-          "size": 2913481,
-          "signature": "bdc9a8e66b73ba8c3d869f5a351a06c928ba441f2391fc5b203a7b568698ba136ce724cc45cd70abfca11ea7b7a67425a356f2b4e30b8713110e26b7c3020f06"
+          "sha256": "0bbf829c118b4d213c10f148ee95b4af5d42c982893dc2f450c849c94da17ad6",
+          "size": 2918617,
+          "signature": "b5312ec0a11dd052ea8581c362ca1046a7465c218686ef5db82e6a72c1ab151d756a4323beade82b5a19a1c03a781f2b6ae04b0a7033ac73fa9f550d977c7f0a"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-provider-cn-0.2.1-linux-arm64.mtpkg",
-          "sha256": "b21c364ebb08177aa606850fa0979ed6d0a3d8cf4c898291720e85edf8f39735",
-          "size": 2617208,
-          "signature": "f496d79587765053452c9f8c0c1d4b2d09e6acbd24ed96ca983699f7c0a87414b68384bf3803b51b16a33b22bedd44eb9c2834fae153c6e0b2d6ee5e1bc0b800"
+          "sha256": "e4b80ebaa59b888edc1361f772da82c9be4aa65e55cd30515f50c60dc3d8655a",
+          "size": 2621795,
+          "signature": "21fa8a847a7d4533457a0cb12797778b0527d60dc1532a09e028cc00aaf1f5f3fc9661f36fd399436ef641bb1ad239da36e758ad25b547ad4683624f6c0c2703"
         }
       ]
     },
@@ -725,44 +725,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-provider-oauth-1.3.3-darwin-arm64.mtpkg",
-          "sha256": "e5fa9dbf5f8e6eaba5608bfdb9d948f79a7d145cff5c9f4e0d9071219b114a31",
-          "size": 3189871,
-          "signature": "110db2819ecdd635d27e6505dbc00743dc3126fb618a617a26941102bf60246760da35b176399c534a86ca14befe9579f33065d00f31b301cc3f215447455603"
+          "sha256": "8c351ffe202ade21afe54437fbfd95ea50de640086545c47cd18ee5a69416934",
+          "size": 3196838,
+          "signature": "04d51649d4006ba61bdee00ae1313959accdede1ac0f7ec817ca752a44b7cc734337a5cc15a5a6b0d2c938dbbfa997a100aaf52f49340611eac9ac7ba7414e0d"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-provider-oauth-1.3.3-darwin-amd64.mtpkg",
-          "sha256": "fe04a7197e692297c718d094f1aa122fe7a20bfc4a615a4c7adada79ecdd716b",
-          "size": 3468782,
-          "signature": "97e2217567844634078008fb5e6ea7891861c8e4a937eb1bc069a2a70791826c13b77f59171d71b181da0be4ed97b2c26bc16ff7c45b524aba3f2c2a2af6d607"
+          "sha256": "5abce9a16a1f9535eb8d78923d77a26f2d33d404f491e0834f564127146b086f",
+          "size": 3474920,
+          "signature": "658db19f7ffa6e43b688c8db38ed9140d78160d3d68daf0330f6645c877fc9f87f58318442d7aa8957a2de79eb663bf2bfaa3efd5448e20ef115e51333b50b02"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-provider-oauth-1.3.3-windows-amd64.mtpkg",
-          "sha256": "37812602a9c4352b196c6570302e040afce87f97fdb25368d87f9b2260a4a08d",
-          "size": 3489308,
-          "signature": "b5f38a3185bac09b870da18a901d0b54ae7fc19db33ddbce0d68cbb34384bc00fdeac74e1b979d4fa6d8b8aca68df8e54228580a754b019e680c96c9a3433604"
+          "sha256": "8a0c9356833f519533abf4853ad375731412b75d3b8925a6e2feb2157c7f9138",
+          "size": 3496523,
+          "signature": "6bb933a7a3890331decc48495db631ceba42028cc4f97676d4a03cf55b5a8b27ea657ed574b7e462042f5d74691df02c3b77d72bfcaf980e33c62b6e03643e04"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-provider-oauth-1.3.3-windows-arm64.mtpkg",
-          "sha256": "8d7f6c2ad4e269134fedfa52bf522bbaf04e11a72f2d36a66787d205e7105934",
-          "size": 3112107,
-          "signature": "2ebc651f3fb77f0f2e42223d2b32598998ca207a7e93ed90a093ef18ff6c27f8afa76f4b7dcde4f09f1b29ffb400808ab0c41ec0717dda559238186ac1d55606"
+          "sha256": "30f16e9332c8ac4176e823132fe9cd1c358b0ea830a06e90b4b11f3dc6ebe6eb",
+          "size": 3117549,
+          "signature": "686f46e2bc3511da44263f93b4824efab801d8caab800c3a5efa5ba39bb00743bef386d6b9db1f200dc05a9c8c0618c03cc968a66612acbdd7626ca7513cb105"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-provider-oauth-1.3.3-linux-amd64.mtpkg",
-          "sha256": "0dd6215950d5e9e1980a65bc48ef7adc886f06bd7f948d2dbe95ff3040767813",
-          "size": 3411927,
-          "signature": "3b4d4b3a4f39dd3584f7b73865389370860da0bb40f02afaf1de951b841589380730dff4f8d55c184256924ddb70604a7fd35dda054f4a90ad1acaaca4408402"
+          "sha256": "ccc15a36f62cd57fd9802561120f7bfa06e90fa6510eefb1c8d6576d01145600",
+          "size": 3417007,
+          "signature": "6a1bd8f66e9e6c8497239787d400133cb3a591a7b87090c1a4151dfbe43ce6bb9207625fedd2a04bcd6d6f3d146327960ed1d9e0337608f9d15b1d9f91a8080b"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-provider-oauth-1.3.3-linux-arm64.mtpkg",
-          "sha256": "73d2b7d48a153b6ba27264f19276647827b39c185c97d17f4a0ddcc8e8d3bd8f",
-          "size": 3068246,
-          "signature": "3ab401e1bb1836afe382b4ca2fdb96a6824ce4f57622a25f41fa309046df17b92c4fb200c300a0dc2c000e7e3433b3843bae4eb754ef0c1c5b1664603adfc104"
+          "sha256": "d83149e66959d4aebaf4101c433468a45b1428d86fb068141b82c3c8a3d61e63",
+          "size": 3075316,
+          "signature": "a960e42f9a3ec04292da773f8d6bec606bf8c9e9136f0f0ce377d2bb3cebd1c510e17bece5bcd5d61fe5e8c15edcbdabfef2ad93ec8dc126e4af7b8add9c6703"
         }
       ]
     },
@@ -899,44 +899,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-quota-monitor-1.3.6-darwin-arm64.mtpkg",
-          "sha256": "d57550b33044c1fc134112ccf3d231cd4f5e0d6784c9e2a397481e9759470326",
-          "size": 2929959,
-          "signature": "485402779f88dad7bd4bba49dbab03cfb40521414c25f0aa59b5be6dad7bfd5d434c96b078d7a67ebd0dcd97417321725198525b24ee11b0ebb88ec52c1ff809"
+          "sha256": "f44e923fde0563b30b96a68eb5b409d7e56aecbcedc6e806ad1d6942dd531118",
+          "size": 2934024,
+          "signature": "93cdf7c06e904c3f8967e083fe584a70bf5e616e8bc9e345ac8f525d771b48ae00b0ab011265b82d192838ab0b88e0e0cdd8d446936b91190b5da6888551350d"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-quota-monitor-1.3.6-darwin-amd64.mtpkg",
-          "sha256": "0be906a899ec380f62d01ad062501af51196808eb744a80f4b8ec82d29706d2a",
-          "size": 3201431,
-          "signature": "1e804f5d259d60287d052339a4866188fae72ca006f4f86bf10fe98203a91659fd7a2343b4b575dc8a655268b27aa43628dc132a63459512304d909b3987b607"
+          "sha256": "0cd913ff24ecc2b5ac246fd24a97416e229ac1a5bd980b6656f9ecfa5374e79c",
+          "size": 3208175,
+          "signature": "0f2c21efbec067b9f3a5068c33802871c339e99fabb0f50dc0e61f1255072ec24d806a0756a6498d64bb7b802f73361e3d359e3e9fabcd9138e8c4472fb93308"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-quota-monitor-1.3.6-windows-amd64.mtpkg",
-          "sha256": "ee62efeec87cfe5e242aa6860006006082b7827a39cb23791d7cc5ce6869b86b",
-          "size": 3236519,
-          "signature": "568cfc3aa95765b5276d7f9124a69e81fa4406a6d41c3c65c94e168e08e6b51c1952713c09f9b844da7e2abbd739959094d2e693fdf343a0aa1eb9282681b504"
+          "sha256": "534c782db989c7239c1dc4cf06a030abbd9050f43900f5a0259666d16554c5cf",
+          "size": 3241104,
+          "signature": "d53ec8f4c3bd153c173cc1b0b7e7224a23dde733907bf43e359c7220b37dade0486e6f60f2aacabe210b2384d0de57af07306fb2f64fd7d20993d0f661b4db07"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-quota-monitor-1.3.6-windows-arm64.mtpkg",
-          "sha256": "bbbab36baf58d6e1917c9cde8e70965e9842185a1f937e3cd480957580f803b2",
-          "size": 2875001,
-          "signature": "e1d5dc328b20ac851174087fb7235a1671db5a0c085c5d78e82484d6f8d65d33a2dad5dcb2b31e0f6744576abc208e06be0adedbffcd10bc8ad77fe5672efc0a"
+          "sha256": "90d88e7023dc1d874b98742d4687447b432fde2b330200446ad13bb50853902c",
+          "size": 2879358,
+          "signature": "2c0da68a20a1be01e4620fc7600e530a87ecb8d4b702578ee2d03c15d58f7cff8aa49150e792803e5f853093f237bcfb9dc922efc432d6cde13b7fbf35418109"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-quota-monitor-1.3.6-linux-amd64.mtpkg",
-          "sha256": "b6621206868dafb07e5c336eb3d60dcb76c2211a94f29d101ec067e1e95634f6",
-          "size": 3161402,
-          "signature": "5a3b936f85787a5ed80fe6e95c66014545a5b10e849c669eab83bae13f99b0e36c7b8263e7e24eeeef58c818ec9f9c7e09e302b203ebee0cfa59de054252d103"
+          "sha256": "c464aad33a618710b8d70eb571bc5822e3f0b33e489cd5fcc7ae3bd276ae2a20",
+          "size": 3166472,
+          "signature": "c001e49fb8cd512d713c4486b37eaf30f49455b74392256c1e0530f77889d46c29cffb91e9873788572c8e834331b5aa3950e395551f9a59e4af0720276d2b0d"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-quota-monitor-1.3.6-linux-arm64.mtpkg",
-          "sha256": "45d8c2f26b597496dfd75a077f8e7dc50bc8d77019c2ee55b4c677b04113f367",
-          "size": 2833912,
-          "signature": "8c51b44e2d8cbdd95c878690fd0f5e6ad378b8dd17d055c4689b98f54f42ed50ca96d9bdab6c5abec1b812664b3a0046e8a083c69aba170bec9a644158844905"
+          "sha256": "007dc43a19f7a47c21fd15069a6b76e76a4b53825ce8330f70c2ffd6d837ccd0",
+          "size": 2839291,
+          "signature": "11993628e8785e3cc52df2b88115a949077c4d16e9aa51c5e00f3615d1cb545cccd449b38ae47c17a713bde6531516f13933ec045a164f7badd47c162afb6401"
         }
       ]
     },
@@ -1007,44 +1007,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-agent-memory-1.0.0-darwin-arm64.mtpkg",
-          "sha256": "4d221d2cdcde4591229c335e287dd1683ff11b75c94a15033190436337ef3ee1",
-          "size": 1913132,
-          "signature": "e4609ff8241e1c5759d8f06e74607dca01f04f9aba0cc8372431ed4a3f8ac0502173c7bec531a855082e6331d5ebf3fce648fdfefa39a1910688d588c356100c"
+          "sha256": "db2cdc66098119cb4c8446a59b9890bdf811a73125f419a81f7bfb332a2ef7a1",
+          "size": 1918201,
+          "signature": "2fbeeea8e9281a4a1a20817662ed50d05b607bf98f7a919aac096135755b524a64592d3d8883ef228976acfa502c80cb1cb0a2137e0fe50ee9706c403e72330d"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-agent-memory-1.0.0-darwin-amd64.mtpkg",
-          "sha256": "e1fd7ab57290cd4a5caedaedfba2d6118687b2a79a3cd09a1c1bce9d01180e85",
-          "size": 2073493,
-          "signature": "34e4bb913e578e14e9495dba44f4430b895703f86da293816101b8f5506a588dcdad5127f9949b55160652f936edf143d2c5b147b73711c636297f77aec86a09"
+          "sha256": "0f9e6da0626913693c881ad3b043a947fbfc932c8662bb848f69aa2d320edd00",
+          "size": 2078545,
+          "signature": "032826d77abccd95a42e9f03402acfd2c1edac1354f08eac5fd576e774f9202f2615f287eb212963b614c38b05a676c64b43610ef205e6d2eae6de36533e0f0b"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-agent-memory-1.0.0-windows-amd64.mtpkg",
-          "sha256": "677abd841816dbd410b401b541f09d417c8cd4d499703142cb77ed8c43d9ed3f",
-          "size": 2087877,
-          "signature": "35eac9cc9504e6adb7a64cac7080484d4c70a72fdf19a00b308faa5a909289e6156f03506d41737224a17d758dde4689d6239081d6a03a0bb378e4230fb4b108"
+          "sha256": "7b649fd172d44d0b027935cc35968ba22ee23a3d4347f903333091755faa3308",
+          "size": 2091402,
+          "signature": "fb0293924a4be3e60afe88b6499a03374df2e0446a094c59735c95ba3838d1de8942994ac6f6b903efc853639dd6cdcbe08746a6eb51200207434dca61b10f0c"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-agent-memory-1.0.0-windows-arm64.mtpkg",
-          "sha256": "d1beebf0d63006a9e2641dd892c940d038aed8d334db9396b95db5426eb59afd",
-          "size": 1872780,
-          "signature": "fde1edb4006558ad02ba0ea7454756370dc4dcb857fb99908a96a1bf6bbb66612d5c99a79ea942bc064b60b7d2d3e7621aeb961d94f766b7d17dcd762d6f8500"
+          "sha256": "556e5938c72dc203ecfc5dbd217965ae920b11099659b4c427633d466a08736c",
+          "size": 1874622,
+          "signature": "88c0faa4fa3c6c0d5e22d33d6ee6917d353af301ddce022bb96e5506f07ec4cedbdc7a1600d834416c129d3904a2c68f818f9abe9e57ab7c2ca6c4b0fe777000"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-agent-memory-1.0.0-linux-amd64.mtpkg",
-          "sha256": "197cb4340f0b6e94b36488987d2f292b8b5427ce4491e54df5127243dd61a0a0",
-          "size": 2033164,
-          "signature": "3ad9a596eef11af571e7dd72722bfde19547e3df615bff412926f9dad4249a9e511681c5642c40a884da87b2409497b31f0780bdc21fd64a260c0e5f4d4b5805"
+          "sha256": "7e37e22c7d7e60dbdd98a49ae3fed1c2a0f27e91a3a02aba62eeadb59a056d34",
+          "size": 2036860,
+          "signature": "d4e5228432f682c8bb0f9f3f08740bc2fecc34284ed289e57df966d66ab1d5fe30c42b400152f3f93d03655c7aa1936a1bbf525321f619c517ae380900bced0d"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-agent-memory-1.0.0-linux-arm64.mtpkg",
-          "sha256": "e4bf75bfbcdf0e6226db13fd15b22e5c08377e4cfaa32bc14813e546c12faf4a",
-          "size": 1839329,
-          "signature": "c143f165349f077f30c08a92fa093eb36170dee8c8c6df3f1192ab349faa0166610603a1ddaf04928524861cf45c0a8597db0f70d7d0cf9668901f25c4389a04"
+          "sha256": "e1a1f20e75a273a092960d1a2a7d6955354c102fb1d0def3a7fa8698662e57ac",
+          "size": 1841182,
+          "signature": "54b0a8b1bd41581ca7c1b4a192b60a1448fb6574b5ba58d831edcbc86df367e53c45367b110088501b85acee7368cdeb56c879dfa64592dd1ed1c7fd49c0fe0b"
         }
       ]
     },
@@ -1125,44 +1125,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-branding-1.2.0-darwin-arm64.mtpkg",
-          "sha256": "b6846f4468836114a0c63adba32a49844b745c12c7ec92d5d5a447393d152b1f",
-          "size": 1172183,
-          "signature": "6fbe088bafd95c8db66c7f040347726dd9572d7f9497ba4c42725b1765ded7365185099f5e9d1530b705ca6ae03ce51c48ea6e3f356630fb08c40d8c096e020c"
+          "sha256": "fcd2d470c1ae577f5c6420d7f41ab6962f48f96464dc38a1d469bf9f60e5ce57",
+          "size": 1175183,
+          "signature": "df8d41ed812e36f3ecc277fc2a3840ef3548743136d62921474cb88c6d77214f905017d9499e2aacb42104b09aa7f9910c22be7038cfc38918686067d9d0a806"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-branding-1.2.0-darwin-amd64.mtpkg",
-          "sha256": "ab3cf577c172d23d89de0c0a101c272cf75584e42c7a0bb7042ca411db64baf5",
-          "size": 1272666,
-          "signature": "33733dbeb12ba59d41111a4c4afd1c0c9f36e5f650fecf565b1cf1f63bea54c7cde48de19fc367305a24c1643bf92ef2c7fc4a18e2d1de4ef3e1624698189f09"
+          "sha256": "cb96e5e32399116a402e2edeedbaaebe84b2d2a8473e87b90373b7b0f62ec780",
+          "size": 1274627,
+          "signature": "44d7bd3e67c4a8de1c5c5ffaff486c30094de63fb57c3ba507039ae9979a5e41d6e706b34e310331397a30c6ef52593c8b87c4ea2171652e73639fb750a99600"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-branding-1.2.0-windows-amd64.mtpkg",
-          "sha256": "1796f660e3ad8947ceca321e99d0e6b75409fd63d9c1878cae13d8ac162cb953",
-          "size": 1312328,
-          "signature": "63f2c7321c977d8122c84090ef0004f11e6483c821ded3ec9e89e654e98b66d2f1ebe84dc626eb03d665329542c640a5599f3a90bcf66cc3411da92c5d4a7406"
+          "sha256": "483840b5332f5b663b17692da3ffcfa902958940750de0d086de4eb46856298d",
+          "size": 1314422,
+          "signature": "48c4a87d2fe4c7a3d3f41ec5c3966394ab2e4b0adab2c7887b8500f9fa70837e582248d4fda1246aab9a0b37a78df2a687b17855d7b35c66148899e82c024b05"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-branding-1.2.0-windows-arm64.mtpkg",
-          "sha256": "0d0fc20066acaaf9d65cb03624adb2a48179644eec1213a3b78234917a18ac2b",
-          "size": 1175631,
-          "signature": "0afa40e91e42d11214a90b932267edd4ea7de908f9e47cd56f701e3341bcecf2e15422dcd50545709620762af6c2cd268b5c31452cbe567e3d811dddb6f6730d"
+          "sha256": "6979215e7a5dd96a293c171d7042106a85532507273d2cf66ffdf619443abf69",
+          "size": 1175542,
+          "signature": "c679db0da4330379c1e210689221f60076b8c8c8278d1b37d6290872d2b704b08aad3a05ab62fff348a02205241814d7fac837ab8ff8ecb94e370dc148339e0a"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-branding-1.2.0-linux-amd64.mtpkg",
-          "sha256": "c53a1e37501b6762810eb060266867549ad8cb0acbc444b9afaf0a21dcd610a0",
-          "size": 1253241,
-          "signature": "f70f86e5d73865dec8c9d88f69f92b5381cc028251c49c310b67a066b23a2273939220e779f71ac98855f2af6ef52d96d3bd96094a7dfef85f79425c822dd504"
+          "sha256": "04f08d7fc2a3c676c10bc3771be8f3c18b9dfd44d3e5e98628127f00d6a4ba90",
+          "size": 1254109,
+          "signature": "2c57818993c531654743dc5439291327faf134fe1cc6b0c2a99dda5ca5179746e683a6d5c24f4964ae7634ddc18712f8728bbbb5bf67acf7474ff18329d7ea09"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-branding-1.2.0-linux-arm64.mtpkg",
-          "sha256": "18b5b51117518011cb6ffe904c43448b4d931f80dc91762910edc75ff7eab123",
-          "size": 1131633,
-          "signature": "4b2cb760c50ce46219e4b0b12e70bc6b09cc8665b3d52c23d4f63b60b1537d0de4f02b1d0f17ca0b4efdcd22dc5449abd601d44107a17c5e48dd89ca56bb8608"
+          "sha256": "05ed0aee8c93a79870b4a6264306ee92fa0f9eea2fc5d658fc7e53df0715aa52",
+          "size": 1130946,
+          "signature": "9c0219e8181d9ace65611908d5f6dfa76fb8e753afae9c1883d266e32d4441f7a4cdfac530d73b6b6de3d6c41e6329b92001bd1923e5a7b1d605b5542deff00c"
         }
       ]
     },
@@ -1281,44 +1281,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-cloud-sync-1.0.0-darwin-arm64.mtpkg",
-          "sha256": "119021d94b7c3133c73d1e9a77cdc28bd12b4df1b7cd7ad3117d0882ee50703b",
-          "size": 2730110,
-          "signature": "c288137e49b7741f33850b0e3522ef985518f245e4059e44f7b74b276e4a1c9cfeaf820a5cc2d6b4bc8dca8f1a69b2c3d7ab7c10979f705a62d42f08e4739302"
+          "sha256": "8716e1b4697afba61f10a57ad7c82442b622340154a0424b1747bdeae5ed747a",
+          "size": 2736090,
+          "signature": "cac92e8389154027aa779a67d3df8646bfd6456dec182b38432c8625e77a0057128344a8115b00130f1d828eed29322192c907780c95e7836e3e103e86bade02"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-cloud-sync-1.0.0-darwin-amd64.mtpkg",
-          "sha256": "0ce296d771858356ed5b6e57748df2bb2b57b0648e248fbb4f936d1c5f1a5c53",
-          "size": 2978318,
-          "signature": "8bf58d39927204e75514f86daf5a4c058ee0ec41936f19ee437e8db2b54bfd37a0dcd6fad6f2c843016b9da363861c95fdf1fbacd154782905b4a12bf17a3b04"
+          "sha256": "f26000d9130a2e99bb9d9ddb6a1e72873f00eae658bbece456e2010bc6272628",
+          "size": 2982341,
+          "signature": "1bd6976edd4de7679bcd43f50e9a59232f7ca95c2a44a5d22b90b8e299d7964792bfc27a0ffb15801eb08be9882ac415132b513769ba14b72cdfcb280f1e2404"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-cloud-sync-1.0.0-windows-amd64.mtpkg",
-          "sha256": "a44b78fe6d6abcb70a14c91ef98cfd8e2db685014898f560b8263f167712aaaa",
-          "size": 2998943,
-          "signature": "3a46f79d4bbf7c7baa476ecf1280f4b0add613a5fd89fbec5e22a13b6b8ba6b8a369bbbd76e5423aa37082d6c62fa115e6e0d80b50fb4c998fcecc0e28f9c101"
+          "sha256": "ef23f3975e02939ef2c54456c594b0c35bbcbec02d238532f4a35d23d2471313",
+          "size": 3004782,
+          "signature": "5587218251402a3efceae3953ba0910797865982a096b1a838ed6201baa06e547d48bc878c8a20dc287fa5ed179785ec961245add8078bc1944b9cd0821ab30e"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-cloud-sync-1.0.0-windows-arm64.mtpkg",
-          "sha256": "e6cc4b46e3ad9405d41d5bc668d5ed8d266961c507c2cc03c6ba35f288a454a8",
-          "size": 2668265,
-          "signature": "c0b0ed7b910932054f1da60fd832de71e6345e6205c94f8a98c1fd1a88deb8955d1ee708acc9a3c26ecae31ceef61f1a140a9226f1a20669713372b548cf700c"
+          "sha256": "5ea86d6a861f95147e9d66c84d6db02422c659d35598ccb0734561c2f0acc2c8",
+          "size": 2672884,
+          "signature": "09e752de460f9ed5dd416faa748748be5426bc015fc142a7b09a87495631acd1d9e9f9c0ff27f5c4dd59a4a6de9ef85427711ce72de4abd3fbe455401d2f0d06"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-cloud-sync-1.0.0-linux-amd64.mtpkg",
-          "sha256": "42a54df106281c01f51a4fceed663800a96806d203de9864417e59e4ee0ccc1f",
-          "size": 2930658,
-          "signature": "b432a0817bf58a7e67ec56d4b97b27fc03f6768396d39befdf96a7c53d9c9981d905b93104245732041248e6dbb5dd0bdf065e2aa44e3291ded248c7e4f98a0f"
+          "sha256": "70d6d624eb8a9d9c36aa86f5da72dbf22666f1c63e8526d3f8ff5e2d383db9cf",
+          "size": 2934898,
+          "signature": "52fe5f338a2b5eb6b7afa6e94eb684a09349f75338a7357a3e538674d2d703cdfb0ff62e2162562f7fc9f7fd9d74d6fb832675ab1f2a9af674f7073d96d1d002"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-cloud-sync-1.0.0-linux-arm64.mtpkg",
-          "sha256": "3383fee08ddff54fac6ed0c5f0d37d4eebce313ab17c782c63dbca6d3da29c85",
-          "size": 2631464,
-          "signature": "1a61fe1524df3edd3ffbb789374033b9fd7e49f029cca2383a0bcb860c147dc26f9101c99cc016714dbab886e3db7980bf522ec79007d6f173c377deea115b0e"
+          "sha256": "4f0c9b314d5a110e49a5ea07eb8bd97981b3748637e1c3f0d95f3f23db5fa8b8",
+          "size": 2634869,
+          "signature": "96c8a4dd280d47b0ac72ac9e5b4c18d42f50efb0e2b740b5661292f3b7b1adb596d0ad944a5c1f8b5cf3c8a4937502b4cc067969c7ae91c1786ef4c794bf550b"
         }
       ]
     },
@@ -1452,44 +1452,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-commerce-pay-0.1.0-darwin-arm64.mtpkg",
-          "sha256": "10e1230cefb1c5f11aeba8d003177828edaa2d0e4c9b43c8554870ed1291195a",
-          "size": 1299755,
-          "signature": "cb62a5be543ee0e509d614559f30cbcb0e38704807a90f7e5b89a996c1976ff352d208f2fc741ef6fb26e0c88f2431822f3caaf5865e67e6951e09fb5270b00b"
+          "sha256": "0f9023f02e945b84c1b371a00d5cef525cc549a74ee1b2bc0ec0f9cad1deec42",
+          "size": 1302691,
+          "signature": "45904646c7e6cced4e156e573f21aafa78bfdd1bddcdabe974244ef533c596596442e3ae1a9f47f797c08f0278880f4157f13319b881fe39889489be461be50c"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-commerce-pay-0.1.0-darwin-amd64.mtpkg",
-          "sha256": "64dfd37b0aef7688aaf5c94eebeae01110ceb4874e6b09cedddb2d22d3c8997f",
-          "size": 1412807,
-          "signature": "72429d85bfc8ed914f470c2f2fdd25af0d5f7e9badc74058cd010df24b2346cc4ce22f4a767f5a0d185d81a9939ef42b857db654747adab3d8a0fc21ad870f0a"
+          "sha256": "037e5568f8b9eb1fbc2bc398903e5c78d3f34736252301021a33b35d013ea38c",
+          "size": 1415708,
+          "signature": "f38f1d9165d8a06b73a7c9f5fabd15106aae135c8b6323d115c4527641c60597acc6442b237a1df4efdab1708c9f1468a3bea388dabb50189628f7625b0bdb0e"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-commerce-pay-0.1.0-windows-amd64.mtpkg",
-          "sha256": "e1b7115b380a8209e29fda71f792b6ae2ee3557c8a9203081f636d73ce403cf6",
-          "size": 1427258,
-          "signature": "0cea5e4300570212411040a6c89fa2f99143cf928e0bd6d5987359e0dd5df1dd32afeb563f7de6081e72b22fae42649d344efa483fb4d4bd82e22ab7ca155b0f"
+          "sha256": "77f15e7fdaa6d3d2eebb8efd7a792804259b525621c74f6bb8c9d52f1c16c0b1",
+          "size": 1431170,
+          "signature": "617338e87a97f0d20159d95a4026dcae77471bb9c1d59e1420909a48e056250f5376c9fb4b28ac175a2a86b3f9bf6c94098a467d4e2170d873676d05cbe6cb0e"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-commerce-pay-0.1.0-windows-arm64.mtpkg",
-          "sha256": "cb94540acdc30704b928c3b5aee45cfc7b94f635e3d06e239cfe3936c4013f95",
-          "size": 1275658,
-          "signature": "9f84e85ff0c1a272e419fe99c9c1656ea46017d15ec3c9ccee1028a6231ae343b51a4a6fbe9c6ff0f4a281ce5a3d9867f60d58b8db7a71e0a1759bb1bab88801"
+          "sha256": "7f776890fe14eed825b92331fc6f4ce52dc386f450ca3245103cd7b78bbbe4bf",
+          "size": 1277333,
+          "signature": "08615db8e67ab2099c2c146535d713f6335fe6df6fca976972e2b6b0695cb7b9f9d72de3bb8710ec8686180d18aebcd4765164ff9fea87d3afb46614aa1d630e"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-commerce-pay-0.1.0-linux-amd64.mtpkg",
-          "sha256": "306d4a5b554bbed259e5a82fafc930e0d155a17fc048c9a4008b0204299066b2",
-          "size": 1393115,
-          "signature": "62b99b92d8aaceb584276e1b05d6c569cc7501fa88dae368796953032843954c30c62cacad448fdf6ee27bf40a56aa40f9e681bf2d69418bcd8b50b1243a4c04"
+          "sha256": "30634b02704a2ebabdc5cf0206caa55baf64d4e5ec6ca22bfcefddfbc4fc9a37",
+          "size": 1395601,
+          "signature": "3af0f8c11cd00b48935a54749e969727f7ced0513cf2a7a2b8be85a41f471d9b59785b610490f85bbe7b28f444ee7ae3170ab90b0b777414d146f0b8dcb35702"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-commerce-pay-0.1.0-linux-arm64.mtpkg",
-          "sha256": "1ed05ac1a7b402e2a494faf0b19d6528a791f18cbc4a8d8c5b643bb2b88a9955",
-          "size": 1253850,
-          "signature": "146d37cc186cb784fc9ee6fe6a13143bfba4879542465530bdf0f4e2fa438589e225852ed8bdc015cdc018ecf67c6818410e9b5c4b48b9752efb0e991f45a708"
+          "sha256": "17380976f0925572da556151fd17f3b1b1c509e41bce8887a38cb350d48eb01f",
+          "size": 1255950,
+          "signature": "9636d1c05e7e54744cd6c6133145264fc0097bfca7101e213e207e929740766d1510e91f9fd56469aab228a125116ffa881a6a7c38431a176ddcd6b07d7e0b0a"
         }
       ]
     },
@@ -1639,44 +1639,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-cost-reports-1.0.1-darwin-arm64.mtpkg",
-          "sha256": "f2a47f1031b689a29ec8281e6d0e6e6da9345fb094be14c34f4e14c3f82710d0",
-          "size": 2758276,
-          "signature": "a53199afb31501a1c8061bd746549f554a785526d8c8f0f703712b0976473d7c7410b6dbe661fe9ef3aecc34e54ff7de051f4b6b56dd2e59100f239126b0070c"
+          "sha256": "351449f3458be5051b81f6c1e6cf80b954dce72bc48c81bb8ae3c83f115f22a7",
+          "size": 2764984,
+          "signature": "96d0d271cb2a90024caa8ecc727c1def183d4c81935e029fe39ba217939abb28b8337b746e70731446f48b85017b9a2c60ec58eca658b8d6d921039f3a895300"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-cost-reports-1.0.1-darwin-amd64.mtpkg",
-          "sha256": "8cfc0f789290e490527c1aeb99e26419138cf31c74b02797b91bf4952a0684ee",
-          "size": 3008097,
-          "signature": "1f4d7d5b80bc19d2371e295277fb69991d9034101de40bacd06b5105bd3b907bb7d607eb1355b6948eb8dece514ad04d6bfcd06471f767d29ddb8a38fb55c008"
+          "sha256": "890c9a3c9d8642a447abe81a4328af6ead89a52ecb624f3722fceabfe84c3d1a",
+          "size": 3012893,
+          "signature": "2143673d4ae439a3955d0efe0cb4a41f5a85b3092a420e44c26fe64c3395b12940949bc1ea715985727bcdfdaad8643bd2eec01d8ab02f149e49bdbaeb98cd03"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-cost-reports-1.0.1-windows-amd64.mtpkg",
-          "sha256": "c6e2a355f52e10cca60df4f4a41037dc49c7ff8d598dd044307ebd141fbec5dc",
-          "size": 3029051,
-          "signature": "fe2cf3f03e0919bce736c4c40de30cffa986f427e331c1fe346676b302d09e0f7fddbffbb947421069c94ae3a42a427e42d10d73a7af62c1db6922ab98d73d05"
+          "sha256": "b81cd6f2503ff11cb3b6d1209a7a21d3a266d4620fdc7b5184a0b7881c264e4a",
+          "size": 3033909,
+          "signature": "cc34d009069eb44385402738e720cce311ecd4d4a32794a8c5faa3483fff55db442c614d26ffa0398d811d79301bfafeeebfb9c22d04f34afc4558ba8dcabd08"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-cost-reports-1.0.1-windows-arm64.mtpkg",
-          "sha256": "6374c49887fe43d1697f118d0aa2ab4a6d2b8d2b7de95c424b2e9951757a0864",
-          "size": 2694640,
-          "signature": "b3ee38d2d1c2687ed8936d2cc17efd58147a6289044551b3a74b0c59e1129f1b0c01669174e1bc7d69aeb70787e87d4ce41bc3e8ee37dcf878d4720468f1b20a"
+          "sha256": "2942b37d5840e2b914e0a8a310d8d6eaa43ff5eed6f02e9435abc2baf39ce6fc",
+          "size": 2698352,
+          "signature": "826579f4d5f03482085e3851c67b4a5104a792477475fd1d57da5773d275c7e725c3f501223a87deb5c61229d43d207d8895d8070482ed920ecbd1217e5a2e04"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-cost-reports-1.0.1-linux-amd64.mtpkg",
-          "sha256": "4f7561d8737fa5f51b5036087345414693e97ac8b8db0b8e762a810582ab4d13",
-          "size": 2960451,
-          "signature": "34d3585bbc4401d01f93154318b671db362d6f7edff3ec604eed2c6ac5c6d9b7e6041021ab761e10afd9a34784891369cdc8d165e0280a7a314df1acd0381c01"
+          "sha256": "5844c5a1a050b75dde588fcfb58c67fb36e1c565b1b3edeff3fe1f94f049f8f8",
+          "size": 2964957,
+          "signature": "d27f2927dd0abcbfb9740227b522c3b82572a6d03454176ea6977f373f6cb3bbc7d15bc7c0d26b2fa153db28f4d1e00e167df9e94bec82fba4b2d340640c9a00"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-cost-reports-1.0.1-linux-arm64.mtpkg",
-          "sha256": "897822c989a0209ee54d75cfb09fed78fd6b955e7396ea55456994da5c49dcdf",
-          "size": 2658555,
-          "signature": "bb0c2ddc39f8eb2cdb5f5061785e6d10957d253ba69884098b7bd3f665780f6dd410d7b51d5b9fd7df85518763022f38ec4d144b6658812bd854d5c17d9aa10d"
+          "sha256": "1c7c9e9aef12e578fa184c4cf8b4d6a14be94d8b02f535fa962b846554933297",
+          "size": 2662228,
+          "signature": "cc1c3e84c282b0ba5ab81ed43846a83211d89599e62cb121ccee2bb5fb42e0bbe71a9e3ddc9b5dbc9ea2d02edd903b48dd2292f31f71eaf1ee4b07f2cf1b1308"
         }
       ]
     },
@@ -1777,44 +1777,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-intent-router-1.0.1-darwin-arm64.mtpkg",
-          "sha256": "1b204ce76c2b8c91950255534ea5e3e4f2f55396c37a3f0761d56103eeee5c05",
-          "size": 2712061,
-          "signature": "5c2998bc8d78c5e3178268f701004b8551cb867ed46dd21c401a2d84e4aed6e6ba5605bf73d7bdff5edf75d07ae0379dd465b237a1b072bf49f7ab1c8956b200"
+          "sha256": "90723ceb20043919f8b54c503dcec8d3299af4af57f019c20dac46a9c4ce9461",
+          "size": 2718035,
+          "signature": "478bab0de2855f2c87b07fb8466428440e7e1e785ea0f859ce3573ccd33728bd95203758ff3c3d317d20d981e51ecad245ad068c7fcc01e9ee39ed4980e7a80f"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-intent-router-1.0.1-darwin-amd64.mtpkg",
-          "sha256": "5f926fb63de65734ce4c66ab4e3b7b3cb8a7fedf965a67a3c760c0c88ae5526f",
-          "size": 2957603,
-          "signature": "f88fe0c99033ce85bac5732410937e240f89b6c4ffd815bd565eafbfabe2198f1a569be6d942e95cfe7830f16ab55d408f091cb6f16ea66b084ce99ba6775f0c"
+          "sha256": "49698bf1816ec145b4fb07398e6326e23ca1a4ba3cc9df3e236c7f46878d2d0d",
+          "size": 2963710,
+          "signature": "311e2f51c28126d9f8ad71e76719252e8b8034c2c308da815ec43ca34c8529387cf6dda05096f2eac17908e4a9e93d40643030a518b288d52a0e30c1e8931903"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-intent-router-1.0.1-windows-amd64.mtpkg",
-          "sha256": "0ed234d6d6ecf025e16eff65b1147765679a8a8d1e0e55e688cade50f6b9b3af",
-          "size": 2978868,
-          "signature": "eb261046846d91d4a9dd5e629fc2fec34fb9bb7de1f82ed26efffa0bb702d8c2e5e5e13932ddad7d706559dbf327f3784f5ff959f4b73a115372ffce70847703"
+          "sha256": "353084de7a6b5b4c3b9f6934afb3fa0437d8c0400e79744568569ebddc9b9303",
+          "size": 2984180,
+          "signature": "cef7ddad9b8f670608f73e377e64e2641f9fead5b98e203ce22d6f8a8e36e904abe97326a7cf9718bf889ac5af70ea019ea647189084612f73ae36cc3253fd03"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-intent-router-1.0.1-windows-arm64.mtpkg",
-          "sha256": "1d97f217a310605651a74233b6bccf50e20016b0fc651987ffe56f9898afd4fd",
-          "size": 2652414,
-          "signature": "1f351c00c1b0f2638a8e34cd2945c53b6b20e939bc8b295a675f5a207ad3042295e9bebfc772544411f16e9ec4d99a7be8681fc93ee3531fb069d3daeee75f09"
+          "sha256": "2613896d4eda2f4ca8fbc06dc04246ff1f58367e24cd63018a95b3e60970f33c",
+          "size": 2654990,
+          "signature": "0eefe69c607017daddf617bc8ea45c023bf6e7880468957b4370ab18dd5737048e18091326344218780089a88d480defbaa92108a412988fde201d0822d06f0a"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-intent-router-1.0.1-linux-amd64.mtpkg",
-          "sha256": "b0f8553bfbf08a90bb947e0b7aee48cf1d6beb1faf57432830c38ca7d5866926",
-          "size": 2910681,
-          "signature": "d570c688eb517ebdf78e201ff4419c22eb264c134b5a4919f87e83c8b0ecb3f0f46761bd77029b8fd13640ef6e6016d1408aae29cd2ad72dd424d9cf92c7d904"
+          "sha256": "372714be81c471765c0ae799dd502aedff7fbd28dda009e5a7936cfeac2b1286",
+          "size": 2913971,
+          "signature": "1562a2e069833233db2281798a11b5ad4dcdae1e74f348cc6d3e847e554f00946afe9b1daaceb5bbc65e15873bcc3959c748ca9e869757709e208f82021acb00"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-intent-router-1.0.1-linux-arm64.mtpkg",
-          "sha256": "91e96ec07f76481a944fff4c8ac41a40edf1562b0c81d741290744d440005e25",
-          "size": 2613324,
-          "signature": "612dfd2d725647f7076c60ec02b8fe33865ac9a453a929e449fa0f61e044435641de7ed84864b0184c94488da87d4abe8e10e442e4c4adb98a870d351418340b"
+          "sha256": "448ba828277be21e38a7e1bc022e73f7e54a2f0a0377d66c7eb823417b3ca4c8",
+          "size": 2619566,
+          "signature": "eb461be95ed9e7f80bbea440ff7bb8bcabe5ae9aeb7b27d9f64e9f4eb88ef8a545c26ec018f71a929701b55e065b127fb0f47144347426772c8fa1d16637e503"
         }
       ]
     },
@@ -1906,44 +1906,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-mail-notify-1.0.0-darwin-arm64.mtpkg",
-          "sha256": "67b98c7b77b30c6f6bf4fddf59ab86fab485f9dada51dea3ff0023f87e848a3b",
-          "size": 2939489,
-          "signature": "da34f6bb6d38d26ce871a029807f62aa39a8a7549ffa771609b55ca33f2d5942fe3bf87a8af6d4eb92af4d25ea2017740265f219af01765317cf2939e47ffa0b"
+          "sha256": "8df885a2bed5b25d42ce7d46fcbc260ff4a4a136ef00180a3d569071ea57cf0c",
+          "size": 2946834,
+          "signature": "e696bd032de1995ce37c391388bc70cdec7154a295badff03aefe2db8b8d860cb7a06de8607c65f7f3eac377e4caf111b214142434d0e91150d4093e17b2220a"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-mail-notify-1.0.0-darwin-amd64.mtpkg",
-          "sha256": "ad01476fec8d0cefeff972dc9970742edf2b871824e12e0c9c9ff51288fb71c6",
-          "size": 3205544,
-          "signature": "96a03985d8f10d87b5f83ad20cb1dc4b266029c8a08450028b75f4fc5a7fbd86a860b53d203fe94992ce740207402446cb0357b3fd795a7b027ea7748596240b"
+          "sha256": "0af79455960945a13c779bef92af8249aa33f2b3fd127585e3fb26056797f0db",
+          "size": 3210648,
+          "signature": "92f70c089994fdb8bdb258c1fa4f431a7ab2512e3b37ba1d540494aa1768b9d13049692582be04ecca276def3791b8551d73d53d58a30a6ddea594b91075070f"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-mail-notify-1.0.0-windows-amd64.mtpkg",
-          "sha256": "8b08417442700a84a75abc4823af1a1eb60fb0250e9424ff4e33a0b155881539",
-          "size": 3223425,
-          "signature": "d7eb18d831bf93dac1d8ee07ff6388f8f420c1b29658c2919f2d9dd5befdc6cbd2e9b13431e4661c34e7e9f73950a6da946a659db7067ebb748af3142b0dfd00"
+          "sha256": "57fc8ad3652c96e82ec10bcae37da22b8250c0ea35ffbe5bd1db242319b5d1d9",
+          "size": 3228323,
+          "signature": "6e74e88d2aed07b6515adf631780b4d68e92a2732609e1075c0a758cf75c12e03ca6d06de19ff5d84653c013096922822912c92d48d42e2c9e5749a12b389e00"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-mail-notify-1.0.0-windows-arm64.mtpkg",
-          "sha256": "a72a7a016aca12ff1959ae24ef9d59533b0954825c8a2de744b1591f6ef49e15",
-          "size": 2872052,
-          "signature": "a637962cffbf534db8bb65509012c3b65bdf37ed49533850cb12cdfcb0717d9e3c8caf313fd5331dc582ae118107a4e60d062e4bf2930704a4c35818c8dc9702"
+          "sha256": "77f686074ae4c3b081ef2981b27c6e86cd9aea2aba7d328cc1488d4e40cc4667",
+          "size": 2877901,
+          "signature": "536a1915c9bcfa5ffa746281995e6659a3c96c6cea8d426b952ea95cdc7765bc1dff85cf570db0135dd0e31ee493fc2afa0e8c0c538d57006c833cb5be60a700"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-mail-notify-1.0.0-linux-amd64.mtpkg",
-          "sha256": "5d839a2c3728467f7052befb3298acdb15065e45074b150b74df8b77f1e87fac",
-          "size": 3150705,
-          "signature": "df22b4b1af7626d00a74f8f877241fe59fc0443f12d12c10dabcd2d065bb1eea99b761e7c62ab479fda61f4adfa3b96b15cfef9a228705cba1516523566cf205"
+          "sha256": "2d95d8aec7a5bf33410d29af63e478c9cdca8e035244c3130ae077510eb6330b",
+          "size": 3155288,
+          "signature": "8a54ed8b2648253eab97dcb9aeb0fd15bc7ffdf5a9c32a9b10cc30568169c9c97353e78555184d73bff52e56e4fb94cd2772d80707ea2c0c4d573cb70b66ce0b"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-mail-notify-1.0.0-linux-arm64.mtpkg",
-          "sha256": "b14b148c71c1dd40699bddf096f0f635faff33c10a728239e91ee9f218aeb048",
-          "size": 2830223,
-          "signature": "711ed7c6aa8c274631a7e07ac418de423b39c56fcf5369822a29926d613820b2d990a7d1be936cd93cc52208526427fcc3b7e153c836d23971c56f09d578230c"
+          "sha256": "e0ecb56a7ad111b1b556b7488a3a8c11cb5267856e40195dcac5527a80fff3d3",
+          "size": 2838103,
+          "signature": "192c9669deb4e0ca6ef10644a424b488400b8329050557168020173b593db1ceaa49499b222696fa77ab0a3f37e4817accac88cf967901b069e87491f7643d04"
         }
       ]
     },
@@ -2007,44 +2007,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-mcp-hub-1.0.0-darwin-arm64.mtpkg",
-          "sha256": "0807cee90ad755594bc4f97006eade1f0c2db607da0124f47372fac9897f66dc",
-          "size": 2740308,
-          "signature": "b7b7e7d1253207eb8592e2d094e52613c7b0de2fa77940e74401d951cbe324c3f9ced0e5dd731809c070fe64bfb3b542ab1545e6ea550cb22ffe6b681dfd530e"
+          "sha256": "09e3dd52edf339b43d1eac753d0e535d6efd0a77ddb6d31fd87abe5ccce5e1e9",
+          "size": 2744832,
+          "signature": "c63db5893ba054343ac690374f2fd6da59a7fd5c2233ca9eeb6acc3d02c03aae590583b4369613ac2281cad98d5b243d7b2db114b27112be9a4e39476f8eb30a"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-mcp-hub-1.0.0-darwin-amd64.mtpkg",
-          "sha256": "ede32b068bedad0ac4249b86f52b76d8edb6a0f91fbe48c96d83210eb3fd3050",
-          "size": 2985046,
-          "signature": "7cbde8df80d0ceab6460b177c9e2a5e7f57b593314c4b8d1d34c83f43713c1c960690cf1ab8747995e1a4a008cec7100d5d3142c4af657a182efffc22e3fb90d"
+          "sha256": "9ef9dc6aa04413b18ba3e522da40f5ad53d27b119726db80e1aa7d346d524a98",
+          "size": 2992889,
+          "signature": "920f6cb5ff08c44a0a2fbbb370c3463851a94d7a638089cd15ce0e9d6c55d308aea9e7d13732d079a51dfb068b2b2131e873daa8c1a044855e75e79dfd3ba503"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-mcp-hub-1.0.0-windows-amd64.mtpkg",
-          "sha256": "8500b77b23130ac3f1ad2178fd02784215a2d20df217a3e635a78724140a8ef9",
-          "size": 3010590,
-          "signature": "ce09ea96e79d5b2b72b81bf578db3ca627821df583e067d9364115900eafd5cbd0e347b83027172e60ba5e9a9ba94b7af74a7fbd72caa73c5f7b4032f40ceb03"
+          "sha256": "345cc242cf29b5799a78a20e522d73cd9d79b69af896a2b5709643da14aa4dd8",
+          "size": 3015210,
+          "signature": "4e4037d5fc5751e232d4af633794d60db0a548e95a672112c6793324b9f2dfe73726c518bb735c80e06e3de9c9e9438c40e61f05454294089104b8eb21ff6406"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-mcp-hub-1.0.0-windows-arm64.mtpkg",
-          "sha256": "8b77df65cde8c1e391518d8eda34b8234b22c3ec61f6a066918c39d35c2f076b",
-          "size": 2680207,
-          "signature": "6d9de77b1541829b84460bc071348e8185f390f5f09894c1c86ef86db7f52bb5306ed4a17a069f3fd2aa4b6dd8c420242b0ef5a52c5411ff54c6460d250cb60c"
+          "sha256": "67dd3889a8ad85ee5ce18fc5451bb517188adb9b69bd3d73eef06e97614f3b26",
+          "size": 2682848,
+          "signature": "1612611dae93c3d63fdbe7139efefdde1f434e773a4f3b333936998818cc229487fc5f09e4bb4ff480cd1267d3d3da8166e036f8d063b6209d297e655c36870b"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-mcp-hub-1.0.0-linux-amd64.mtpkg",
-          "sha256": "7406571063f0a02ba719b150f0f01b83a221846c1621edce27d89fc531c17a67",
-          "size": 2937792,
-          "signature": "710db8323ae668483b98b1583a77ddcffb2fe481027a7e1cddf40cd0c95285a4009ab5afaf5459b5ff83aa24c80ea3219365de49c7e1928b2034dbd6658e100b"
+          "sha256": "626c752ace80e04d6dc2e7d5e7ebe6b7293ab35d19ddf8d171ac77840790f9a5",
+          "size": 2943867,
+          "signature": "f8f91e9d64b8d6e9a084f1e54eb7ec361e97d5b9599f8b32ee6f0b2df899a0a71b42196e98d90d5e8b711c13ea4f32ceb882fe66a64b9a1a70fabc15cc78cd0e"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-mcp-hub-1.0.0-linux-arm64.mtpkg",
-          "sha256": "af3fefa6aa409ada0819ed924ea4a9928dc5fd7fce92dff44beaa4388e0b7117",
-          "size": 2640152,
-          "signature": "96db2e9bebf6e390a9ad5e9437d0f387876a95417993620ed5f788304d0dc4fa2bef50380bb4c5da6123d828edd832ba058f2987af135957f052be70955c8b02"
+          "sha256": "89999718f385cf786663457367edff4c8c74639c9cc1c9a00d2e7b549ed30ccd",
+          "size": 2644397,
+          "signature": "80233a2c35a6310a895e099e18dc3ce09278aed7d948ca4e3b4dda6f8383682a1fb07710f34d1d5dda4a499531cfd750aef0fb6ca89dcf9eb5d1eabcd31fe804"
         }
       ]
     },
@@ -2115,44 +2115,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-media-studio-1.0.0-darwin-arm64.mtpkg",
-          "sha256": "50ac18275af011b0804c3aede606da23a03923c0e577711a0c63d0d68b299bb9",
-          "size": 2701352,
-          "signature": "934479284a3a2281546aa1e7911d02e74d7c0a1465e27de777c2ca4134dd4875843d163e99795f4482b63dcf3245adadfd041b0cbf5f5f251859ce01a011890a"
+          "sha256": "92d88d1b4265b647dcd3e8fb641189f6d0288e15f42bc883e6c17d4f0ba4742c",
+          "size": 2706670,
+          "signature": "0c3443afe7f1c02c770428c256cc4a646bdf959944524a8bbb5ad7d518ef425195d4a1689f86ccb1c11a9dfc9726ef9ba5075495bacdf7ebaa11f01d9a88b60b"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-media-studio-1.0.0-darwin-amd64.mtpkg",
-          "sha256": "cde58a59e2f420468ef6515d04604ec7e8b2a2b7f225a68a377eabf89ed6d1bd",
-          "size": 2944959,
-          "signature": "d3c42dc96943e5152ee843a9c37dd9f46f752f02214c62b99db091998eaac225180d05f4de476e543f6aeb756dfcf0fd45036f4b96be47542cfaf2d8cd0c4403"
+          "sha256": "3e7c680674b26821cd3f6b9225aa43ca41f08aaeef795a87179e37571cd98012",
+          "size": 2950879,
+          "signature": "016f23be05c2c6e82fe3c721e94b43215cd4972e886b28560f0f44836b09af33f22594e3a199980cf1eb9cf6172b208e4c5682fb57e50704d79073848ee05a00"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-media-studio-1.0.0-windows-amd64.mtpkg",
-          "sha256": "8579872eadd42a22f32f0c01699a36aefc5a85c2fbf6701f16b78eb9a5fb4faf",
-          "size": 2965703,
-          "signature": "a076cc2a036bc85251002fbb959c79ee5b73e75fad5ea6832b708cf0e02876267d1ec822852229ebe0a3238ecff7b1d6624c62a7fe65cbcc89141b1f49bc380e"
+          "sha256": "8fb79066b88d48422a664bae4c0f5c5ca742d98ee34f91e3d22f4b383b3726c7",
+          "size": 2973012,
+          "signature": "caea58f49b224a02df556820c99ce336f1d328199b993b04dddb01cc08c0b4170599867b52c70c3fba57791e99c0f5cff4c0bde4003b0b8da49561e787b7b50d"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-media-studio-1.0.0-windows-arm64.mtpkg",
-          "sha256": "0b0bc7348a9ac9983de35167c0866bd38d574490bbfe023c802ba5edb8fdec9b",
-          "size": 2641079,
-          "signature": "9ed7409e61ef94b80df5151f7b7b2f357fde70e511d740578a32b85f047a8b84664186f76430c45ef9e0039684d826983daf128bd41480294a84d7437e5ea907"
+          "sha256": "4e73642ea0d1729ad23b292519966bff4fb3577ef978e43c91494a41525275ba",
+          "size": 2646186,
+          "signature": "15347de2a38dc084cb370b8cdf2f9cfad762e9d96cddebac712b55bf8107b5522f02b23e34f209ceb2e5bae62c5044d8c6f3824716118d65680db8d358386909"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-media-studio-1.0.0-linux-amd64.mtpkg",
-          "sha256": "464ef3ac9a402debb90115c44f806eeb849a72225777d8f97805c1d69d53c365",
-          "size": 2897518,
-          "signature": "e8b5c45f3f87e64fe5d0bc0158f3e7dc9c6f6247d6121151bd9a7757adf9ec1a0c7dd2fb51136d6934d3bc9741684fee6d52d9f01cd52cae05aaf41dc1e3bb0e"
+          "sha256": "631545579c92f14a66b6e8efe1df4c30f008053360e1342a33f1b199c068dba7",
+          "size": 2901882,
+          "signature": "189a509f2f6124bd593350760392b942ac159449c1278cf5b1fea45293071fc25fb4ddd318b3f576221acfe6d59fba5a7a5f034a1d0b8e3b1cb0092f800dbb0e"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-media-studio-1.0.0-linux-arm64.mtpkg",
-          "sha256": "a299ffe5696212de42f76c98f2709984ad9bef4f7ffb8eacebf956ab08c6ab18",
-          "size": 2603353,
-          "signature": "566956b2f6e50e665ca7f9466aa6ade05d12a451db43fbd6770722fe44421aff4082067f2805a585c15e3210dd70f011351896d4208033116702965933b1fd07"
+          "sha256": "6d39b7cbcf884f851c6a07b40360630065068cab7e429832bd9bb2490a913e06",
+          "size": 2607477,
+          "signature": "f5d9c46ff8c410e94cd9b34100156af72c6f5ded239c230201feb65a56bdf638a7bf272bfdb7998f4ff1b15e5b4d2dff7531fbbc506942c91c96143b2f728b0c"
         }
       ]
     },
@@ -2251,44 +2251,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-model-benchmark-1.0.1-darwin-arm64.mtpkg",
-          "sha256": "a9a138cfdccf0c1972f299ef4dd0a870368df9431401692d00a9cbf68988ef90",
-          "size": 2728076,
-          "signature": "d77fa332d217334694ec42cf7044294d01ca6e1e3799915c3b4f16ff8af6b0f7957cfd5a0b9850bb09f3586b7adaa6166a4f114f36abd00e5c1c5103ffba2209"
+          "sha256": "b5232afac650c4c7cdf4f41efd015d897bb483e97c5fce296a00934f53efb7dd",
+          "size": 2731554,
+          "signature": "490d504f907a7abcc03430bb4913ca774289343170e316110ee0d3cb61f2830f486f52c7160b39d8acca7f844e5889ae0c86fd893b482b5b56eb13c7d0cd3700"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-model-benchmark-1.0.1-darwin-amd64.mtpkg",
-          "sha256": "30a550c1e1862f237d820b7d736f2614ec83e7983e1638a9032836e521943040",
-          "size": 2974551,
-          "signature": "a42b641f9b470efd06ddc97f6dacb056b742d940c0db690d20b6d9d8141664a7e9bf03792a7b0c8b0a7e983f9041ecb0f6df54546e3e6a59bbf0718b31b8eb09"
+          "sha256": "fc59302d4086d1fbcab54d79f2ebcf442f85f44ffd06059c9c54aa753900d0d7",
+          "size": 2978520,
+          "signature": "01af035e7de09d341474fe53b2af63cc1743d2f80dd2e9a199e4572391f0a57fb62d708a88ce31af521a7f1f3396a505bd8469fd98f59fd8962078a66742b70a"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-model-benchmark-1.0.1-windows-amd64.mtpkg",
-          "sha256": "ab325ff319751af28aceaee7e91eaabc5eeef99a86e8a93cc260a5fefebeee6a",
-          "size": 2996889,
-          "signature": "b32833da447cee30fb1a673852aa376ed6110a513223da8c7e3a8b09476d927762673f76c0bba44e35393ef4f2432a503613a37648a35bbd84952045ae866a0d"
+          "sha256": "e2db0c7579bb57696fae9cb04fca66825e1bf09bb3ed6cce0dab12230590160d",
+          "size": 3001867,
+          "signature": "525d38760e47ea7c896ed5fe9b1039d8a68128150c0807e6473e8ffbd9f0458daef66799eda09f7146a9865763549e56f47bef984f8da2ccf958cd86a7f02600"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-model-benchmark-1.0.1-windows-arm64.mtpkg",
-          "sha256": "936a55f62da4e12df3537efed0f99a82cdd7beffd405a592c836654a821a875e",
-          "size": 2666631,
-          "signature": "cc3cc4854f4c31ca1a8d83a7504eecf3bf8b7be6de79672d7a0f89817efe804e2179746a383e9bd1efcec3df4df65acc250ea37f95775457d9b346b7b4dad70f"
+          "sha256": "43659420e28ba19715f5169f2189dcd4b9e27bfb7d3b0480b5795f4734179d1d",
+          "size": 2670693,
+          "signature": "bc2424c88c5da1e2e1efe4b5eefdc5336fa76f9b1f2fe7225eff6af179df4693380ab50fd9b0723ec0a25590f6f197eaa7d594d0ea0e0f56fe71e29042876709"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-model-benchmark-1.0.1-linux-amd64.mtpkg",
-          "sha256": "2be7269f0eccb887ccb7086503796b116a45c3fcdebf98a5beb7520e640c17bb",
-          "size": 2924657,
-          "signature": "5ea0129efbc958bb8981c2603fccffbec4d56ec9828aeeb6a1cc0d946ffed1854f24eb0b69c22cb2a50b0d241a51a1b76052ab6b4bc3c6ab365f25873e247d0c"
+          "sha256": "504dca2734039f164930cd24040c1b7cde33e777558aec3feb49634d6e7da314",
+          "size": 2930880,
+          "signature": "d7b1ccfca890fee041df5fbcc82cd8380455022f0c085b3ded07a32a42777edc9d3969b494a4381f6cb8782668cefd5a6749a64e41abbfc486bc25910036770a"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-model-benchmark-1.0.1-linux-arm64.mtpkg",
-          "sha256": "c2a72a47ef443ff12674338a3597480700cf25e8216b69ce74b12c4b3c5a9cf7",
-          "size": 2627924,
-          "signature": "382ebaeb98ef108bcc8352515f63deea853a541235b614fcb8d07c32013228a9b541adce829c4f5f69679dd1ff713b761ba32ec9b940f9e1ac0cd67830fbf20b"
+          "sha256": "246aebdd262f2d1ed88c9301dcabaf5a94ddbcab259e2afffb8a834d1b0d809f",
+          "size": 2632298,
+          "signature": "cdeac3486adefa29cefd88ff7aa404964d49185c8b597e3c64e8ae56feef32a1e6917fd467b18e10a2e0cf677131cdd01032f77d3f63dec94a9945bedaa0a501"
         }
       ]
     },
@@ -2414,44 +2414,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-moderation-1.1.0-darwin-arm64.mtpkg",
-          "sha256": "44b938bd3f431391f95d4a808026d99b35bd41c706e23470fd1119293341ee5d",
-          "size": 1907997,
-          "signature": "e91a40d106d616dee4e2dfb6373aef6154aecbe8dca4d0c58aac22bb331ee962a234228159e6f790f615a17a32cf28dd8fed61b9558f8809d9187ed59d8fd20e"
+          "sha256": "2478fdd143fd2dd4ec86fbbe0a548afc17a5ba4d734150d5b463090f7352a066",
+          "size": 1909357,
+          "signature": "c13874fc78dd18fef1134b84175bf30b7fdcf3719f27b72e2895c8e57eff8df8000c9bc0980ff64225a0b1e59261411e8ea8c56720b2398f7cd711af6deaec01"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-moderation-1.1.0-darwin-amd64.mtpkg",
-          "sha256": "4b232f27a5d5b1b715b4cb01202b8841b17e1c032a8d64fa0038ce5535ea4c22",
-          "size": 2066745,
-          "signature": "624bffb41e4d39ea31734b579487e01ef162286a271bc013ddbffbfad835573c993349a070cadc6fe0e441fa026d10d9eeba745b87c8da4577a25881ae7c7d01"
+          "sha256": "4e7be6d0510cf062afd7825e403c49d572bc4b3efa348e1b5ff197e4f1b8a1eb",
+          "size": 2068853,
+          "signature": "c49dd08de318f6fe241d7bb74396bbc61f3f17f5dbc64fdc325acfce19ff0e7f83b4c61b9f9f76762e50b3ba828186b12db14e4ef39f6f46f551f0f41069870c"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-moderation-1.1.0-windows-amd64.mtpkg",
-          "sha256": "f93a62ebbdf92c2359054c0efe02ef9e10675eea8d676ba094513e784e2569d2",
-          "size": 2076898,
-          "signature": "1c92c2aad2d12c22d6f179be680ff261de8f80de040261d432115e88475ae3f306983fc96e5356d5b896357c70dc1b9a05cdfae18673a0fdfdbbec45834ecc0f"
+          "sha256": "3fc6c8668b4e2bb98c59a93faceae3187f0eb7fd2b52e80e336051a466e895ee",
+          "size": 2081391,
+          "signature": "3d87f417dca9b1c8aabe042dc49e3d426871d265fafc0153082ba8e57afdcc8dc6f017c52d3708421196bf8c53f75e569aa14cee53fee761599c99b7061c1909"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-moderation-1.1.0-windows-arm64.mtpkg",
-          "sha256": "8208870f7b245bf0b8e2f63ca24e0b4c825f6dc98e6a69b3f463fc748b468ace",
-          "size": 1864244,
-          "signature": "a2c4da803224c507cedb0e434b995e3177d55a10d4871021baed8dbead50957968a0b8f01d49c11b456baa6a57c4444128e38631ce75d1d54b5a355f6a61270f"
+          "sha256": "679bcbab4dd66f44bc235e57138c5f03beadec579c7ea27105778d75d4a47ad6",
+          "size": 1866619,
+          "signature": "1b4095d4074950d4f59f19590dc130426f384ce7c2c2ee335e34b2a9ad659457cb44b16c9759aaf06a2b3cfdf78505c22c503f3751af58db4bb8d72380710209"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-moderation-1.1.0-linux-amd64.mtpkg",
-          "sha256": "931b1de237a3556b0230d08d1f587a4ec8863282fe9ed10c198f8dbd4b500598",
-          "size": 2025726,
-          "signature": "324603c7b3e73db67fa717928bdd7489157c3a64733c5950355a150dcdb1546d50d1d501846cc06faa4d355fd62427728a8324bc860bda9d004e202f03970c0d"
+          "sha256": "054940dd59b10f490f66327504917ad998ea4c668c3d480a01b7d5a195ed7e05",
+          "size": 2028324,
+          "signature": "6b8bf276073375a590a5ac17030dc53d42f5c379d5baa536737728a60d2c28720a919b9f382f41994a69998c6a2da003f2f807d25467a3d918f460ee2651d202"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-moderation-1.1.0-linux-arm64.mtpkg",
-          "sha256": "5cc77ddcb30eedef4f4731dd5c1024a4c38d78e0ed526a268f39e8f93f7572ec",
-          "size": 1831386,
-          "signature": "77bf473c7090800491633545f6562ff402f65eab433dc8fea9cbc3011bf222d1260eb698f3b6e4b901b6b5288595428c2e15d4611bc32dc01a02e12cc5f8980d"
+          "sha256": "401affdfb88eb398ef277c93e2f58e3c6ba206bd8bdaeff173493ef0ab1ba6fa",
+          "size": 1834788,
+          "signature": "b73c49e0432afed6166fac3f2387f02aa268be4b584d50fb3609c2a7195f1b221f3bb41201738ed9efe3abc09edf5ac269c27ce4b6706a9ebb907537dd06f60c"
         }
       ]
     },
@@ -2540,44 +2540,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-notify-bots-1.0.0-darwin-arm64.mtpkg",
-          "sha256": "cd2f95333d92e26fcc302d7dc6b9b4b19b6bdc476aa8d0e493ea651d792f88e2",
-          "size": 2705287,
-          "signature": "fa5587995be9127a2c049b747e857d69e0127e850bf3e695cfa201f81117d5f375431a500bfd799e2936a58bddde677c676419b2e30bd99243dacbc754fc9c04"
+          "sha256": "fb2dff7ea7560e3a89311715b15298f567e1bd538da03fe4972a7e339f7c0f95",
+          "size": 2711631,
+          "signature": "2692a0bd5218142d27d3febc862d633a17b13400ab1a2f062ecf4813aba9966b9378f171e6f7de74c9f338b136d712b24048ec76a60ba31f0da411a096de0b0b"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-notify-bots-1.0.0-darwin-amd64.mtpkg",
-          "sha256": "dc12d8a7f6dbe1015937a94f666784f7f6de7e05f5f13ecccb45af3a93348b24",
-          "size": 2951844,
-          "signature": "dc893f30b20163fe6add83ef1aea413c9a8824a689c3fff74c8c870e79ac1c8ec52d6def6b06dbb94fd59e5584e711e7da18572c48a1578b5547ed2c8ab34e08"
+          "sha256": "fdf489e5be188fd71f19557cf744f924cf4d6cf271fed26f55fa290fa18fd403",
+          "size": 2957830,
+          "signature": "2140acd5472063a9ebad2868f39959cb6a9026e3f33914e74c804228b9fbe5afa3ad87bf367de4c814a5aa6bfce282882dc6326634852d94f631b6f639db4e05"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-notify-bots-1.0.0-windows-amd64.mtpkg",
-          "sha256": "96fe0d4c80e297bbf74ed10b312c4ed84370ca2a64e351ab84577e1917fbb4a8",
-          "size": 2973361,
-          "signature": "686dd0fbbdb319b8aa177ee0fc5f5b4502edfd9538040fd7612494e1aa5003d1e74dbfc7cee50727b53b157e6f3e5f22e125f09d271fc5f03772191a16247c0d"
+          "sha256": "bb9f8cb3e984c5047b2b4f19db376443249db90789cc1bc50f99a66e17cdb3c9",
+          "size": 2978063,
+          "signature": "579c416409a5d7e8e5f8f2e3ea966211ce6be62d9801a9fd4363333545a1817925eb7806885aa7c228c763989777c676733dfe1175dee719901fd262e5ba1f0a"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-notify-bots-1.0.0-windows-arm64.mtpkg",
-          "sha256": "09401c2ea0d53644f61a191995fce4a36cc0372758f312c0451a5b87a5125c06",
-          "size": 2645709,
-          "signature": "fd23fe7d8b3fb3f01979e5788ca40cfc3bdd649697eac9ad495738c297606aee5e34435fe9b747d3ce857f98940c5adf6467585fd7d2b09e11c80900f24fa807"
+          "sha256": "362600e8ea6fd8a8ca553d0d37765a7b4cc1d9dd1f0868b271a56f909e7381af",
+          "size": 2648655,
+          "signature": "66df87aa1c1961a185b5219606f00fbbbd8d8f6b7d8a8ee0ec1696604add447f943d2e125cf3e1c9633c78f2ca5d003137f417e7736b7b4d276522c1e389cb02"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-notify-bots-1.0.0-linux-amd64.mtpkg",
-          "sha256": "8b202cb80eacbbfa423331ef6e3078db5a9c2d39119f2604d258be1c19e498aa",
-          "size": 2904072,
-          "signature": "39d61ef4cdd6daf4c6c02d12228eb5c1864c33ce5782971a9f1bf3faa855ae32a87a7beedbe9119619c0cb9763455bd991167988925d6d17fb2485010925820a"
+          "sha256": "066ca0ba7e9f05a24691a2094411cf9c9392e18c3c16f656671f8af63e083de1",
+          "size": 2909439,
+          "signature": "cc4f5edf56dda016bd183689684c74b98db291e53606b72a160c283b3f74ecaa83ccfa52531230da3d9fcbaab6ab2ead97d1c4aea4ec8e89a928131cd10f9e0f"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-notify-bots-1.0.0-linux-arm64.mtpkg",
-          "sha256": "59762eea7bb36e20fc16d606cf7d754f45f03f87290e9e1e40635b5ac464d4af",
-          "size": 2608820,
-          "signature": "8fc38ac84f1f2e6ed91085239e102f6101b7ac6791418c68b258239d0c30195b5ba9b907c305ca9a169d0872a06c6cef11ee2ac0e16238b62d2910924e39460c"
+          "sha256": "fb9d09adb8e63fc23248b5642c1dd75df3a8b766b1b09d7d7c928f55a3332030",
+          "size": 2612236,
+          "signature": "6d61c66fbe3f491e3108df18da5e4651ddb11408b1fe3e6440bbf0c07e4c24ab030e1e75b4ff96c5544d09e0e7aa5395c43544b1f862e07e0537808fc0edbc0d"
         }
       ]
     },
@@ -2657,44 +2657,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-otel-observability-1.0.0-darwin-arm64.mtpkg",
-          "sha256": "4ec3c830d69efa465b610ba5aadc69e2512d2579493fe3d795892251b0e2babd",
-          "size": 2822848,
-          "signature": "141a1c899c85f342102aaa7a2e11c15e74f8ae7eaa998a925a33857a33bf4ec0d23ae2a356ec68c2f7110f33e15b508d20102c2ca4f9cf62df9da057f49ea80c"
+          "sha256": "d722d33edc8980efe196b71a3d989395b5bafa6af48ee4ee762c446d1d88a967",
+          "size": 2826519,
+          "signature": "91e80071809a77473afef8feeebec8ee0388107f9157196f02b79917893a7d2c329b324dde081b9afb031fe4309b06eaedcd8bb5ba00f77150203bbeb3d2a70f"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-otel-observability-1.0.0-darwin-amd64.mtpkg",
-          "sha256": "9ff5935c8a2980ca2e5158cf8904e25cbcca573ffa87ac73e34af353b5d65701",
-          "size": 3079060,
-          "signature": "4490441e8e88ca8a5c3056875c25d39320b6dd5c958c8e4bfa9296ffb0ba6b8b6042dfbe1356131c1d0147b273d1cc5053d6afe671c9c0827b45b62bb8ba2308"
+          "sha256": "02e8dbc860c909a267da5f43349fec8753444807996695c96e7e84e96ce3802d",
+          "size": 3084174,
+          "signature": "7cce5824c0c1fb27fd61a0acc240416b0f5fbcba4625e91655fbeddb22b2dfe780f6d106dc3e34599fe83ad3b28decaf4ff8e17479049d1aac08c3cac5d5de0f"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-otel-observability-1.0.0-windows-amd64.mtpkg",
-          "sha256": "29efbcb81c7d60c8b80c9d443dbd3bd0cdf13aebbed3e834077cb5a7ef498c93",
-          "size": 3100540,
-          "signature": "6b91c75e0dc0245d75e61039b2456e9b717daa404bdadf0d61316d4e06221b2c9c976d1316ff0b8b52f4ac2310428b9d5058d7f417ed0cfa9e19396d856b2003"
+          "sha256": "6b231e428df438c3cc3c84f3dadd00193533f35872a64fdf6bda9ff184ab2015",
+          "size": 3103706,
+          "signature": "fff9f5eeb6f63a8b2d0c51d1bf877c80a2f9d3781233e7a07ee989f083e569d29dadec3ab8fc1a1d5f41b38060154c3cdd4417045d9284bebec9f231e78a4f0a"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-otel-observability-1.0.0-windows-arm64.mtpkg",
-          "sha256": "5bda84cda1042fbd8aff6bbbb27d2c52b4b3884982fc2f352139105cad099696",
-          "size": 2758139,
-          "signature": "26bcf97c1519551cc9a0174f102159e95c218462b1ffde7341087f5c37977bf816176a63c68fda7553bef1bcdfb244be5e2821a0c4dda5307f2626f53661ea0c"
+          "sha256": "ec214daef5c28e23e3f2e3fbdb6f5bdfcc7862454a0230ac489e2a5283e2ce3b",
+          "size": 2759141,
+          "signature": "4af9b84b8cdf2047a659f98eba32442c3c88fb9dca24745ac73dc378fca49b7abd770e574a55c595b43e4360f8e3f23a6613ef2af6ab92a07c4379813668b707"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-otel-observability-1.0.0-linux-amd64.mtpkg",
-          "sha256": "9184743fef7a4853958323978408c54f979d5216074a9ae250485ed8a91da09f",
-          "size": 3029707,
-          "signature": "a2f91806212e3ef247919fc271c40218fe15425bb8f536ba3c1d0abf4539049e26e10096fd16f43fa04aa6f0450458b41ec9668ba288bd3ede82aa6e5cef310e"
+          "sha256": "1206cefafad651c873942cfde53888bb0e6be31a71ba6532aa7f6e1f7bf71af8",
+          "size": 3034158,
+          "signature": "389328ad819b4115bc3530fdc04a80ee957677b628a088c478b44bef4ef1edc70682e9ee8322b50554d1c584f43f8672ff72fdb2409e50fb0a0c01b0853f1905"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-otel-observability-1.0.0-linux-arm64.mtpkg",
-          "sha256": "feafd40d5e7c3ef84d8f4cb8fc38101225716e1ae352f6916cc3d435d9a491e6",
-          "size": 2719914,
-          "signature": "cf656542e4d13f882f3f824f28efca5e730dba74c5483ecb8694d8565a33a782e4a73d05567277b6fa435832e55d5897ecf5389bdb3f3d7bbe31af864f4c250f"
+          "sha256": "5dca8c507941bed0cd93f34dc4fcd8589301bece0e9d09e819e1feb0df1afece",
+          "size": 2723647,
+          "signature": "a9d6bb220545f64212ece8b59017e74af66ed7ea48a128cfbe1d1a9244d2fe5f73f563586d6fe48640c52947bc0e97855cd90852077b1a323fa2dc8307f19d06"
         }
       ]
     },
@@ -2814,44 +2814,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-privacy-masking-1.0.0-darwin-arm64.mtpkg",
-          "sha256": "e0632157201acbd775ff8fafb25e34e38a6bbbd25d9c019f0e6bb04fa7c544a0",
-          "size": 2056066,
-          "signature": "acf797244c21d2b808a066eb1cf448d4bf4862fae9860c6fb18187c7ce904edb6109643334450969dd8c9ff0440c741db5300139707e86482ef5465eb3f29d0f"
+          "sha256": "0c723eead7a69826b08a4e1845da31bdee86b44dc44875404256b62f022b342d",
+          "size": 2060705,
+          "signature": "6a102cd81c229d102f6016704f4ec6d0fcd3df019aedec3fcda7094d719791ce67253005feb41f3ef7a72df9e501713f86e251a5ee36b3695fb15a816f425901"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-privacy-masking-1.0.0-darwin-amd64.mtpkg",
-          "sha256": "8cfc405a28db70755e3123a400a8d5068f2592308fff90cb26fabbf79378fde1",
-          "size": 2229536,
-          "signature": "44f01e0d4294685736f1d62869d4c8b5a68a0bf6ae685d80f8a9402e63757fb3742db0cbc3d6805b4e9b986254c339bb6639e6513b9bf38a8bb27c996c34ce0f"
+          "sha256": "beb521eb9eada68d089e2790b46db8620589c97615ee6306dfb17ab4d95fb61b",
+          "size": 2232875,
+          "signature": "9f93035bdac423c3d5dbbc2721d6f4288e4a11e6d5e433abc75def38a485c36e29ee1fc9eb8e0183b056425f0448792107c27926a3bfec6220250f3cb191f706"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-privacy-masking-1.0.0-windows-amd64.mtpkg",
-          "sha256": "9ea2316f6b42df5a7383e7267ac3880c8804f150aed3987e6911dedb85a228a9",
-          "size": 2241224,
-          "signature": "644c54f4679d2843836c2049635b854046c62b8ef19843aead66edba3dc4ff450c745dfd3d0b9a1e77e35e8c95818e35a93e05bb90a0b07bafdc6fb1f7320807"
+          "sha256": "7715d29b2cb7148a68bc3a974fca245adcb630cb39559cd0a16347d325316943",
+          "size": 2244689,
+          "signature": "4a7dac9f6c24d29e045593c1f0498c86a2a566992f65bba7e0935cb34f927c2f5b775daf20dbbae65b8e32402950b4511877e4fdc915f9f0ed779347e6bd950b"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-privacy-masking-1.0.0-windows-arm64.mtpkg",
-          "sha256": "da8b18162b7127993c034c355212c767cce232186b3ae528f5724cf55836ba88",
-          "size": 2008831,
-          "signature": "c97944563e48154efbc2e615e49165fb09ae8c4b2b7b6ebaa71fa22153b7f619ddfa01185214a5ccd03b74ea3e8dc299deb93402938fd699695a1ffb31fe4a08"
+          "sha256": "37c30901bfec7dc6c2f7c8f2a071fe41e1d9acd0f155284e82c96e3302bad4fd",
+          "size": 2011004,
+          "signature": "5db4a7253624178a1a907a9e0977e8956fdd3f29721cf6c65dd30f43c66ec42a2766607903ad448c13333caea654e3467ed86758760b509375ceac1d99bb610e"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-privacy-masking-1.0.0-linux-amd64.mtpkg",
-          "sha256": "d95869a78a7393041cfcd10af3f94febcb9e4f39a78eac712dc32a70f9d8ee46",
-          "size": 2185682,
-          "signature": "e13e08c7e6e285a9755d903edfac319eefac6ee97123604d5845d697fdc8ab36cd9a7058aea5c7daa2343e4945ca84c38aeae2335c56f0f58f94f4b3884a2509"
+          "sha256": "653551b9656780aa44df1c774863e50b08319ba61372d296965de7ed8fac5b7a",
+          "size": 2188725,
+          "signature": "d4f112bd797722135c38eabfe8a74014ff0de430fadd5dc6b7db4d25217a7eb63370e35225f4b62a842049959d361b93b94331d548b906d213babdd6babdd50c"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-privacy-masking-1.0.0-linux-arm64.mtpkg",
-          "sha256": "71614ece3be745a9d0fa117428b775aa52f3d78c2924c18da94fac69caaa2d26",
-          "size": 1976648,
-          "signature": "a05585db37ad9d2e5d00d97742e5c913fedba89607bb7d6fc992e30cdcc7949368fdb9acb23830026c1ee6d702552f741543bc0f92631917d8b2580422ce1302"
+          "sha256": "73c33b9734712ed1b436c7a9f220caccfa385ebf16fedc726ff2e50de30c175b",
+          "size": 1978972,
+          "signature": "3c7b1718c3f4a7db90b628e3619350e13668e6607609511ee313451fb378e6eb180c05573c3c995d6605568d056e8eaff66b7320b0eee9bd85aeea5cf2e30c00"
         }
       ]
     },
@@ -2915,44 +2915,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-prompt-vault-1.0.0-darwin-arm64.mtpkg",
-          "sha256": "dc023292a4c3075b42145d2747c236329198a62ccbb3c9b1596c196143606761",
-          "size": 1147968,
-          "signature": "f6efd6dbdcffc78d0203e6d39afb214f22599bdd839873b7682dc82a963fbe2ef6a9b955f05a85cd933775d7a9b7c92360e143518e36d3f7a7a5859adc45fb02"
+          "sha256": "e543114bad0b08f590b813915e69894ab4c94029415dbe35eebcc9273550a3cf",
+          "size": 1150668,
+          "signature": "aa2bd03b4b63e57af9f9d384f18df9769c14b80b36ccfe6455ef507c8f69ec7c0145879615dd99ef8b85ece077e7526bb353b6c4494e373e3a039d8511fcf000"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-prompt-vault-1.0.0-darwin-amd64.mtpkg",
-          "sha256": "23eaf8b94f4a2f1270e9692a02bc14abe8f943a93c1a972d572a33cec4217dd6",
-          "size": 1249714,
-          "signature": "e8353cbfa8b8cd1683cdfebb9f985829e1a3bed4c480ae27e87e19e571a1a0c3f230a0adaef4926b51a12d36f35d3f0e2990175d6f207d2028ee6b22b13c2104"
+          "sha256": "6e662d7fb7c36477c73119b1c800ee1cb3bf7dee8979e55901cbcc68fe046bdf",
+          "size": 1248585,
+          "signature": "35d1ea8db4c99d352583a73a511d89c0c2bb5c07744ade8c3be53a878b799339508fb0f8b0d1593f57bc953bbbebb0e046471cf7119701f5ff37cb24e0974609"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-prompt-vault-1.0.0-windows-amd64.mtpkg",
-          "sha256": "56920761725236d5339e8c3a918f58757506f24259c585e53061dbe51262d4fd",
-          "size": 1288246,
-          "signature": "c5991ff6f763cf5829f0c6a95a01284738097d7e6daba5d61dcaaf77771eef06ff44689a03ce432dd88c3ceed2249a812c0e3f3e384041c29ef3beaf7195b004"
+          "sha256": "b6f61a4e85fdfdf195e034895129b063fcbe4a4d34fa9fd99748b153ff82db6d",
+          "size": 1290565,
+          "signature": "19e24c5891a70a83db5ed67a14684ecff2b3881a3ea29086d5ac0b51dbf6fde6ced776f4475290bba53cd6d7f92dd44a6638b82e0f91ca416d7e68a24fc7660e"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-prompt-vault-1.0.0-windows-arm64.mtpkg",
-          "sha256": "d8598a7fadf34b8bce26a6d5b0038959bd132d8a10d46a1fe4396c383ac4fefa",
-          "size": 1151296,
-          "signature": "ad71cedd99afecbe5f25ea2b3cb33795272d79b0f0305c4ca946d1d7610f1f11b96c8fab51f200b925acea537efda0e06296f7cf48e4b72d6caba502051d5307"
+          "sha256": "3c0ffda7e20185c005eb1be6adb4ad86996f59b6ac803bcc8644aafd72dec498",
+          "size": 1152308,
+          "signature": "6adf7420a5c1fa47f95c02958835ec17be4ca18cd33c83aa1481a4ba46da203bd086902362b7802657e665bdd3c9ba8817c4e6a0b800cdc70baa78e4f82f9a09"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-prompt-vault-1.0.0-linux-amd64.mtpkg",
-          "sha256": "9463434a6517e84842897d9ddc84927087be4c1edb34bf210173aa4d8110355c",
-          "size": 1229163,
-          "signature": "32613ecb26bbc9b2c44580ba06e1f976eff47ac6555426861c0fda3ead0228edaf0f06d97863e23428ed07db8b9d998e84f9bfdb874278daa13c19839fb14303"
+          "sha256": "7ede77bf9d5590f63f2684e45c98bbe082984d1ab41bb117ca3b0f66fd9c3dc1",
+          "size": 1231236,
+          "signature": "53d4672a519abfcd551cbe3cf7cc00154c80a120f6b6722cfac21a2f0a9db3fa6d9a895d8b8e4d0c5b584154b7c03bf6823ec0129de505df1312ff0bdc18d80f"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-prompt-vault-1.0.0-linux-arm64.mtpkg",
-          "sha256": "cd5aa219a33fccad24ba67f25cfc922dc36a4e6600f240f9c8f8063d15287118",
-          "size": 1108209,
-          "signature": "357ed334b0adcaf34be6870f93542a7a92626a4a702310a1389d69c0799e94f08c96207d6db2c2700a2479131aa89a0cea493c645206e41f15c77eb4d8327d05"
+          "sha256": "09c236a5888f5c2e30d34c2a47f7b39efa32a95834f1692e8d69778e6f8344c9",
+          "size": 1109377,
+          "signature": "02912c4f79733a307ebd5deb6ed8484cac572632dd5714b5c3c0c4f881f195f31b9aeca663b6e26b4f532f2504c6e7434046ffdcc692ffc13a5b61fad292e901"
         }
       ]
     },
@@ -3085,44 +3085,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-provider-agy-cli-0.3.1-darwin-arm64.mtpkg",
-          "sha256": "342e4458dae073d1db4ee710f624b292413cbe26c2cc701f973a1074b6196fa1",
-          "size": 1268185,
-          "signature": "0adaaa06a048e07bd365545fe21f702421149f2e5145c04d1b8947c37873782f8c451ac2120842f7c35718ff528442292639846753a8b0d5a3ade003f3adfc0f"
+          "sha256": "661800ec35b24dd046fd2c156efdc24ea8ec1c33570cb584c9b9a5a068f5f065",
+          "size": 1271498,
+          "signature": "9a97e184333dbef8ddf6278c965a7689b2eb03adc33d415edfd48ec701060f3e58e95911094fda1d1307c02562edf31046829bb4be9f1204a81b539b02bcfd0d"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-provider-agy-cli-0.3.1-darwin-amd64.mtpkg",
-          "sha256": "75f2ace8c9221f8508591019b418c0c9b8283bec568a8ec63e63823088d5cf70",
-          "size": 1376459,
-          "signature": "70baa455cb1b87f9f422245b47f50ae02d268cc62ea1bdd0307fe119aa5bcedc3cf811eae47798ff07f2accf526b0058a904abc3d3080f6f2026f6b1fe403200"
+          "sha256": "4b066455bfa9a0a3abfe1f9c1f6f162dc0dd8aac4369eec74c81dddaf44d8709",
+          "size": 1379691,
+          "signature": "ec11607adda2fcc2237bd7ab316de4f8b65005e3daeb0a9c56aed8a001b32356996713cb61d5e770a26ed72af8dc3da4fc134cfa4b954fc172217ceeb247e80e"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-provider-agy-cli-0.3.1-windows-amd64.mtpkg",
-          "sha256": "0dd99997890ae20d405f87ff7a19d82af21cc97a9530cad67b745141b4178c7d",
-          "size": 1442365,
-          "signature": "869e800105386fe6790b2908565df7ad626420ee36b1aa83ac6adf09568d318560cc901f9aac7705aae6d847b33129e90dfdf0e1be9b44ee6366c6246201cb0d"
+          "sha256": "c79d1a64d47518868320bf06d785e9893da7e7eb7a4e04db5dbe9b521c62c9e1",
+          "size": 1446464,
+          "signature": "570a97e7fca841d14aafcc86380406fe499f98da44eb3e2e9c89c89ce55271c0ddb1c6ff09ca67822768b5fe40711c0091418490c5b2185e407e3ca16fc6660b"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-provider-agy-cli-0.3.1-windows-arm64.mtpkg",
-          "sha256": "4aa12fe2ebe6863d2c69bcfc3a5ec55e12777b01593626144220ca68e36dec8b",
-          "size": 1287993,
-          "signature": "bdbeb2bcd2f87b979b552d6d5380f283860f062fdaa427ad06a4794e14a380197f7f9d124fd528f44d7a04b7852fe0c2f45e4df67de11ed1cb5ce29ec1d0950f"
+          "sha256": "48c84fe81b2932c6f6592f58cb389b538ae209cd8f8c09b43b60e34c1834b119",
+          "size": 1289939,
+          "signature": "afdd9cdbd7f09e6c8fda675af86f897d77dd8cb2449c378a0a5133f8bd7baa1e1297db04e50ba2fa8bcd8f6a9ca745cf1f11bc14168ccb30645bfb24ae7db60d"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-provider-agy-cli-0.3.1-linux-amd64.mtpkg",
-          "sha256": "6b2140784766a7f28be8af984e4f99c84e3a465316aa930227aeab9bdfbeacb5",
-          "size": 1390550,
-          "signature": "d90bd2c365c1712471334b50c7fb2b38887d57b751c98997df1cd26a7ef112417cbc280abd568bd2ceb8a1279a9e02faebe8b4a064c51f1bd03924ec81a51c0f"
+          "sha256": "a70b0df13cc7ee793abf983156d320897a125140ba4ef9766a97d25e04d4bcf2",
+          "size": 1393769,
+          "signature": "a93c152f9f34854503b38c7859af02c0696139a9b7d4ddfc3d835c1a76127b5b9ca17830fca1337bba2439a2d3e618c95b4277de7844ccd2668863c38f0c4008"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-provider-agy-cli-0.3.1-linux-arm64.mtpkg",
-          "sha256": "f4e9dd564a6e355c21a14cc71699bbe3814db737f5baa7a20f33abc913459274",
-          "size": 1254225,
-          "signature": "5785c2b922eb519f01047e1f76d9efa448bc7a17082b0ec7a1fa6a81c85881a06fdd6effe7a7a549f4ee977134f81703e490b90099f20045d7a26372f0da9d0e"
+          "sha256": "de7a4a41bb7d3c469ca92cbfe688da8c81f70e589237e09f0ec9abbd61815e07",
+          "size": 1256000,
+          "signature": "fa37c15b32e96dfab96df07aba2ea46c3426b8a2131c2670b54f7388503104c68fecaa8fee62a7fb56181b93839424aaca4bd9085a31b3800eb4d74c9263b20d"
         }
       ]
     },
@@ -3231,44 +3231,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-provider-bedrock-1.0.1-darwin-arm64.mtpkg",
-          "sha256": "a1368ddf94d7676f0eb7176738182ebf21e31f8329013b7cdb52840b8ea6b041",
-          "size": 2722787,
-          "signature": "3040143d8e1aea8365435cea6b16212d7b66d9f31d0356c549144a5093ca905cc7e2d548f474be3735723d3b2d7a658cc71a826282046247870a1b05d881530a"
+          "sha256": "213af3d9c015369d263df1d1217e5645c4191e6340d28c15513df58783fcce21",
+          "size": 2728753,
+          "signature": "331a5c8f6ac0ecd8bbfbe7e1bad7b82e9bdf4a82696d8ff903ca144bde6660cc6f55c2edfddf60c4a6e7ed5df6c3d23df73da8a3582709a4cdd48d06d247ef04"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-provider-bedrock-1.0.1-darwin-amd64.mtpkg",
-          "sha256": "697e12330718246f02eab589bcced01158c3abe487659e4e0bfe7ad2ef3e6b72",
-          "size": 2970159,
-          "signature": "38b6042cdbcb72bc05300c9de0d801510182ba1bb7a17ebf236f769d8fc83f3e9d7316c836d4be7ab69dcf4976395f401e8629365aff1ae1e312777cf1919306"
+          "sha256": "be6b9d63e1fe7b41831c5f821aee2299b5cf95bbd7a71ea0d8f0c1399d0570a7",
+          "size": 2975879,
+          "signature": "7e9d0e8eb99f32562d51bd48f804ab39ea90b3c513253efe99e51b219e0d88ff683641b803b71589b89e410204e53851696809b8d38d534d205524ca3510d300"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-provider-bedrock-1.0.1-windows-amd64.mtpkg",
-          "sha256": "ec2fec918ebb25b3d21e5a9ba44ddd88b30dac8ca3c759256fae9beb7f18a437",
-          "size": 2994692,
-          "signature": "c23179a0db2771693b6b9a2682042797e14fa8b4b47b2b5cbbd221e0e2a2136d41438306ef5d6ee42d4c01ac2e43cb3b7ab9dacb01130b68b777e35c1ba6ed06"
+          "sha256": "f6151c6154e4d1de4f32f2867a2c56a965385680dc2e0e23404c5963ca7819aa",
+          "size": 2999135,
+          "signature": "82caf69987b275e4eaea069bbc30b5211d537522e1df1a288ef21701ac409b1d3256db190c3cc5b5482ef02df22e6b9548497ab47e6e2f36529295f980d82607"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-provider-bedrock-1.0.1-windows-arm64.mtpkg",
-          "sha256": "6307b239d5009c6f286f6734bddf86b9fcc1445f21296fa907130e0286a1e3ce",
-          "size": 2664346,
-          "signature": "72b17dc6459bd0febd03af09380796f723fca56cdb7d82c069d1d3931eb779249e7817be2ee2405df01c2a6b8e9eee7af69292fa27298c2e57ac358f7bdb4906"
+          "sha256": "e829887e63f20f3d4f7c47969eb31635ca0fcc20076dea87e11bbb662dfefc26",
+          "size": 2670504,
+          "signature": "62583967c21f234006f824f960e6ce9ad1913bb438ea689e3888520cbc4a888d790afe70354d3bf587d14ba667a3c1d7ae8549135df39ed94bd18af77f66680f"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-provider-bedrock-1.0.1-linux-amd64.mtpkg",
-          "sha256": "9622688aa36e2e62df448125e28e8ba8365c31c1373df9f096b3f43c20c3266e",
-          "size": 2921291,
-          "signature": "3b0a7af2abab1bbd2e111c1fc9df1d2d89e9ef41e17760201b8740db298f448c4d6702d3f9a8fc9743682cc253f8dce62e1f9f0199ac7b4d3c5dc82726b11d0b"
+          "sha256": "30fb6e5903b50d48a19523116f370c4fe7b0b0c9d9910d434c8ab2aa8051764b",
+          "size": 2926977,
+          "signature": "90e82cd313f25a6b96d28bc178f1fee26cb5ce9514b58d220b00325f632be8950fc4777923d5a3f3c543642be4f3acd91787b79aea6534251555fdde726bb306"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-provider-bedrock-1.0.1-linux-arm64.mtpkg",
-          "sha256": "99d11b57f58df3d31e7a621077961acb9f55c1dae79e4dbe0ffd579d57f71031",
-          "size": 2623296,
-          "signature": "b872abe0c51025263da46e03553284b80e1aeff9d3a9cfbc19e77e1a5907847bbfaa7b1c6161d0b89c26ab78c425e8c8fa8f0dafdf3a528768540053cd46bb0e"
+          "sha256": "9e396f92f0ebbb539bd3516c7cfbcefd2a77bff6faf6a1da8e4d58b71b7d9ac0",
+          "size": 2627688,
+          "signature": "80ff0fef260dfd27868c03905f6181a082a9db8b6ef81a2ec05b33347116694f8f890a33c143f94aca71ce2b4f775607c37c76488cce6ad9f127668358da8007"
         }
       ]
     },
@@ -3379,44 +3379,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-provider-cloud-enterprise-1.0.0-darwin-arm64.mtpkg",
-          "sha256": "438140ece29f1bd1ee4e5d5c68e718a2558133a94d1752e07a381ed6e616847a",
-          "size": 2770397,
-          "signature": "907e87361641aaf881413d8258dfc263c3f4b6d649b9d11f5ed3ddb6750e656d899ba9908fcecb1da1cd7f5e3c15c3cb1c59a94b48684ffe7c41ba6e5c6d1e07"
+          "sha256": "a6a045ca9ceb6b30936ec52ced6c20ffd6fc95e14e55c002a6a426963ef7ff7d",
+          "size": 2774152,
+          "signature": "27bb1e20febda2ac90481b88722fc0d938ed2fb84a5144404288503eb7d24b03fdb39f1d2858ad680ca88740754d15bc8552ca36512f9e100f99481e7cbd3108"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-provider-cloud-enterprise-1.0.0-darwin-amd64.mtpkg",
-          "sha256": "9ab7d6026161b5636a0cd1f39f80dd3755501c9487d897bcd44271c0beff8f07",
-          "size": 3024508,
-          "signature": "89cc4f4483398f39d6bb270b2934971eda4299380243718f28823a903e4d453120559b13e2631254db87ab5925b2bf6144396bc9329e63bc6bc77d211b116608"
+          "sha256": "3dd0de5a8663b046fc3433a8ecf0f439a0c7b8e735cc687b0a479b7c554ec58b",
+          "size": 3028077,
+          "signature": "aeddf0ea010b68cf5fb62a6690ab2ed585916f96a487838da8fca65f637f63f0fa2981788f258928a09d0d59d842f541602ca4dc7c218171b9e190557d01fd0f"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-provider-cloud-enterprise-1.0.0-windows-amd64.mtpkg",
-          "sha256": "49df8896aa0f3581970fb7562b1e486c79964b7a1aa7bcb9af57cc36bd83a185",
-          "size": 3047436,
-          "signature": "9529ed22c4624d7e0d995138f621f53456b5fb4b8f363cbd87a537d9f79a9aa464fefac270046535e940ae243b5b7c7dd282ddc10090ec7c186fe63c6034d608"
+          "sha256": "528344dff925d3cd832d1eb0805f257e45e2647b15cf57e55c23714cbe751251",
+          "size": 3051488,
+          "signature": "e215bee7bf68e8babcc8c49610a9ee68855d4bc375b0b1ac636e56d17f5ccd3a8388fe9a077d560cb255d9cb59c80be472496b449df3ae8e55ead913826fce00"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-provider-cloud-enterprise-1.0.0-windows-arm64.mtpkg",
-          "sha256": "0f89f19af4981cfdf7fb7ade4416a7ade1dcba3be958924c99a8379b179334f1",
-          "size": 2711908,
-          "signature": "97d3b7c1383d26dc65463039f5e3c310b2b0fc7253f1d2574f4b4ef7b33f3bdb4072dc6c41ea3dbac587f9843cffb8bc3f71c6ec99fea0ca50e8d636f4ccdb0e"
+          "sha256": "8981b02377237f94c055b11d39978b90e25b87d140db8dfb1450eddd3662cd6c",
+          "size": 2716744,
+          "signature": "4691dd5645c33923835369520b4480e828e9849267d2e260a1ff58b3911f17068db51da8ef5239ce64f12a694fe69c8f7f2a590ac80dd3cd70dd481ed9781806"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-provider-cloud-enterprise-1.0.0-linux-amd64.mtpkg",
-          "sha256": "a386ea7fcdaa002c673ee3a842c7d49c31417184bd147386683dbf583a70b781",
-          "size": 2973285,
-          "signature": "6cf929641f2bc834383af5b175d748e83b3b423896102fa53b45ea2ff139eeb2f9deeb6d3ceee21ec1b4a4c47f312f752cbd2197bbde49cb7d63543674a6350d"
+          "sha256": "fe752f1b2fc3330f19ac324e54adeb0d6e3adb78d485f4764c3ee341df187fde",
+          "size": 2978109,
+          "signature": "9f2f4aeff2d32fa788f0f0aa4900f60d93c512f7b3f224b9d92586720a10b5557feeb55931202d90097f5f08733ce714b94de7c53f00425077006a359faef50c"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-provider-cloud-enterprise-1.0.0-linux-arm64.mtpkg",
-          "sha256": "171a67a0652cd6da140233a570c48835cca1e9263402745233f41cc40291ac20",
-          "size": 2671594,
-          "signature": "3b3c27888aed48ff2d3df141fb164f31421b7da89fd2d8e054c9aaaa7e7647b2c36ca608a43fcef1f3326dfa62bc06e95eeebb9a6d6187b620388ae37791c604"
+          "sha256": "0700905227652321a8e1b1a4d73aeaac4d2f93881b1d01680dbef9139d13d5f7",
+          "size": 2676924,
+          "signature": "4175f73b4df3c79e69b145e786c896d60ca4fa55ead45b8153eb623fe77325416f14743e7d7f8f11a87ecf5a506d09c43e45208f1df0fc6384427069fe1b8e01"
         }
       ]
     },
@@ -3525,10 +3525,14 @@
             "title_zh": "Codex CLI 诊断"
           }
         ],
-        "version": "0.2.0"
+        "version": "0.2.1"
       },
       "category": "provider",
       "history": [
+        {
+          "version": "0.2.1",
+          "notes": "从 Codex CLI 的 model/list 分页读取可见模型，读取失败时提示并保留上次探测结果。权限不变。"
+        },
         {
           "version": "0.2.0",
           "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
@@ -3537,45 +3541,45 @@
       "artifacts": [
         {
           "target": "darwin/arm64",
-          "file": "mytoken-provider-codex-cli-0.2.0-darwin-arm64.mtpkg",
-          "sha256": "99ac9bcd0e5ac44733d26f9b1bd8771a82eeba0b08dbb5328e8210c17988ef60",
-          "size": 1260985,
-          "signature": "0216c662657eac5f03b7c00cc7cdd0b1809be7f868395fa119204770d9acd5f6a0bb8fb99575fdd403985d7977da5d2dc4e9dabffb3ecfa48179a79e4317d60b"
+          "file": "mytoken-provider-codex-cli-0.2.1-darwin-arm64.mtpkg",
+          "sha256": "8f0c4a8bfdd5227048935d29120819a768c8db96e208b71fc121774be8fe16eb",
+          "size": 1274886,
+          "signature": "501e7f783d35baf2ec02ac4ad31c41548b9d0f81f6e5254eec69b2435a6b27ecd5ea6f9d4c1e2fb9ca744e0939b52d25da730f9d9128b58cc426d84fc9da310e"
         },
         {
           "target": "darwin/amd64",
-          "file": "mytoken-provider-codex-cli-0.2.0-darwin-amd64.mtpkg",
-          "sha256": "6d967be6014fd868efc12bf9a084c49c8a10e64bde15aab7937d82872fcc187f",
-          "size": 1370103,
-          "signature": "4a4ad5a5d3198a1cb0d69cd790f348406e64fc0ddace236ce4ace5d5bf158d171720a694d7e21624db75b09b74d174b6a495bd3f3bb568f2e7332ecd0aea860f"
+          "file": "mytoken-provider-codex-cli-0.2.1-darwin-amd64.mtpkg",
+          "sha256": "a1b8e5babb59881019139b33235e0c262fbb4d402cc7148023f3fb68ada39d79",
+          "size": 1383392,
+          "signature": "f11d44c0f36397a814578d961e88ef979b55053748be36a110b3c92d313a7b11a6748a936b0bbcf9e1336ef9c6408141b216b95cd54fee76f50f28e81bc1340c"
         },
         {
           "target": "windows/amd64",
-          "file": "mytoken-provider-codex-cli-0.2.0-windows-amd64.mtpkg",
-          "sha256": "7067e983941d09916e3ab1f7a8336f9f456c316dd3bd70cb5184c4d2181117aa",
-          "size": 1435725,
-          "signature": "acaa5cc6e7c300478f5fbde345129391ac5749d8a0bd0266112b1b2201a4393a5e41fbd7ab6be8be92cd34fae080a6dec2105a0545490560c0bb1136eaba2107"
+          "file": "mytoken-provider-codex-cli-0.2.1-windows-amd64.mtpkg",
+          "sha256": "76749cac2c353bd4fc5d542a0b9f2bb1489e0918660e1ea08e3808ea2939360c",
+          "size": 1449729,
+          "signature": "71576b44e5fb71dd5fccd3ae2419258f2ff5de352c765a82592ca2fef3ce21ab480aa5bc874435c3fd319948f50a5df84cf0165365b3418cbb62220f2b235e08"
         },
         {
           "target": "windows/arm64",
-          "file": "mytoken-provider-codex-cli-0.2.0-windows-arm64.mtpkg",
-          "sha256": "e10ef8f0c7c1c82fb30dd3e65278a912b3d31c45b9baa13b52746f7d902ceb2f",
-          "size": 1281648,
-          "signature": "78861726d596fe3eecb05d3e15b266ac3ba980acd93e55405255ca1e2de09373eff5c0879c7d69f273d9feb2eb0ef3289ec57c53dcb077915ed9059ecef38e02"
+          "file": "mytoken-provider-codex-cli-0.2.1-windows-arm64.mtpkg",
+          "sha256": "eeeeb75e3e24c6064ae85934934a4cab430607671a45c1548421474a2b97c33e",
+          "size": 1293142,
+          "signature": "eb1cd22fefaaf5269e2c1d1bde2eda1d49198d20589ff303b8d9a3db772b3ea9bad9a27f53cc0600a7a51d12eebbad6527ddffc5a9530f894b188058c336ad06"
         },
         {
           "target": "linux/amd64",
-          "file": "mytoken-provider-codex-cli-0.2.0-linux-amd64.mtpkg",
-          "sha256": "ff7192303e42747596c1abcb73c838acba05be29b29e09c6c2e5400e26d18de3",
-          "size": 1384461,
-          "signature": "bd09261b0320ead9cdc1031243cb69279b894fa715be9df7c25e1d9f956a46dd96705350032138c67af01b257022e5ae123309dc188dafc0efc3676a30019105"
+          "file": "mytoken-provider-codex-cli-0.2.1-linux-amd64.mtpkg",
+          "sha256": "d7257f8e22bfbf85e1353d40683e7be12b283ef652b2385df10893b6e78aab54",
+          "size": 1396486,
+          "signature": "2818dd56e9c74acc273a02805fe0105e7a80d7b522681b733ecc009ee658d7232ab0cd00f3b84ab582b43acb6b4738b672e5811aa8c53b647d128194cff95501"
         },
         {
           "target": "linux/arm64",
-          "file": "mytoken-provider-codex-cli-0.2.0-linux-arm64.mtpkg",
-          "sha256": "49a284aa779b9fd6c0b65824a59b79250f9ac11486c9213708b2b260c8871212",
-          "size": 1247439,
-          "signature": "9a7dfb46114bcbd3ca43d8396f1d080a84fd1d41e42cf4a5b1057385991ac3a008ca4007a3088beb761fe30d8c2f5db1de1570645db6db5beb4fc5ed30423301"
+          "file": "mytoken-provider-codex-cli-0.2.1-linux-arm64.mtpkg",
+          "sha256": "c09f9061c5ab826188325c2fd1214477e7e2073387062fdcca6abadaa69ab448",
+          "size": 1259368,
+          "signature": "7ba1ce49309dada4f92bbc04a47148f0a64cba707d8eccbc138b466d7ef60243da0e2c3228db48387efde38b8116348c36640e4ba6e730748e8704d195f4590b"
         }
       ]
     },
@@ -3727,44 +3731,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-provider-local-llm-1.0.0-darwin-arm64.mtpkg",
-          "sha256": "3d85fa84d5d208a73a5bed6bf809be08e0ea2cd2c5c44619b5d6d965a578a6b8",
-          "size": 2713187,
-          "signature": "414e358e133b2454ce0cf9f48f42bc05d0a7010f8c31e3badb37abb339c0a58a0c928a6148d8aaf6d985c61db6bc6697183eebf019e234306bd215fa35605c0d"
+          "sha256": "c217cbd16d108e2e18b08ccb7706ac2117f3bdeb4f8f4fab9782d45e61902f7d",
+          "size": 2718895,
+          "signature": "5af33a42e55c463c58315171f9246b5c19210ac44259d6e45c129d30a7c0b2f24be217b1cd933457fa5b8ca31bfed7f4848fef93faa2f88fe72b5fe73691a506"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-provider-local-llm-1.0.0-darwin-amd64.mtpkg",
-          "sha256": "4fdd51a76ca942eb037344981b4b5c4b215e7aa93542131378b76525c9749c9b",
-          "size": 2958497,
-          "signature": "e9a18ac4311710facbd5a851c856b044c7d5203ddc7d4809b148d28f43382fb548d778e9bf259d954f895daaa9397152be5ca4918de923debc088262c750800f"
+          "sha256": "2a8a6c2c5e2c0f5071c8f1ee947e5e7336e9b6f673120d59e6df3c54a3996961",
+          "size": 2964270,
+          "signature": "92a10f8715a244ce3071fc50197ae54a978eb7696519d62db6d9f151667b4376421a6f784812fccefe3330e9645f1b18ea28a9832bd00bdaf644c9dfe5a0c10e"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-provider-local-llm-1.0.0-windows-amd64.mtpkg",
-          "sha256": "3058f402a12b964c966eb4746af73e13cd0d9ac7b732752386ec289595cc175a",
-          "size": 2982308,
-          "signature": "675372933f8a69c08f4a57f113a43a4aaffa3b48e05ab2901e38616bd8660b99546e9798fbadae3e88877d29c3ab1afbf30ecdf5c81219fe54e1f6417b0a7d0f"
+          "sha256": "b5cd21ac2b965146698fd6922ba6fe41d10e862612a305890fc291482679d27f",
+          "size": 2987483,
+          "signature": "6954fd05cbe22db9160e77015c88bf414df60d846c1605b3f4c7dfcac2f6f09aca5f3e3f8134ad352171510571e59e9ebf13bc50853ee3f727a02dd145fcd409"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-provider-local-llm-1.0.0-windows-arm64.mtpkg",
-          "sha256": "6ac658b62a751e0bb6166216b97e3820481cfcd333c22c79fabe544eea12dff5",
-          "size": 2655084,
-          "signature": "a1e7b06cb2b355770689a38530fc696dc80da488cc980dd72fd2fa5200ade6f11f1c5a13a62c519ea71150f0bf51fcc72785a1c79d550bcd50c7650522d9e001"
+          "sha256": "02c07327188818b17c18b2364d8256287f2056351bfe6b17238b35425abc94fc",
+          "size": 2659424,
+          "signature": "28297ff78c46cde8b2b0374c0c256a7d0031036e807d6f53203bdafb38107f2ee918b92f5cdaf85e3834863fdd64e9e4ee6368770c411887bf4896552477850f"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-provider-local-llm-1.0.0-linux-amd64.mtpkg",
-          "sha256": "7462b86a119da1f8f0bcedf9caaa89e07b7ab61847413bc7d733e6acf4c2b71b",
-          "size": 2912179,
-          "signature": "20c486d33812442c907e952afc94de03b811fe82928368dca7d35a59a07bd30e9d2f45b5f9f2f15645e4604c1abeb7ced38fb2a0dc24ee047b7de05d910ebf02"
+          "sha256": "31845ff0a298e5de339a3776a96f8926fb3ab968d791d6e91a94904550932bd8",
+          "size": 2915996,
+          "signature": "bf048ed300a46b0fba05cd9e26fbdc06e0aa8833638ccee5e1326d20377377af97de4d6b697196013f1000926ed7e7320ee782ab735034334c786f21981ab501"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-provider-local-llm-1.0.0-linux-arm64.mtpkg",
-          "sha256": "dd9c9d79307476bff09aa755012586b7a658c6a668c55c83f39fa63a2e9feef7",
-          "size": 2614778,
-          "signature": "352be81963238ef86d38284d890301c177b85c776560a29f21faa51ed9b6c74c237d4a185e34c7446cc321afca66e7119c726964acd3ad7316b5bd6e4efe3109"
+          "sha256": "72206844f4f6743e07cb43d49d02a826c0133dcbb6f79eeda097909ea86af584",
+          "size": 2619784,
+          "signature": "b7fe3fc06825793a1be6d22745069314529e6987aba693b366de63e5bfe9fd5196d77b7c696483516b2838ad5ad5c0646e42664dff039add310bca430fb39a0f"
         }
       ]
     },
@@ -3841,44 +3845,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-request-rules-1.0.0-darwin-arm64.mtpkg",
-          "sha256": "8b870be6fce77ef65fc4841fb0518cf4a8e6786f396faefedfdab2fdca406fe7",
-          "size": 1940460,
-          "signature": "edd182ee8781b882b0d634ca58f735bbc2431eddda7ba9c8a5595f49a42b3f68daf034171a30ab6c48045c831b2a81e9aee5d064ed21cd7e7a5cba21ac72f003"
+          "sha256": "37db19008f88fd2d76a61ef3afd956c4e4949e72697bd11905d629a9466863fa",
+          "size": 1944306,
+          "signature": "0ec346f4f04772bd99d4daaa5558dfd8c2d1a022d375bebfadbba15722b9a2d780ef23eb9d19fa0864bb29a38e7e0029aa68a986447a0959242d635f0276c609"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-request-rules-1.0.0-darwin-amd64.mtpkg",
-          "sha256": "74036d1ba22a9475e7281447a5e1d45f813a5a4c2039930a3d6a2996a7ea2a0a",
-          "size": 2102810,
-          "signature": "98b49db37a4ce153e2e6c261a0ed6bf17a4c220d76caf48ed575351b58001955c18eb4e2ecd873631a69157d2cfb6296bfd3b841291a2f7c40b96d9f1aab950b"
+          "sha256": "f7848d88fe257dca82f2e5306e5204537cdfcfe0a15c70322bda7f94cd8747b8",
+          "size": 2106489,
+          "signature": "27055a56d9cf9848e2509ad495835741b622c22db259de6fb309b49720735ab5f9c196e00755dcba9b87e6dbaf9e748f848a1ea9aa26fa8cd3a8b78ecc46a40c"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-request-rules-1.0.0-windows-amd64.mtpkg",
-          "sha256": "b81b000237677bd0927851b832378026ae2d38bad940b6c446f4166ce8fbacbf",
-          "size": 2113209,
-          "signature": "f5bc1440126a10099621052e11e39338020e7f535119e5ec9c90233ada15073279d06eb1f9b271fcd47f0dde41f789d3997d3ff3602a0bda99b457543d4c910e"
+          "sha256": "f1a9109f879c488de9a119cd3b94aae6b3d4eeeee6b3fb0f7b8b2be98ce88851",
+          "size": 2117462,
+          "signature": "821551f91d6c1a3515730b3432557fee586c25f7b7caa76062cffef063c2102405d3934d5e987261843157831eb1b840c6e19c8d2986e5ff1e0eb90d8c02ce0a"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-request-rules-1.0.0-windows-arm64.mtpkg",
-          "sha256": "f3c5b3aa443c3ad4adf7d197ebd9b7f050aba6db58e0fabcba0cc473f2973bfd",
-          "size": 1896213,
-          "signature": "cd6b1ee82d903039b59e6e9b9960b739dbd15ad2f8eb2cf7047f6f343442ba2d5854e04d10788abf367d5b56c358dc89b6fbcb96c24d514f658faf5749f0040e"
+          "sha256": "d8fa1d7ec1c7d78d5987d16e3892d2e68b28a619d017d051173b10933dd662fc",
+          "size": 1897762,
+          "signature": "21ee2470e4fde170556882ce1399d8ff39a731abccaa0042faf5287921b33131aa98cde4561900a8f0a8c66bde536687593657758bcf43ed68f2e36b461a7a02"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-request-rules-1.0.0-linux-amd64.mtpkg",
-          "sha256": "8792e21e6f091b5366da15372b5dea71c06cbac79c4b58aa6bc0d78e953521ff",
-          "size": 2059820,
-          "signature": "7f31f3cf13a568498812694efbfc3c034de8f83c942fcdb6b5bb729d5df45b6491e9d44c442804dc32b43ed67e7b37c791082cb1ef0e7583b75a334012df670b"
+          "sha256": "1a1bfaec0c6170ebefe2c803076dd1fbb36d1464488824bb7eb1c48530d2f122",
+          "size": 2064454,
+          "signature": "a490c837d2dea5f13604002a67984f4c19f11c5502e0944cbb8de0ee4db866be968f4c43fcafee1dddfb682ddd6a421be434facb9b6bdf482f186ae631873009"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-request-rules-1.0.0-linux-arm64.mtpkg",
-          "sha256": "3d3378df812decfb4c0d82387bab217e88e8ecb823862e14ac7afcb81470b9f4",
-          "size": 1864716,
-          "signature": "e597b05178b2d93ba2140cdc5003b73f17f081db57f5498778b1f979b276af45a0e5cc73ac38c3f35d0b873fc9817d8ab8209eeb72efbb15eb8c5c57f5d3bc0f"
+          "sha256": "af0a347d1f40f9d901d65e112cb8a4771ec2dcee18b16fcb5cf45f3414339608",
+          "size": 1866619,
+          "signature": "db8425bb7320ecf5145a063be696b56aa41f7328bd115300f71d0945f5711eca52fed17890e6d4996f4d418bf34250e1f73880e96ccfbca9fccc9373c88f1e02"
         }
       ]
     },
@@ -3977,44 +3981,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-semantic-cache-1.0.0-darwin-arm64.mtpkg",
-          "sha256": "2206a86e450b87e2479233a21e3816b91ee2d36fd6a83ab18478017bdde8cc9c",
-          "size": 2703363,
-          "signature": "82c499fb9dc28d40fc16902ffc939121ff97724cb8439e9af144a671b42a8a949190c96425a2c41ae47e12ef1cc8dd607501db6b2f38385e8f7787be84497e0a"
+          "sha256": "53b8f368198b4deccdeb301f5747170befa04bc5cf30c232587e720f3c3fca62",
+          "size": 2709087,
+          "signature": "c7d05f422525403c37e7fa216f4f1d7e5de11780885ad6475881c1d5302f059e884ff36668baa1e2a9c635ff5fd57037bcea94db1fcbde8f4466fd70c83ec70c"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-semantic-cache-1.0.0-darwin-amd64.mtpkg",
-          "sha256": "816fca1d83e5a3b3940b4621a902253db5c555ad7487bc58ed2a9daf9125b0f9",
-          "size": 2947419,
-          "signature": "0df418ebcd8715b7cc9b17b9913a96c625f3f4f35f780220c0c45b86fb5c409ca3e2eafc8748b03898ea8e359ed4c6c4692be95a5512010c4ca523465acd3c09"
+          "sha256": "92b9f97cb65852a1a46dc94ced072066f548f122ad0000c3eee4f6ffeb7b0771",
+          "size": 2952277,
+          "signature": "bd30a85cd774e08d1c048d5173f6ed2fea544d2b9168151e9b42c4755c5d5fb58f0bd8eecda9a810c157c23b6ff0720199694e21917321033a287ea82775620a"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-semantic-cache-1.0.0-windows-amd64.mtpkg",
-          "sha256": "d107fd24598396accfb24d792b206382b04e7efd33122e8a41b521e50ff60ab4",
-          "size": 2969328,
-          "signature": "0b0019701007cdc909bd78b4b1246310c8f912948179e5a1841b847ee9970a3eb8fc33c967186b3134dbc53de394057598300b094d325ccc5ca9b78de5da0b0a"
+          "sha256": "581ae924086acd47697d9a42e281377e26f1ba91496759eb190684197c268458",
+          "size": 2974468,
+          "signature": "45031ff42cf6563bdad10b4163cb9a334343639cff59e9f206c843cd4d66bac35f166d0422cd0a3b90b0dad2b9977026fd9647e75ada31fb26e70027f1ee3a04"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-semantic-cache-1.0.0-windows-arm64.mtpkg",
-          "sha256": "0f3b7de456086ed9e8cb3481ecc99f9b6c98ed0b5febde09e72a47d2443e4e74",
-          "size": 2642861,
-          "signature": "e11327d7d45a2616790c85006cc2d6e2cbc44906af0d868bff83225a7a544e801c9a800a0cc76560313dcc40ac7b2c81f969d7c10f830ab3cc77b2fbc08ded0a"
+          "sha256": "66b49e39e9b9291f28c89252a5a60c790ebf3a2c629359dcad376fb0bc84d384",
+          "size": 2646449,
+          "signature": "8a32406745f4fa9b4313f2ea7a543c597b870e5f1c292583fe53f416ebec00f341c6ffe3b239916d8cc9f1900a1bdd11afadcca1f5f458fac12b7bf81b6e8303"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-semantic-cache-1.0.0-linux-amd64.mtpkg",
-          "sha256": "e59ef1f1aaea0e5842bd67b932996fc6756a2fc92c74619cbdf4ff96830740e6",
-          "size": 2898949,
-          "signature": "0241c489ffbfeb69d82c5d1983541650ca0059e935ddc09ee56285d03d0654923e85f88f7673febe6a0e092d07d4bed42212c4f69e5ee06b3566d19c49908308"
+          "sha256": "47751081017003da85a0c6d096ca9d6279a7aed16234028462f4e86159b79ccc",
+          "size": 2903924,
+          "signature": "5d0967487394c00178b5fac93679b014549e5fd47e19a5ff4f9da37cb1d54d4eee790b0563107462f90b912d9de08d3517561bd08be053af159be131d325d00d"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-semantic-cache-1.0.0-linux-arm64.mtpkg",
-          "sha256": "384e7120835480c2d0b85ac1ea9573801a2c23f961cf6be2cf79692c8f06cd70",
-          "size": 2604918,
-          "signature": "a657ee0d72d257ccf8dec8b8b2b240f45a124001a356ea45d97a6ef179d0b39006633c5722cb8fcfa72e3b8f2666ddb645080d15f6f82e629c7582e0b5264001"
+          "sha256": "ba7b89984bc39c77352b992df04afe1666f081a297a834eb1174cab0a1cd7c01",
+          "size": 2609070,
+          "signature": "00f3b3fde3fae83ebb1945373f3a03af753e0cc913b184c7954599e6eb3d5311e1676ad8c4da4eda916f35dce0778759b417ef5ea303321fe8c32e1c51cb300c"
         }
       ]
     },
@@ -4100,44 +4104,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-voucher-coupons-1.0.0-darwin-arm64.mtpkg",
-          "sha256": "ff0bab696c802f9df5afa307cf6446553e787db32c5e87903df371dc0932e533",
-          "size": 1913257,
-          "signature": "624e6305e442ed04acc59b9bac9bfd1a2709a6568dd4de55c76c3ed3fed88cd6a63a2be58d0b4c9364947c11f496492cc65f959e624544a5df052435b4fe030d"
+          "sha256": "a691cb610df1443bc0d36846f68064aacd3555c51fafc5a011c5abb729f94819",
+          "size": 1916879,
+          "signature": "5e48bec13f4c1a6296fdc18535c48fa1cf6146d9a9e0d88ea08f2330e59a5c912ad895cae03814bedb17d4a630e20b480306fc50e1317e709b257e1326a82c03"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-voucher-coupons-1.0.0-darwin-amd64.mtpkg",
-          "sha256": "de7a73d1b1ad8d607e8d4234251dd1df854899de0ff71d4c4b942e7e34042589",
-          "size": 2072652,
-          "signature": "d8bbb6ad467909484ef9a2d9bd02b80ac209aef55a82459bde2ba2ba3ce696dd997b59b95c6feb71bd9a56db8c60b03c3dab1b65df3602251474e2521287f30e"
+          "sha256": "358c1487be98861321c32d20444a595dd0d168e8d3f6b08d280fe9d4b5d9a4d0",
+          "size": 2077731,
+          "signature": "d4e14e1ab75e6867ea56eec92d198969716078dea3b2083a7853ec12a4142804cf33d822731a359591f07597c6e85340889f03686a51e11c8318eb05277f0701"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-voucher-coupons-1.0.0-windows-amd64.mtpkg",
-          "sha256": "37a2558eeb19a055427f836bc2ff6246501d3784df5a95c6a26d7fdd9e6ef123",
-          "size": 2086755,
-          "signature": "e4144216eaf30565101bdd9b401098c0e76143a5315e3fb49439027c6c6a87ee5490695e50911385d8deef9986a02f22b1186d04a4e38a1cc49a63d70b5f2f04"
+          "sha256": "13480b6b5038aa6a49a5ba71bb4127f15f6ec876fa7facf70c79568fafa05650",
+          "size": 2088819,
+          "signature": "89db489353225a0b3cef4429fe64bf6c89a8e8b633847d2732e2e843fe26a28a42b6a5a50418a0930a6b391803145dda5c1a81c3a6e8086821e2c5a501090e03"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-voucher-coupons-1.0.0-windows-arm64.mtpkg",
-          "sha256": "6f728679fe88c2b90a30210a3f71e6cda6c4954e511bacd36665e88afac5b0a1",
-          "size": 1870680,
-          "signature": "4441f392e004d245da5a689ea06937f6ae0ba4bc1b48b840299116a973a68e4b33ef200971cc712d6a81aa992dd1f57ae388d49b3eab13c5a7e3b810151ea00d"
+          "sha256": "13e48cdcce0e2aa5bec841134d1de11c3aa1d8e926d2bb89f99207d77b457c9b",
+          "size": 1872187,
+          "signature": "a3681484015481a176a01dbcadf5e25e6fefb040c4e57b370eef67481ff556a538a5dcc8f9f31cca2c596af66ebd7f592f995cef0b155586ae6b619026112505"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-voucher-coupons-1.0.0-linux-amd64.mtpkg",
-          "sha256": "6dc0923554a2e0c8e6dd5986595dd49959ee896b17f4ce0ae8cad71b457dbb6d",
-          "size": 2032999,
-          "signature": "ac7aab5acfb38ddde21f8ac5f699e0659f3b4070cac73908e6f897324527b1e0f0954508ab5e99503d4dd380d4846f13d6ae4591420a123b22fe60722aff5302"
+          "sha256": "8a10b68371e52dbdfcbf488305251f65312261ad54c7c233d8f2b3651b410f58",
+          "size": 2035649,
+          "signature": "e14e2cf8fa4fa12828f085393cc2ac08500e748dfee604dcaadb28e2fff5497cd93b15a2b7c4a1bfe311346a3e91a7b25a01d1b9a55012c07f774c862ae5ba08"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-voucher-coupons-1.0.0-linux-arm64.mtpkg",
-          "sha256": "a4b958092e51fbae9b1292d8b2789cf01d6b3c0c239404f0b0e45fd51ef4291e",
-          "size": 1839341,
-          "signature": "bd45c2255c2bd6b6e6e447953cd7c9e43125fb5c15eea2d65dbcfce7895dfb509477efee9e293cb4a43a9b0ecc01a2756aac3c26b3c39ea0f966445e667a8405"
+          "sha256": "293ca3e4743eb73391f03a8617ed12951bf07ce50d38157e20282409a7e72297",
+          "size": 1841818,
+          "signature": "98b302d095ed19751dd769fcdc49d5d525a882e47d2a4e3697000c647adc4e41e1d8a02a2f0203bf0f822731b48e9ead5045d46efceaf3248bb9b8c11b357a02"
         }
       ]
     },
@@ -4208,44 +4212,44 @@
         {
           "target": "darwin/arm64",
           "file": "mytoken-web-search-1.0.1-darwin-arm64.mtpkg",
-          "sha256": "2cc19d527637ac85476d848308d4844bb15548abdb97bb054e610ee8a1ece910",
-          "size": 2782575,
-          "signature": "ca9cef40a500f42586ed499d07b6959c56a18976617875866259dfd8817c8db54b575daaa3b72d32da0684fdc2a441c1890600194d4bd6faf47be6b6fd0f1008"
+          "sha256": "24856be4bc8f92aff6b584af923b486336409e3518d466bf8f9e0dcc780151dd",
+          "size": 2786150,
+          "signature": "edcc24e9310d421b590809ae691960d1f35f36b091004099df5000e4b9633ce742715cf06a13b3fcfc2d2b730d1aa263b694fa4886f56e1c8e0f9f71ce169106"
         },
         {
           "target": "darwin/amd64",
           "file": "mytoken-web-search-1.0.1-darwin-amd64.mtpkg",
-          "sha256": "25e3236a1c0a6ea72fc22c836426ec808c6f94dd4c1eeea851c8e55290a30619",
-          "size": 3030465,
-          "signature": "38f4a8d85fbba09e31426ebcbb53ebedff4a6f189f418fb5466da536b25a7bc139115cf85ae568c3d4ba61947223789d80fd1b7041a4665dc782f9e36d05c701"
+          "sha256": "de36e3b5fbacee422520c0ef61629beb9a8b5b636d755dbca37c005ffc3e7f32",
+          "size": 3033862,
+          "signature": "d7ef317bc56c8a0ac2804bd1db3816732d011db4954623e4d245f8cfe1e1b501bb83f8e23ef4ec638f323acac8a8a7d1d35118ceef594bb6fdf977151d30910f"
         },
         {
           "target": "windows/amd64",
           "file": "mytoken-web-search-1.0.1-windows-amd64.mtpkg",
-          "sha256": "7d9f9175cb4afa651df82a279150a0a3e3cc5cda75fb03a02f2f618246ba62d9",
-          "size": 3049644,
-          "signature": "d7ca9e2ba18aed1ed2c335cbc6cb6f39314643ff08f278033deefca9c171e994bcfd3e106d383f60b8147eb25f861cdc1fe17270aed5bed77c3d24fccaa64607"
+          "sha256": "599dc5b7add68de09b5e139bf744bee8e46555329bfe3ca07cb1a84b6a0adad2",
+          "size": 3054864,
+          "signature": "2689d8e3b12315986039b0ca57df8a12405876b1a628d26a70153fb016f3764b599caed969128942723fa13d116f88f86d133b7aef35ebf0a1104c2b251cfa0d"
         },
         {
           "target": "windows/arm64",
           "file": "mytoken-web-search-1.0.1-windows-arm64.mtpkg",
-          "sha256": "94deaeda18f641fa03c9b223c009e32bfd813d844819b06800000e5a637b6ad2",
-          "size": 2716822,
-          "signature": "71292fccc88d1ed55b3412a715297008022d34b83b77b0f84a103a1a072d9f782aaf53b16fb365c4b9dd39f276f818e1302c92d931e197df11bd500be60a200b"
+          "sha256": "c4b1ca4ca88ce98d3feb0dd08c4005951456a5c644fe7ec5fbe9fd1bcbf9f09e",
+          "size": 2722625,
+          "signature": "c5d120e58478e42c8315464e994899b5783be9f04b084bfe08c99196b486e0acc8f3b26645af5fcc203fc62561a8623e36a67e2f1e422216d9d87d9e0f760109"
         },
         {
           "target": "linux/amd64",
           "file": "mytoken-web-search-1.0.1-linux-amd64.mtpkg",
-          "sha256": "9ac847d80cf6a5b216759dd49adf8dad649976752659893ae9a065170e5d81c3",
-          "size": 2978502,
-          "signature": "4651ae4ede55d3adc62fd625e8f84c5a3b7bf405caa4c77d80c6ce8daabd4f6a3d7167edf2a4cc7c8ee9f86c0aaa8cc8806864740bbf047565045daa382f3201"
+          "sha256": "555bc171c82a8349d98e9d922a4313fb54ef41b78874f643979eb1129d08fbc8",
+          "size": 2983271,
+          "signature": "5fa201c8a586a52c05a4bf5f11b13613b877ade2e0a12d4eb9014a5a2184f19f50b84325dccb929767ebd146c832cf7a8d727d17e1986baaef4954e0895f220a"
         },
         {
           "target": "linux/arm64",
           "file": "mytoken-web-search-1.0.1-linux-arm64.mtpkg",
-          "sha256": "d0a6900de3d5e299903d646aeaa2dae080d3dfcd4820deccc4be1207ac9fa01f",
-          "size": 2676963,
-          "signature": "43e54f74b8eb4c193fdce0ce1132f7760fbfbbd4a25470781f0e135d68f3332826c8296859c3e95341979130552a8ac3dbbd712cad1bb98ab123f61bebd99b06"
+          "sha256": "d646d808b2f1accf178867bb8167b6f4ad21bba06bd39d65e48bd613d1bd0d1f",
+          "size": 2680932,
+          "signature": "a957e779703d048f45ed9bac72e80df43897d412fff741c6c8e29adf5a9880fda22b7b8df6308f12c062744952b76899a480aced102e497deabae2b616f98c0d"
         }
       ]
     }
