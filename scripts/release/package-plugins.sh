@@ -12,6 +12,7 @@ export CGO_ENABLED=0
 #   --goarch <arch>             Target GOARCH (default: $GOARCH or `go env GOARCH`)
 #   --targets <os/arch,...>     Comma-separated GOOS/GOARCH list (overrides --goos/--goarch)
 #   --plugins-dir <path>        Root plugins directory (default: plugins)
+#   --modules-file <path>       Package only the listed module directories (one per line)
 #   --starter                   Package only the three offline starter plugins
 #   --out-dir <path>            Output directory (default: build/plugins or build/starter)
 #   --clean                     Remove existing .mtpkg and SHA256SUMS in --out-dir first
@@ -23,6 +24,7 @@ ROOT_DIR="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 PLUGINS_DIR="${ROOT_DIR}/plugins"
 OUT_DIR="${OUT_DIR:-}"
 STARTER=0
+MODULES_FILE=""
 TARGET_GOOS="${GOOS:-}"
 TARGET_GOARCH="${GOARCH:-}"
 TARGETS_CSV=""
@@ -53,6 +55,11 @@ while [[ $# -gt 0 ]]; do
     --plugins-dir)
       [[ $# -ge 2 ]] || { echo "error: --plugins-dir requires a value" >&2; exit 2; }
       PLUGINS_DIR="$2"
+      shift 2
+      ;;
+    --modules-file)
+      [[ $# -ge 2 ]] || { echo "error: --modules-file requires a value" >&2; exit 2; }
+      MODULES_FILE="$2"
       shift 2
       ;;
     --starter)
@@ -110,7 +117,14 @@ host_arch="$(go env GOHOSTARCH)"
 
 # Select from source so missing offline plugins fail the release instead of
 # silently using a partial or stale catalog from another architecture.
-if [[ "${STARTER}" -eq 1 ]]; then
+if [[ -n "${MODULES_FILE}" ]]; then
+  [[ "${STARTER}" -eq 0 && -f "${MODULES_FILE}" && -n "${OUT_DIR}" ]] || exit 2
+  plugin_dirs=()
+  while IFS= read -r name; do
+    [[ "$name" =~ ^[a-z0-9][a-z0-9._-]*$ && "$name" != *..* && -f "${PLUGINS_DIR}/$name/go.mod" ]] || exit 2
+    plugin_dirs+=("${PLUGINS_DIR}/$name")
+  done < "${MODULES_FILE}"
+elif [[ "${STARTER}" -eq 1 ]]; then
   OUT_DIR="${OUT_DIR:-${ROOT_DIR}/build/starter}"
   plugin_dirs=()
   for name in api-docs cli-companion playground; do
@@ -129,6 +143,12 @@ fi
 mkdir -p "${OUT_DIR}"
 if [[ "${CLEAN_OUT}" -eq 1 ]]; then
   rm -f "${OUT_DIR}"/*.mtpkg "${OUT_DIR}/SHA256SUMS"
+fi
+
+if [[ -n "${MODULES_FILE}" && ! -s "${MODULES_FILE}" ]]; then
+  : > "${OUT_DIR}/SHA256SUMS"
+  echo "[plugin] No new official packages needed"
+  exit 0
 fi
 
 TMP_PARENT="$(cd "${TMPDIR:-/tmp}" && pwd -P)"

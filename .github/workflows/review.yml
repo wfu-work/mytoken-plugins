@@ -1,5 +1,9 @@
 name: Plugin tests and registry review
-on: [pull_request, push, workflow_dispatch]
+on:
+  pull_request:
+  push:
+    branches: ['**']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -11,11 +15,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
           cache: false
-      - run: make gate plugins
+      - run: make gate market-plan plugins
       - run: cd build/plugins && sha256sum --strict -c SHA256SUMS
       - run: go run . check-packages -official-only -dir build/plugins -targets "$(go env GOOS)/$(go env GOARCH)"
       - run: bash -n publish.sh && for script in scripts/release/*.sh; do bash -n "$script"; done

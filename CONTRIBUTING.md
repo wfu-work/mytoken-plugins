@@ -4,7 +4,7 @@
 
 在 `plugins/<模块名>/` 维护 Go 模块、源码和测试。更新 `manifest.json` 中的版本与能力，在 `market.json` 的 `history` 首行写明相同版本、变更和权限变化。市场文件仅允许 `category`、`featured` 和 `history`。工具按运行清单中的唯一 ID 合并两份文件，自动生成索引中的完整条目。
 
-提交前运行 `make gate` 检查 SDK、插件和市场工具。可用 `make market-build` 无密钥构建并检查六个平台的归档。已签名的索引只由发布流程更新。
+提交前运行 `make gate market-plan` 检查 SDK、插件、市场工具及相对上一版的变更。运行代码、依赖或清单变更需提升插件版本，修改测试、文档或市场说明可复用已发布包。可用 `make market-build` 无密钥构建并检查变更插件的六个平台归档。已签名的索引只由发布流程更新。
 
 ## 社区投稿
 

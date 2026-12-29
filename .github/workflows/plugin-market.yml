@@ -5,6 +5,10 @@ on:
       - 'publish-market-*'
   workflow_dispatch:
     inputs:
+      full:
+        type: boolean
+        description: Rebuild and upload all packages for legacy clients
+        default: false
       tag:
         type: string
         description: Optional public market tag, defaults to the UTC build time
@@ -16,6 +20,7 @@ concurrency:
   cancel-in-progress: false
 env:
   CGO_ENABLED: '0'
+  FULL: ${{ inputs.full && '1' || '0' }}
 jobs:
   build:
     if: github.event_name == 'push' || github.ref == 'refs/heads/main'
@@ -50,6 +55,7 @@ jobs:
           path: |
             build/market/*.mtpkg
             build/market/SHA256SUMS
+            build/market/modules.txt
           compression-level: 0
           if-no-files-found: error
           retention-days: 1

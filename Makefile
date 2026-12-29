@@ -1,10 +1,8 @@
 .DEFAULT_GOAL := help
 ifeq ($(OS),Windows_NT)
 SHELL := $(subst /libexec/git-core,/../bin/bash.exe,$(shell git --exec-path))
-GO_DISCARD := NUL
 else
 SHELL := /bin/bash
-GO_DISCARD := /dev/null
 endif
 override CGO_ENABLED := 0
 export CGO_ENABLED
@@ -12,8 +10,10 @@ export GOTOOLCHAIN ?= go1.27.3
 PLUGIN_TARGETS ?=
 MARKET_DIST ?= $(CURDIR)/build/market
 export MARKET_DIST
+FULL ?= 0
+export FULL
 
-.PHONY: help gate review test test-sdk test-plugins plugins starter-plugins market-build market-check market-sign market-release fmt tidy
+.PHONY: help gate review test test-sdk test-plugins plugins starter-plugins market-plan market-build market-check market-sign market-release fmt tidy
 
 help: ## 列出构建、校验和发布命令
 	@awk 'BEGIN { FS=":.*## " } /^[a-z-]+:.*## / { printf "  %-20s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
@@ -34,7 +34,7 @@ test-sdk: ## 验证独立 Go SDK
 test-plugins: ## 逐个验证嵌套的 Go 模块
 	@set -e; for dir in plugins/*/; do \
 	  echo "[plugin] $$dir"; \
-	  (cd "$$dir" && test -f go.mod && go vet ./... && go test -count=1 ./... && go build -o "$(GO_DISCARD)" .); \
+	  (cd "$$dir" && test -f go.mod && go vet ./... && go test -count=1 ./...); \
 	done
 
 plugins: ## 构建本机插件，设置 PLUGIN_TARGETS 可指定多个目标
@@ -43,7 +43,10 @@ plugins: ## 构建本机插件，设置 PLUGIN_TARGETS 可指定多个目标
 starter-plugins: ## 仅构建三个离线插件供本地测试
 	@bash scripts/release/package-plugins.sh --starter --clean --targets "$(PLUGIN_TARGETS)"
 
-market-build: review ## 构建六个平台的发行归档，无需签名密钥
+market-plan: ## 对照上一版签名索引预览构建、复用和移除项
+	@bash scripts/release/publish-market.sh plan
+
+market-build: review ## 增量构建六个平台的发行归档，FULL=1 强制全量构建
 	@bash scripts/release/publish-market.sh build
 
 market-check: ## 验证本机签名配置与公钥

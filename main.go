@@ -47,13 +47,15 @@ type marketMetadata struct {
 	History  []note `json:"history"`
 }
 type listing struct {
-	Manifest map[string]any `json:"manifest"`
+	SourceSHA string         `json:"source_sha256,omitempty"`
+	Manifest  map[string]any `json:"manifest"`
 	marketMetadata
 	Repository string  `json:"repository,omitempty"`
 	Commit     string  `json:"commit,omitempty"`
 	Artifacts  []asset `json:"artifacts,omitempty"`
 }
 type asset struct {
+	Release   string `json:"release,omitempty"`
 	Target    string `json:"target"`
 	File      string `json:"file"`
 	SHA       string `json:"sha256"`
@@ -61,6 +63,8 @@ type asset struct {
 	Signature string `json:"signature"`
 }
 type index struct {
+	digest   string
+	BuildSHA string    `json:"build_sha256,omitempty"`
 	Schema   int       `json:"schema"`
 	Sequence int64     `json:"sequence"`
 	Created  time.Time `json:"created_at"`
@@ -76,7 +80,7 @@ func main() {
 }
 func run(args []string) error {
 	if len(args) == 0 {
-		return errors.New("usage: mytoken-plugins keygen|check-key|review|check-sources|check-packages|build|verify|files [flags]")
+		return errors.New("usage: mytoken-plugins keygen|check-key|plan|review|check-sources|check-packages|build|verify|files [flags]")
 	}
 	f := flag.NewFlagSet(args[0], flag.ContinueOnError)
 	key := f.String("key", "", "private key path, outside the repository")
@@ -92,7 +96,12 @@ func run(args []string) error {
 	only := f.Bool("index-only", false, "verify only the signed index")
 	dir := f.String("dir", "dist", "directory of .mtpkg archives and index")
 	base := f.String("base", "", "optional absolute URL path to versioned assets")
-	targets := f.String("targets", "darwin/arm64,darwin/amd64,windows/amd64,windows/arm64,linux/amd64,linux/arm64", "required targets")
+	incremental := f.Bool("incremental", false, "reuse artifacts from the signed market in this checkout")
+	force := f.Bool("full", false, "rebuild every plugin")
+	modules := f.String("modules", "", "write selected module names for packaging")
+	newOnly := f.Bool("new-only", false, "list only files in this release")
+	origins := f.Bool("origins", false, "list previous release, digest and file for each reused asset")
+	targets := f.String("targets", releaseTargets, "required targets")
 	if err := f.Parse(args[1:]); err != nil {
 		return err
 	}
@@ -128,13 +137,30 @@ func run(args []string) error {
 			fmt.Println("Signing key matches the pinned public key.")
 		}
 		return err
-	case "build", "check-packages":
+	case "plan", "build", "check-packages":
 		entries, err := readRegistry(*root, false)
 		if err != nil {
 			return err
 		}
 		if officialOnly {
 			entries = slices.DeleteFunc(entries, func(e listing) bool { return e.Repository != "" })
+		}
+		var plan *buildPlan
+		if *incremental || args[0] == "plan" {
+			if *targets != releaseTargets || *root != "plugins" || officialOnly {
+				return errors.New("incremental releases require the complete public registry and target matrix")
+			}
+			public, err := readHex(*pub, ed25519.PublicKeySize)
+			if err != nil {
+				return err
+			}
+			plan, err = planRelease(entries, public, *force)
+			if err != nil {
+				return err
+			}
+			if args[0] == "plan" {
+				return plan.writeModules(*modules)
+			}
 		}
 		var secret ed25519.PrivateKey
 		var pk ed25519.PublicKey
@@ -149,6 +175,20 @@ func run(args []string) error {
 		}
 		now := time.Now().UTC().Truncate(time.Second)
 		doc := index{Schema: 1, Sequence: now.Unix(), Created: now, BasePath: *base, Plugins: entries}
+		var inherited *index
+		if plan != nil {
+			doc.BuildSHA = plan.buildSHA
+			if plan.reused > 0 {
+				inherited = plan.previous
+				doc.Schema = 2
+				if *base == "" {
+					doc.BasePath = fmt.Sprintf("%smarket-%d.0/", releasePrefix, now.Unix())
+				}
+				if releaseOf(doc.BasePath) == "" {
+					return errors.New("incremental market needs an official release path")
+				}
+			}
+		}
 		matrix := strings.Split(*targets, ",")
 		seen := make(map[string]bool)
 		for _, target := range matrix {
@@ -157,21 +197,26 @@ func run(args []string) error {
 			}
 			seen[target] = true
 		}
+		checked := 0
 		for i := range doc.Plugins {
 			entry := &doc.Plugins[i]
+			if len(entry.Artifacts) > 0 {
+				continue
+			}
 			for _, target := range matrix {
 				file := filename(*entry, target)
 				data, err := checkedArchive(*dir, file, *entry, target)
 				if err != nil {
 					return fmt.Errorf("%s: %w", file, err)
 				}
+				checked++
 				if secret != nil {
 					entry.Artifacts = append(entry.Artifacts, asset{Target: target, File: file, SHA: fmt.Sprintf("%x", sha256.Sum256(data)), Size: len(data), Signature: hex.EncodeToString(ed25519.Sign(secret, data))})
 				}
 			}
 		}
 		if args[0] == "check-packages" {
-			fmt.Printf("Checked %d packages without a signing key\n", len(entries)*len(matrix))
+			fmt.Printf("Checked %d packages without a signing key\n", checked)
 			return nil
 		}
 		data, err := json.MarshalIndent(doc, "", "  ")
@@ -186,7 +231,7 @@ func run(args []string) error {
 		if err = os.WriteFile(filepath.Join(*dir, "index.json.sig"), []byte(hex.EncodeToString(sig)+"\n"), 0644); err != nil {
 			return err
 		}
-		return verify(*dir, pk, true)
+		return verifyWithPrevious(*dir, pk, true, inherited)
 	case "files":
 		b, err := os.ReadFile(filepath.Join(*dir, "index.json"))
 		if err != nil {
@@ -201,7 +246,16 @@ func run(args []string) error {
 				if a.File != filename(e, a.Target) || filepath.Base(a.File) != a.File || !targetRE.MatchString(a.Target) {
 					return errors.New("invalid filename")
 				}
-				fmt.Println(a.File)
+				if *origins {
+					if a.Release != "" {
+						if !releaseName.MatchString(a.Release) || !digestRE.MatchString(a.SHA) {
+							return errors.New("invalid historical package")
+						}
+						fmt.Println(a.Release, a.SHA, a.File)
+					}
+				} else if !*newOnly || a.Release == "" {
+					fmt.Println(a.File)
+				}
 			}
 		}
 		return nil
@@ -210,12 +264,24 @@ func run(args []string) error {
 		if err != nil {
 			return err
 		}
-		if err := verify(*dir, pk, !*only); err != nil {
+		var parent *index
+		if *incremental {
+			if *previous == "" {
+				return errors.New("incremental verification requires -newer-than")
+			}
+			parent, err = signedIndex(*previous, pk)
+			if err != nil {
+				return err
+			}
+		}
+		if err := verifyWithPrevious(*dir, pk, !*only, parent); err != nil {
 			return err
 		}
 		if *previous != "" {
-			if err := verify(*previous, pk, false); err != nil {
-				return err
+			if parent == nil {
+				if err := verify(*previous, pk, false); err != nil {
+					return err
+				}
 			}
 			return checkSequence(*dir, *previous)
 		}
@@ -390,44 +456,85 @@ func matchesTarget(b []byte, target string, runtime any) bool {
 	return false
 }
 
-func verify(dir string, pk ed25519.PublicKey, full bool) error {
+func signedIndex(dir string, pk ed25519.PublicKey) (*index, error) {
 	b, err := os.ReadFile(filepath.Join(dir, "index.json"))
 	if err != nil {
-		return err
+		return nil, err
 	}
 	sig, err := readHex(filepath.Join(dir, "index.json.sig"), ed25519.SignatureSize)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	if !ed25519.Verify(pk, b, sig) {
-		return errors.New("untrusted catalog")
+		return nil, errors.New("untrusted catalog")
 	}
 	var doc index
 	if err := json.Unmarshal(b, &doc); err != nil {
-		return err
+		return nil, err
 	}
-	if doc.Schema != 1 || len(doc.Plugins) == 0 || len(doc.Plugins) > 1000 || len(b) > 4<<20 || doc.Sequence <= 0 || doc.Created.IsZero() || doc.Created.After(time.Now().Add(5*time.Minute)) {
-		return errors.New("invalid catalog or creation time")
+	doc.digest = fmt.Sprintf("%x", sha256.Sum256(b))
+	if (doc.Schema != 1 && doc.Schema != 2) || (doc.Schema == 2 && releaseOf(doc.BasePath) == "") || (doc.BuildSHA != "" && !digestRE.MatchString(doc.BuildSHA)) || len(doc.Plugins) == 0 || len(doc.Plugins) > 1000 || len(b) > 4<<20 || doc.Sequence <= 0 || doc.Created.IsZero() || doc.Created.After(time.Now().Add(5*time.Minute)) {
+		return nil, errors.New("invalid catalog or creation time")
 	}
 	seen := map[string]bool{}
+	ids := map[string]bool{}
 	for _, e := range doc.Plugins {
 		artifacts := e.Artifacts
 		e.Artifacts = nil
 		id, _ := e.Manifest["id"].(string)
+		if ids[id] || (e.SourceSHA != "" && !digestRE.MatchString(e.SourceSHA)) {
+			return nil, errors.New("invalid or duplicate plugin")
+		}
+		ids[id] = true
 		if err := validate(e, id, false); err != nil {
-			return err
+			return nil, err
 		}
 		e.Artifacts = artifacts
 		if len(e.Artifacts) == 0 {
-			return errors.New("empty target matrix")
+			return nil, errors.New("empty target matrix")
 		}
 		for _, a := range e.Artifacts {
+			if a.Release != "" && (doc.Schema != 2 || !releaseName.MatchString(a.Release) || a.Release == releaseOf(doc.BasePath)) {
+				return nil, errors.New("invalid historical release")
+			}
 			if seen[a.File] || !targetRE.MatchString(a.Target) || a.File != filename(e, a.Target) {
-				return errors.New("duplicate or invalid package")
+				return nil, errors.New("duplicate or invalid package")
 			}
 			seen[a.File] = true
 			if a.Size <= 0 || a.Size > maxPackage || !digestRE.MatchString(a.SHA) || !signatureRE.MatchString(a.Signature) {
-				return errors.New("invalid signed target metadata")
+				return nil, errors.New("invalid signed target metadata")
+			}
+		}
+	}
+	return &doc, nil
+}
+
+func verify(dir string, pk ed25519.PublicKey, full bool) error {
+	return verifyWithPrevious(dir, pk, full, nil)
+}
+
+func verifyWithPrevious(dir string, pk ed25519.PublicKey, full bool, previous *index) error {
+	doc, err := signedIndex(dir, pk)
+	if err != nil {
+		return err
+	}
+	var prior map[string]asset
+	if previous != nil && doc.Schema == 2 {
+		prior, err = inheritedAssets(previous)
+		if err != nil {
+			return err
+		}
+	}
+	total, reused := 0, 0
+	for _, e := range doc.Plugins {
+		for _, a := range e.Artifacts {
+			total++
+			if a.Release != "" && previous != nil {
+				if prior[a.File] != a {
+					return fmt.Errorf("historical asset differs from signed predecessor: %s", a.File)
+				}
+				reused++
+				continue
 			}
 			if !full {
 				continue
@@ -442,7 +549,7 @@ func verify(dir string, pk ed25519.PublicKey, full bool) error {
 			}
 		}
 	}
-	fmt.Printf("Verified %d listings and %d target records (read archives: %t)\n", len(doc.Plugins), len(seen), full)
+	fmt.Printf("Verified %d listings and %d target records (%d inherited, read local archives: %t)\n", len(doc.Plugins), total, reused, full)
 	return nil
 }
 

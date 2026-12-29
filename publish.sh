@@ -17,17 +17,25 @@ if gh release view "$tag" --repo "$repo" --json tagName >/dev/null 2>&1; then
 fi
 go run . check-key -key "$key"
 go run . review -registry submissions
-go run . build -key "$key" -dir "$dir" -base "/$repo/releases/download/$tag/"
-go run . verify -dir "$dir" -index-only -newer-than .
+go run . build -incremental -full="${FULL:-0}" -key "$key" -dir "$dir" -base "/$repo/releases/download/$tag/"
+go run . verify -incremental -dir "$dir" -index-only -newer-than .
+# Check historical assets against GitHub metadata without downloading them.
+work="$(mktemp -d)"
+trap 'rm -rf -- "$work"' EXIT
+go run . files -dir "$dir" -origins > "$work/origins"
+while read -r previous sha file; do
+  if [[ ! -f "$work/$previous" ]]; then
+    gh release view "$previous" --repo "$repo" --json assets,isDraft --jq 'if .isDraft then error("historical release is a draft") else .assets[] | (.digest + "  " + .name) end' < /dev/null > "$work/$previous"
+  fi
+  grep -Fqx "sha256:$sha  $file" "$work/$previous" || { echo "Missing or changed historical asset: $previous/$file" >&2; exit 1; }
+done < "$work/origins"
 cp "$dir/index.json" "$dir/index.json.sig" .
 git add index.json index.json.sig
 git commit -m "Release $tag" -- index.json index.json.sig
 git push origin HEAD:main
-gh release create "$tag" --repo "$repo" --target "$(git rev-parse HEAD)" --draft --title "词渡插件市场 · $tag" --notes 'Signed myToken plugin packages and a non-expiring index. Update the gateway to a version supporting indexes without expires_at.'
+gh release create "$tag" --repo "$repo" --target "$(git rev-parse HEAD)" --draft --title "词渡插件市场 · $tag" --notes 'Signed myToken catalog. Incremental catalogs require a gateway with schema 2 support. Download unchanged packages from the original release listed in the index.'
 # Only upload files covered by the signed index.
-work="$(mktemp -d)"
-trap 'rm -f "$work/files" "$work/local" "$work/remote" "$work/todo"; rmdir "$work"' EXIT
-go run . files -dir "$dir" > "$work/files"
+go run . files -dir "$dir" -new-only > "$work/files"
 printf '%s\n' index.json index.json.sig >> "$work/files"
 (
   cd "$dir"

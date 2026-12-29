@@ -91,6 +91,9 @@ func readListings(root string, community bool) ([]listing, error) {
 		if err := readJSON(filepath.Join(dir, "listing.json"), &e); err != nil {
 			return e, err
 		}
+		if e.SourceSHA != "" {
+			return e, errors.New("source_sha256 is reserved for the release tool")
+		}
 		return e, validate(e, filepath.Base(dir), community)
 	})
 }

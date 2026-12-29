@@ -135,6 +135,13 @@ func TestCommunityOnlyAcceptsExternalMetadata(t *testing.T) {
 	if _, err := readRegistry("submissions", true); err != nil {
 		t.Fatal(err)
 	}
+	item.SourceSHA = strings.Repeat("a", 64)
+	writeFixture(t, "submissions/sample/listing.json", item)
+	if _, err := readRegistry("submissions", true); err == nil {
+		t.Fatal("accepted a release field from a submission")
+	}
+	item.SourceSHA = ""
+	writeFixture(t, "submissions/sample/listing.json", item)
 	writeFixture(t, "submissions/sample/extra.json", nil)
 	if _, err := readRegistry("submissions", true); err == nil {
 		t.Fatal("extra file accepted")
