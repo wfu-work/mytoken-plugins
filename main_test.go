@@ -16,7 +16,11 @@ import (
 
 func TestReview(t *testing.T) {
 	id := "sample-tool"
-	item := listing{Manifest: map[string]any{"id": id, "version": "1.0.0", "runtime": "sidecar", "entrypoint": "tool", "name": "Tool", "author": "Example"}, Category: "developer", History: []note{{"1.0.0", "First version"}}, Repository: "https://example.org/owner/tool", Commit: strings.Repeat("1", 40)}
+	item := listing{
+		Manifest:       map[string]any{"id": id, "version": "1.0.0", "runtime": "sidecar", "entrypoint": "tool", "name": "Tool", "author": "Example"},
+		marketMetadata: marketMetadata{Category: "developer", History: []note{{"1.0.0", "First version"}}},
+		Repository:     "https://example.org/owner/tool", Commit: strings.Repeat("1", 40),
+	}
 	if err := validate(item, id, true); err != nil {
 		t.Fatal(err)
 	}
@@ -42,15 +46,12 @@ func TestReview(t *testing.T) {
 func TestRoundTrip(t *testing.T) {
 	dir := t.TempDir()
 	id := "mytoken-example"
-	root := filepath.Join(dir, "plugins")
-	if err := os.MkdirAll(filepath.Join(root, id), 0700); err != nil {
+	t.Chdir(dir)
+	if err := os.Mkdir("community", 0700); err != nil {
 		t.Fatal(err)
 	}
-	item := listing{Manifest: map[string]any{"id": id, "version": "1.0.0", "runtime": "ui_patch", "name": "Tool", "author": "Example"}, Category: "developer", History: []note{{"1.0.0", "Initial version"}}}
-	b, _ := json.Marshal(item)
-	if err := os.WriteFile(filepath.Join(root, id, "listing.json"), b, 0600); err != nil {
-		t.Fatal(err)
-	}
+	item := exampleModule(id)
+	writeModule(t, "example", item)
 	body, _ := json.Marshal(item.Manifest)
 	var buf bytes.Buffer
 	gz := gzip.NewWriter(&buf)
@@ -75,7 +76,20 @@ func TestRoundTrip(t *testing.T) {
 	if err := run([]string{"keygen", "-key", key, "-pub", pub}); err != nil {
 		t.Fatal(err)
 	}
-	if err := run([]string{"build", "-key", key, "-pub", pub, "-registry", root, "-dir", dir, "-targets", "linux/amd64"}); err != nil {
+	t.Setenv("MARKET_KEY", filepath.Join(dir, "absent"))
+	check := []string{"check-packages", "-dir", dir, "-targets", "linux/amd64"}
+	if err := run(check); err != nil {
+		t.Fatalf("unsigned preflight: %v", err)
+	}
+	if _, err := os.Stat(filepath.Join(dir, "index.json")); !os.IsNotExist(err) {
+		t.Fatal("unsigned check wrote an index")
+	}
+	for _, targets := range []string{"linux/amd64,linux/amd64", "linux/amd64,linux/arm64", "invalid"} {
+		if run([]string{"check-packages", "-dir", dir, "-targets", targets}) == nil {
+			t.Fatalf("accepted duplicate, incomplete or invalid matrix %q", targets)
+		}
+	}
+	if err := run([]string{"build", "-key", key, "-pub", pub, "-dir", dir, "-targets", "linux/amd64"}); err != nil {
 		t.Fatal(err)
 	}
 	idxPath := filepath.Join(dir, "index.json")
@@ -129,6 +143,18 @@ func TestRoundTrip(t *testing.T) {
 	if err = os.WriteFile(sigPath, original, 0600); err != nil {
 		t.Fatal(err)
 	}
+	// A PR compiles only the official modules. A release must still have the
+	// independently reviewed archive for every approved community entry.
+	community := exampleModule("community-tool")
+	community.Repository = "https://example.org/owner/tool"
+	community.Commit = strings.Repeat("1", 40)
+	writeFixture(t, "community/community-tool/listing.json", community)
+	if err := run(append(check, "-official-only")); err != nil {
+		t.Fatalf("official build: %v", err)
+	}
+	if err := run(check); err == nil || !strings.Contains(err.Error(), "community-tool") {
+		t.Fatalf("missing community archive: %v", err)
+	}
 	if err := os.WriteFile(pkg, append(buf.Bytes(), 1), 0600); err != nil {
 		t.Fatal(err)
 	}
@@ -170,50 +196,5 @@ func TestSigningConfig(t *testing.T) {
 	}
 	if path, err := signingKeyPath(filepath.Join(root, "flag"), ""); err != nil || path != filepath.Join(root, "flag") {
 		t.Fatal("argument priority")
-	}
-}
-
-func TestOfficialSourceConsistency(t *testing.T) {
-	entries, err := readListings("plugins", false)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if err := checkSources("official", entries); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestCheckSourcesMatchesIDAndRejectsDrift(t *testing.T) {
-	dir := t.TempDir()
-	mf := map[string]any{"id": "mytoken-a", "version": "1.0.0"}
-	listings := []listing{{Manifest: mf}, {Manifest: map[string]any{"id": "community-tool"}}}
-	if checkSources(dir, listings) == nil {
-		t.Fatal("missing source accepted")
-	}
-	add := func(name string, version string) {
-		t.Helper()
-		root := filepath.Join(dir, name)
-		if err := os.MkdirAll(root, 0755); err != nil {
-			t.Fatal(err)
-		}
-		if err := os.WriteFile(filepath.Join(root, "go.mod"), []byte("module example"), 0644); err != nil {
-			t.Fatal(err)
-		}
-		raw := []byte(`{"id":"mytoken-a","version":"` + version + `"}`)
-		if err := os.WriteFile(filepath.Join(root, "manifest.json"), raw, 0644); err != nil {
-			t.Fatal(err)
-		}
-	}
-	add("legacy-name", "1.0.1")
-	if checkSources(dir, listings) == nil {
-		t.Fatal("version drift accepted")
-	}
-	add("legacy-name", "1.0.0")
-	if err := checkSources(dir, listings); err != nil {
-		t.Fatal(err)
-	}
-	add("duplicate", "1.0.0")
-	if checkSources(dir, listings) == nil {
-		t.Fatal("duplicate ID accepted")
 	}
 }

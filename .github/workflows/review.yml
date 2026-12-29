@@ -15,7 +15,7 @@ jobs:
         with:
           go-version-file: go.mod
           cache: false
-      - run: make gate
-      - run: make plugins
-      - run: cd build/plugins && sha256sum -c SHA256SUMS
+      - run: make gate plugins
+      - run: cd build/plugins && sha256sum --strict -c SHA256SUMS
+      - run: go run . check-packages -official-only -dir build/plugins -targets "$(go env GOOS)/$(go env GOARCH)"
       - run: bash -n publish.sh && for script in scripts/release/*.sh; do bash -n "$script"; done

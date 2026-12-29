@@ -11,7 +11,7 @@ export CGO_ENABLED=0
 #   --goos <os>                 Target GOOS (default: $GOOS or `go env GOOS`)
 #   --goarch <arch>             Target GOARCH (default: $GOARCH or `go env GOARCH`)
 #   --targets <os/arch,...>     Comma-separated GOOS/GOARCH list (overrides --goos/--goarch)
-#   --plugins-dir <path>        Root plugins directory (default: official)
+#   --plugins-dir <path>        Root plugins directory (default: plugins)
 #   --starter                   Package only the three offline starter plugins
 #   --out-dir <path>            Output directory (default: build/plugins or build/starter)
 #   --clean                     Remove existing .mtpkg and SHA256SUMS in --out-dir first
@@ -20,7 +20,7 @@ export CGO_ENABLED=0
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 
-PLUGINS_DIR="${ROOT_DIR}/official"
+PLUGINS_DIR="${ROOT_DIR}/plugins"
 OUT_DIR="${OUT_DIR:-}"
 STARTER=0
 TARGET_GOOS="${GOOS:-}"
@@ -100,6 +100,14 @@ fi
 
 PLUGINS_DIR="$(cd "${PLUGINS_DIR}" && pwd -P)"
 
+# Validate every module and ID before touching an existing output directory.
+host_os="$(go env GOHOSTOS)"
+host_arch="$(go env GOHOSTARCH)"
+(
+  cd "${ROOT_DIR}"
+  GOOS="${host_os}" GOARCH="${host_arch}" go run . check-sources -plugins-dir "${PLUGINS_DIR}"
+)
+
 # Select from source so missing offline plugins fail the release instead of
 # silently using a partial or stale catalog from another architecture.
 if [[ "${STARTER}" -eq 1 ]]; then
@@ -138,8 +146,6 @@ trap cleanup EXIT
 # Build the manifest helper for the host, not for the sidecar target. This
 # also avoids relying on the Python Store alias on clean Windows machines.
 manifest_tool="${TMP_ROOT}/pluginmanifest"
-host_os="$(go env GOHOSTOS)"
-host_arch="$(go env GOHOSTARCH)"
 if [[ "${host_os}" == "windows" ]]; then
   manifest_tool="${manifest_tool}.exe"
 fi
@@ -170,9 +176,6 @@ for target in "${TARGETS[@]}"; do
   fi
 
   for plugin_dir in "${plugin_dirs[@]}"; do
-    [[ -d "${plugin_dir}" ]] || continue
-    [[ -f "${plugin_dir}/go.mod" && -f "${plugin_dir}/manifest.json" ]] || continue
-
     stage_dir="$(mktemp -d "${TMP_ROOT}/plugin.XXXXXX")"
     info="$("${manifest_tool}" "${goos}" "${plugin_dir}/manifest.json" "${stage_dir}/manifest.json")"
     IFS=$'\t' read -r plugin_id plugin_ver plugin_rt stage_ep <<< "${info}"

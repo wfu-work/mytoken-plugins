@@ -6,15 +6,14 @@ out="${MARKET_DIST:-$PWD/build/market}"
 targets=darwin/arm64,darwin/amd64,windows/amd64,windows/arm64,linux/amd64,linux/arm64
 
 build_packages() {
-  go run . check-sources
   bash scripts/release/package-plugins.sh --clean --targets "$targets" --out-dir "$out"
+  go run . check-packages -dir "$out" -targets "$targets"
 }
 
 case "${1:-}" in
   build) build_packages ;;
   check) go run . check-key ;;
   sign)
-    go run . check-sources
     go run . build -dir "$out"
     go run . verify -dir "$out" -newer-than .
     ;;

@@ -4,7 +4,7 @@
 
 - [最新插件包](https://github.com/wfu-work/mytoken-plugins/releases/latest)
 - [稳定市场索引](https://github.com/wfu-work/mytoken-plugins/releases/latest/download/index.json) 和 [索引签名](https://github.com/wfu-work/mytoken-plugins/releases/latest/download/index.json.sig)
-- [官方公钥](market.pub) · [收录清单](plugins) · [开发者投稿](CONTRIBUTING.md)
+- [官方公钥](market.pub) · [官方插件](plugins) · [开发者投稿](CONTRIBUTING.md)
 
 ## 开发与构建
 
@@ -12,10 +12,10 @@
 
 | 目录 | 内容 |
 | --- | --- |
-| [official](official) | 每个官方插件的 Go 模块、实现、测试与 manifest.json |
+| [plugins](plugins) | 每个官方插件一个目录，包含 Go 模块、源码、测试、运行清单与市场信息 |
 | [sdk/plugin-go](sdk/plugin-go) | MIT 许可的 sidecar、sdui、plugintest 和[版本化能力说明](sdk/plugin-go/CAPABILITIES.md) |
 | [sdk/schema](sdk/schema) | 插件清单和 SDUI 的 JSON Schema |
-| [plugins](plugins) | 按插件 ID 存储的 listing.json，包含审核过的清单、分类和版本历史 |
+| [community](community) | 已审核的第三方插件，每个 ID 只包含 listing.json |
 | [submissions](submissions) | 社区投稿，审核通过前不会进入发行包 |
 | [scripts/release](scripts/release) 和 [tools/pluginmanifest](tools/pluginmanifest) | 归档、跨平台入口转换与发布脚本 |
 
@@ -30,22 +30,29 @@ make market-build         # 六个平台的归档，默认输出到 build/market
 每个插件都是独立的 Go 模块，使用 `../../sdk/plugin-go`。根目录的 `go test ./...` 只遍历工具模块，完整检查请执行 `make gate`。开发单个插件可以运行下列命令。
 
 ```sh
-(cd official/provider-codex-cli && CGO_ENABLED=0 go test ./...)
+(cd plugins/provider-codex-cli && CGO_ENABLED=0 go test ./...)
 ```
 
-修改官方插件时，在同一次提交中更新源码和版本号，按 manifest 中的 ID 找到 `plugins/<id>/listing.json`，同步完整的 manifest 并在 history 首行记录版本、变更和权限变化。部分源码目录名与 ID 不同。`make review` 会检查两份清单是否一致。已签名的 `index.json` 和 `index.json.sig` 表示最近一次正式发布，日常提交保留其原始字节。
+### 维护官方插件
+
+以 [Codex CLI](plugins/provider-codex-cli) 为例，在同一目录维护两份用途不同的文件。
+
+- [manifest.json](plugins/provider-codex-cli/manifest.json) 定义插件 ID、版本、入口、权限和运行能力。打包和生成市场索引均读取这份文件。
+- [market.json](plugins/provider-codex-cli/market.json) 只包含分类 `category`、可选推荐标记 `featured` 和版本历史 `history`。在首行记录新版本、变更和权限变化，版本与运行清单保持一致。
+
+`make review` 校验官方模块和社区清单。工具按清单中的 ID 识别插件，目录名可以不同。生成索引时先列出推荐项，同组按 ID 排序。市场信息只进入索引，安装包仍只包含运行清单和入口文件。已签名的 `index.json` 与 `index.json.sig` 由发布流程更新，日常开发请保留原始字节。
 
 本地开发包可以通过客户端的插件中心导入。正式安装程序只使用固定索引中可验签的归档。请勿向仓库提交构建产物、账号凭据或私钥。
 
 ## 使用私有仓库或镜像
 
-工具使用 Go 1.27.3，构建环境设置 `CGO_ENABLED=0`。在独立工作区内准备审核过的 `plugins/<id>/listing.json` 和目标平台的归档，归档命名为 `<id>-<version>-<os>-<arch>.mtpkg`。每个 tar.gz 只含 manifest.json 与清单指定的入口文件。Windows Sidecar 的入口带 .exe。
+工具使用 Go 1.27.3，构建环境设置 `CGO_ENABLED=0`。在独立工作区内准备审核过的完整清单 `registry/<id>/listing.json` 和目标平台的归档，归档命名为 `<id>-<version>-<os>-<arch>.mtpkg`。每个 tar.gz 只含 manifest.json 与清单指定的入口文件。Windows Sidecar 的入口带 .exe。
 
 ```sh
 export CGO_ENABLED=0
 go run . keygen -key "$HOME/my-market.key" -pub private.pub
-go run . review
-go run . build -key "$HOME/my-market.key" -pub private.pub -dir dist -targets linux/amd64,windows/amd64
+go run . review -registry registry
+go run . build -registry registry -key "$HOME/my-market.key" -pub private.pub -dir dist -targets linux/amd64,windows/amd64
 go run . verify -dir dist -pub private.pub
 ```
 
@@ -53,7 +60,7 @@ go run . verify -dir dist -pub private.pub
 
 ## 维护与验证
 
-清单按插件 ID 分目录管理。发布前校验目录和所有目标的可执行文件格式、架构及清单一致性。索引采用 UTF-8 JSON，schema 为 1。index.json.sig 是对原始文件字节的 Ed25519 签名，十六进制编码。索引内每个目标同时声明文件名、字节数、SHA-256 和完整归档的 Ed25519 签名。不要重新格式化已签名的 JSON。
+构建阶段执行 `go run . check-packages -dir build/market`，逐包校验目标平台、可执行文件格式、架构和清单。这个命令无需私钥，也不会写入索引。索引采用 UTF-8 JSON，schema 为 1。index.json.sig 是对原始文件字节的 Ed25519 签名，十六进制编码。索引内每个目标同时声明文件名、字节数、SHA-256 和完整归档的 Ed25519 签名。不要重新格式化已签名的 JSON。
 
 ```sh
 export CGO_ENABLED=0
@@ -80,6 +87,6 @@ make market-release MARKET_TAG=market-YYYY.MM.DD.N
 
 ### GitHub Actions
 
-普通推送和拉取请求只运行无密钥的校验与测试。发布前在本仓库建立受保护的 `plugin-market` 环境，设置审批人和允许发布的分支或标签，并将匹配 `market.pub` 的签名种子作为环境密钥 `PLUGIN_MARKET_SEED`。仅签名任务使用该环境和具有本仓库内容写权限的 GitHub 令牌。请确认分支策略允许发布任务提交两个签名快照文件。
+普通推送和拉取请求只运行无密钥的校验与测试。`plugin-market` 发布环境只允许 `main` 分支和 `publish-market-*` 标签，环境密钥 `PLUGIN_MARKET_SEED` 必须匹配 `market.pub`。仅签名任务使用该环境和具有本仓库内容写权限的 GitHub 令牌。请确认分支策略允许发布任务提交两个签名快照文件。
 
-在 main 手动运行 **Publish plugin market**，或给当前 main 提交推送 `publish-market-YYYY.MM.DD.N` 标签。产出的 Release 标签为 `market-YYYY.MM.DD.N`。构建任务运行测试并上传六个平台的归档，签名任务在新的工作区校验并发布，输出 `next-embedded-snapshot`。客户端维护者可使用此快照或发布后的仓库目录执行 `make sync-market MARKET_DIR=/path/to/snapshot`，无需重新签名。每个发行版本只使用一种发布方式。
+在 main 手动运行 **Publish plugin market**，或给当前 main 提交推送 `publish-market-YYYY.MM.DD.N` 标签。产出的 Release 标签为 `market-YYYY.MM.DD.N`。构建任务运行测试，检查六个平台的归档并上传归档和 SHA256SUMS。签名任务在新工作区核对摘要，重新检查清单与归档后签名并发布，输出 `next-embedded-snapshot`。客户端维护者可使用此快照或发布后的仓库目录执行 `make sync-market MARKET_DIR=/path/to/snapshot`，无需重新签名。每个发行版本只使用一种发布方式。

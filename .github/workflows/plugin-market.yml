@@ -43,12 +43,14 @@ jobs:
         with:
           go-version-file: go.mod
           cache: false
-      - run: make gate
-      - run: make market-build
+      - run: make gate market-build
       - uses: actions/upload-artifact@v4
         with:
           name: reviewed-packages
-          path: build/market/*.mtpkg
+          path: |
+            build/market/*.mtpkg
+            build/market/SHA256SUMS
+          compression-level: 0
           if-no-files-found: error
           retention-days: 1
   sign:
@@ -69,6 +71,9 @@ jobs:
         with:
           name: reviewed-packages
           path: build/market
+      - name: Check downloaded package checksums
+        working-directory: build/market
+        run: sha256sum --strict -c SHA256SUMS
       - name: Sign and publish the reviewed packages
         shell: bash
         env:

@@ -1,0 +1,13 @@
+{
+  "category": "provider",
+  "history": [
+    {
+      "version": "0.2.1",
+      "notes": "从 Codex CLI 的 model/list 分页读取可见模型，读取失败时提示并保留上次探测结果。权限不变。"
+    },
+    {
+      "version": "0.2.0",
+      "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+    }
+  ]
+}

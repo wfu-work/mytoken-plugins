@@ -1,0 +1,9 @@
+{
+  "category": "commerce",
+  "history": [
+    {
+      "version": "1.0.0",
+      "notes": "首次收录至词渡插件市场，提供 Windows、macOS 和 Linux 的 x64 与 ARM64 安装包。"
+    }
+  ]
+}

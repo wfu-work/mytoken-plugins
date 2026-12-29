@@ -23,7 +23,6 @@ import (
 	"reflect"
 	"regexp"
 	"slices"
-	"sort"
 	"strings"
 	"time"
 )
@@ -42,14 +41,17 @@ type note struct {
 	Version string `json:"version"`
 	Notes   string `json:"notes"`
 }
+type marketMetadata struct {
+	Category string `json:"category"`
+	Featured bool   `json:"featured,omitempty"`
+	History  []note `json:"history"`
+}
 type listing struct {
-	Manifest   map[string]any `json:"manifest"`
-	Category   string         `json:"category"`
-	Featured   bool           `json:"featured,omitempty"`
-	History    []note         `json:"history"`
-	Repository string         `json:"repository,omitempty"`
-	Commit     string         `json:"commit,omitempty"`
-	Artifacts  []asset        `json:"artifacts,omitempty"`
+	Manifest map[string]any `json:"manifest"`
+	marketMetadata
+	Repository string  `json:"repository,omitempty"`
+	Commit     string  `json:"commit,omitempty"`
+	Artifacts  []asset `json:"artifacts,omitempty"`
 }
 type asset struct {
 	Target    string `json:"target"`
@@ -74,13 +76,18 @@ func main() {
 }
 func run(args []string) error {
 	if len(args) == 0 {
-		return errors.New("usage: mytoken-plugins keygen|check-key|review|check-sources|build|verify|files [flags]")
+		return errors.New("usage: mytoken-plugins keygen|check-key|review|check-sources|check-packages|build|verify|files [flags]")
 	}
 	f := flag.NewFlagSet(args[0], flag.ContinueOnError)
 	key := f.String("key", "", "private key path, outside the repository")
 	config := f.String("config", "", "path to local signing configuration")
 	pub := f.String("pub", "market.pub", "pinned Ed25519 public key")
-	root := f.String("registry", "plugins", "reviewed listings")
+	root := f.String("registry", "plugins", "plugins + community by default, or a standalone listing directory")
+	sources := f.String("plugins-dir", "plugins", "module directory for check-sources")
+	var officialOnly bool
+	if args[0] == "check-packages" {
+		f.BoolVar(&officialOnly, "official-only", false, "check only the packages produced by the official Go build")
+	}
 	previous := f.String("newer-than", "", "verify sequence is newer than an existing signed index directory")
 	only := f.Bool("index-only", false, "verify only the signed index")
 	dir := f.String("dir", "dist", "directory of .mtpkg archives and index")
@@ -106,51 +113,66 @@ func run(args []string) error {
 		}
 		return writeNew(*pub, []byte(hex.EncodeToString(public)+"\n"), 0644)
 	case "review":
-		entries, err := readListings(*root, *root != "plugins")
+		entries, err := readRegistry(*root, true)
 		if err != nil {
 			return err
 		}
 		fmt.Printf("Validated %d listings\n", len(entries))
 		return nil
 	case "check-sources":
-		entries, err := readListings(*root, false)
-		if err != nil {
-			return err
-		}
-		return checkSources("official", entries)
+		_, err := readOfficial(*sources)
+		return err
 	case "check-key":
 		_, _, err := loadSigningKey(*key, *config, *pub)
 		if err == nil {
 			fmt.Println("Signing key matches the pinned public key.")
 		}
 		return err
-	case "build":
-		entries, err := readListings(*root, false)
+	case "build", "check-packages":
+		entries, err := readRegistry(*root, false)
 		if err != nil {
 			return err
 		}
-		secret, pk, err := loadSigningKey(*key, *config, *pub)
-		if err != nil {
-			return err
+		if officialOnly {
+			entries = slices.DeleteFunc(entries, func(e listing) bool { return e.Repository != "" })
+		}
+		var secret ed25519.PrivateKey
+		var pk ed25519.PublicKey
+		if args[0] == "build" {
+			secret, pk, err = loadSigningKey(*key, *config, *pub)
+			if err != nil {
+				return err
+			}
 		}
 		if *base != "" && (!regexp.MustCompile(`^/[A-Za-z0-9._/-]+/$`).MatchString(*base) || strings.Contains(*base, "..") || strings.Contains(*base, "//")) {
 			return errors.New("invalid base path")
 		}
 		now := time.Now().UTC().Truncate(time.Second)
 		doc := index{Schema: 1, Sequence: now.Unix(), Created: now, BasePath: *base, Plugins: entries}
+		matrix := strings.Split(*targets, ",")
+		seen := make(map[string]bool)
+		for _, target := range matrix {
+			if !targetRE.MatchString(target) || seen[target] {
+				return fmt.Errorf("invalid or duplicate target %q", target)
+			}
+			seen[target] = true
+		}
 		for i := range doc.Plugins {
 			entry := &doc.Plugins[i]
-			for _, target := range strings.Split(*targets, ",") {
-				if !targetRE.MatchString(target) {
-					return fmt.Errorf("invalid target %s", target)
-				}
+			for _, target := range matrix {
 				file := filename(*entry, target)
 				data, err := checkedArchive(*dir, file, *entry, target)
 				if err != nil {
 					return fmt.Errorf("%s: %w", file, err)
 				}
-				entry.Artifacts = append(entry.Artifacts, asset{Target: target, File: file, SHA: fmt.Sprintf("%x", sha256.Sum256(data)), Size: len(data), Signature: hex.EncodeToString(ed25519.Sign(secret, data))})
+				if secret != nil {
+					entry.Artifacts = append(entry.Artifacts, asset{Target: target, File: file, SHA: fmt.Sprintf("%x", sha256.Sum256(data)), Size: len(data), Signature: hex.EncodeToString(ed25519.Sign(secret, data))})
+				}
 			}
+		}
+		if args[0] == "check-packages" {
+			fmt.Printf("Checked %d packages without a signing key\n", len(entries)*len(matrix))
+			return nil
 		}
 		data, err := json.MarshalIndent(doc, "", "  ")
 		if err != nil {
@@ -222,52 +244,6 @@ func readHex(file string, size int) ([]byte, error) {
 }
 func filename(e listing, t string) string {
 	return fmt.Sprintf("%s-%s-%s.mtpkg", e.Manifest["id"], e.Manifest["version"], strings.ReplaceAll(t, "/", "-"))
-}
-func readListings(root string, submission bool) ([]listing, error) {
-	files, err := os.ReadDir(root)
-	if err != nil {
-		return nil, err
-	}
-	var out []listing
-	for _, file := range files {
-		if strings.HasPrefix(file.Name(), ".") || file.Name() == "README.md" {
-			continue
-		}
-		if !file.IsDir() {
-			return nil, fmt.Errorf("unexpected listing %s", file.Name())
-		}
-		children, err := os.ReadDir(filepath.Join(root, file.Name()))
-		if err != nil || len(children) != 1 || children[0].Name() != "listing.json" {
-			return nil, fmt.Errorf("%s: only listing.json allowed", file.Name())
-		}
-		p := filepath.Join(root, file.Name(), "listing.json")
-		info, err := os.Lstat(p)
-		if err != nil {
-			return nil, err
-		}
-		if !info.Mode().IsRegular() || info.Size() > 256<<10 {
-			return nil, fmt.Errorf("invalid file %s", p)
-		}
-		b, err := os.ReadFile(p)
-		if err != nil {
-			return nil, err
-		}
-		var e listing
-		dec := json.NewDecoder(bytes.NewReader(b))
-		dec.DisallowUnknownFields()
-		if err = dec.Decode(&e); err != nil || dec.Decode(new(any)) != io.EOF {
-			return nil, fmt.Errorf("%s: invalid listing JSON (%v)", p, err)
-		}
-		if err = validate(e, file.Name(), submission); err != nil {
-			return nil, fmt.Errorf("%s: %w", p, err)
-		}
-		out = append(out, e)
-	}
-	if len(out) == 0 && !submission {
-		return nil, errors.New("empty registry")
-	}
-	sort.SliceStable(out, func(i, j int) bool { return out[i].Featured && !out[j].Featured })
-	return out, nil
 }
 func validate(e listing, id string, submission bool) error {
 	mf := e.Manifest

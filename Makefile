@@ -24,7 +24,6 @@ review: ## 校验市场、投稿、签名快照与官方源码清单
 	@go run . review
 	@go run . review -registry submissions
 	@go run . verify -dir . -index-only
-	@go run . check-sources
 
 test: ## 验证市场工具和打包工具
 	@go vet ./... && go test -count=1 ./...
@@ -33,7 +32,7 @@ test-sdk: ## 验证独立 Go SDK
 	@cd sdk/plugin-go && go vet ./... && go test -count=1 ./...
 
 test-plugins: ## 逐个验证嵌套的 Go 模块
-	@set -e; for dir in official/*/; do \
+	@set -e; for dir in plugins/*/; do \
 	  echo "[plugin] $$dir"; \
 	  (cd "$$dir" && test -f go.mod && go vet ./... && go test -count=1 ./... && go build -o "$(GO_DISCARD)" .); \
 	done
@@ -57,7 +56,7 @@ market-release: gate ## 构建、签名并发布到 GitHub Releases
 	@bash scripts/release/publish-market.sh release "$(MARKET_TAG)"
 
 fmt: ## 格式化工具、SDK 与插件
-	@gofmt -s -w *.go tools sdk/plugin-go official
+	@gofmt -s -w *.go tools sdk/plugin-go plugins
 
 tidy: ## 整理所有模块依赖
-	@set -e; for dir in . sdk/plugin-go official/*/; do (cd "$$dir" && go mod tidy); done
+	@set -e; for dir in . sdk/plugin-go plugins/*/; do (cd "$$dir" && go mod tidy); done

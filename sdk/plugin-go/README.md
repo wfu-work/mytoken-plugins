@@ -4,7 +4,7 @@
 
 ## 从源码开发
 
-克隆本仓库并在插件模块的 go.mod 中指定本地 SDK。下例适用于 `official/<模块名>/`，外部项目请将相对路径改为自己的 SDK 目录。
+克隆本仓库并在插件模块的 go.mod 中指定本地 SDK。下例适用于 `plugins/<模块名>/`，外部项目请将相对路径改为自己的 SDK 目录。
 
 ```go
 require mytoken.dev/sdk/plugin-go v0.0.0
@@ -12,4 +12,4 @@ require mytoken.dev/sdk/plugin-go v0.0.0
 replace mytoken.dev/sdk/plugin-go => ../../sdk/plugin-go
 ```
 
-在本目录运行 `CGO_ENABLED=0 go test ./...`。可以参考 [Codex CLI 适配器](../../official/provider-codex-cli) 的入口、探测、SDUI 和测试，或从 [API 文档插件](../../official/api-docs) 了解 HTTP 路由。
+在本目录运行 `CGO_ENABLED=0 go test ./...`。可以参考 [Codex CLI 适配器](../../plugins/provider-codex-cli) 的入口、探测、SDUI 和测试，或从 [API 文档插件](../../plugins/api-docs) 了解 HTTP 路由。
