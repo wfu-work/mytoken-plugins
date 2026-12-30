@@ -1,0 +1,10 @@
+{
+  "category": "developer",
+  "featured": false,
+  "history": [
+    {
+      "version": "1.0.0",
+      "notes": "新增 myAPI 设备配对、分组授权与连接管理。插件只请求 ui.slot 权限，需搭配支持 M5 的宿主。"
+    }
+  ]
+}

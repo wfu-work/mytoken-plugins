@@ -1,0 +1,27 @@
+{
+  "id": "mytoken-myapi-connector",
+  "name": "myAPI Connector",
+  "name_zh": "连接 myAPI",
+  "name_en": "myAPI Connector",
+  "version": "1.0.0",
+  "description_zh": "主动连接授权的 myAPI 站点，按专用分组密钥提供无状态文本调用，展示可用模型和额度。仅宿主负责连接、鉴权和计量。",
+  "description_en": "Link a dedicated model group to myAPI for text requests and scoped quota updates. Connection and metering remain in the host.",
+  "author": "myToken Official",
+  "min_host_version": "0.1.0",
+  "runtime": "sidecar",
+  "entrypoint": "myapi-connector",
+  "permissions": ["ui.slot"],
+  "pages": [
+    {
+      "id": "mytoken-myapi-connector:connect",
+      "route": "connect",
+      "title_zh": "连接 myAPI",
+      "title_en": "Connect myAPI",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\"><path d=\"M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2\"/></svg>",
+      "section": "extensions",
+      "audience": "admin",
+      "badge_text": "API",
+      "priority": 25
+    }
+  ]
+}
